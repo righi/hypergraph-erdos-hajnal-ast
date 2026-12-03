@@ -24,4 +24,14 @@ This work was produced with substantial assistance from AI systems: Anthropic's 
 - A machine-checked proof certifies correctness relative to its formal statement, not novelty or significance.
 - The literature search was AI-assisted and may be incomplete; see `docs/NOVELTY.md`.
 
-**Human role.** [TO BE COMPLETED BY THE AUTHOR.]
+**Human role.** The author, Michael Amor Righi, acted as research director and technical orchestrator. He did not derive the proofs by hand; he designed and directed the process through which they were found, challenged, refined and formally verified. His contributions:
+
+- **Research strategy:** a methodology that uses recent mathematical breakthroughs to identify opportunities on other open problems.
+- **Problem selection:** evaluating candidate problems and prioritising research directions.
+- **Agent orchestration:** coordinating independent AI agents for mathematical discovery, proof construction, literature review, adversarial review and formal verification.
+- **Resource allocation:** providing the computing infrastructure, funding AI inference, and deciding which directions warranted further investment.
+- **Quality control:** setting the verification requirements, including independent formalizations, dependency audits, independent kernel verification and reproducible builds.
+- **Critical decision-making:** evaluating findings, seeking second opinions, challenging conclusions and commissioning further investigations.
+- **Publication oversight:** responsibility for transparency, attribution, reproducibility and preparation for academic scrutiny.
+
+In short, the AI agents carried out the mathematical research, and the author engineered and directed the research process.

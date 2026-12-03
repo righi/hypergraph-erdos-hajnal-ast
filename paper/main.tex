@@ -580,8 +580,16 @@ The mathematical arguments in this paper, the drafts of the manuscript, the lite
 
 At the time of writing, no human expert has reviewed the mathematics. The formal verification guarantees the correctness of the formalized statements relative to the trusted base described in Section~\ref{sec:lean}; it does not certify the parts that are not formalized (notably Theorem~\nref{thm:B}{B}, the sanity checks and the numerical tables), nor the novelty assessments and bibliographic claims, which rest on a literature search that may be incomplete.
 
-\TODO{Author: describe the human roles (e.g.\ problem selection, direction of the work, checking, editing, responsibility for the final text).}
-% TODO (author): human-role sentence to be completed by the author.
+\emph{Role of the author.} The author did not derive the proofs by hand. He designed and directed the research process through which they were found, challenged, refined and formally verified:
+\begin{itemize}
+\item \emph{Research strategy:} a methodology that uses recent breakthroughs to look for progress on other open problems.
+\item \emph{Problem selection:} evaluating and prioritising candidate problems.
+\item \emph{Orchestration:} directing independent AI agents that carried out discovery, proof construction, literature review, adversarial review and formal verification.
+\item \emph{Resources:} providing the computing infrastructure and deciding which directions warranted further investment.
+\item \emph{Verification requirements:} setting them, including independent formalizations of the original question, dependency audits, an independent kernel re-check and reproducible builds.
+\item \emph{Decisions:} evaluating findings, challenging conclusions and commissioning further investigations.
+\end{itemize}
+The author takes responsibility for the transparency, attribution and reproducibility of this work and for its presentation for scrutiny.
 
 % ===========================================================================
 \appendix
