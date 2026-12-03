@@ -119,11 +119,6 @@ in Mathlib, so statements about `ramseyR` must be paired with `BddAbove` of the 
 noncomputable def ramseyR (r : ℕ) {f : ℕ} (F : Finset (Finset (Fin f))) (t : ℕ) : ℕ :=
   sSup {n | RamseyWitness r F t n}
 
-/-- `β(k,K) = max{x ∈ [0,1/2] : h(x) ≤ 2^{−(2k+3)} K^{−(k−1)}}` (Theorem B). The set contains
-`0` and is bounded by `1/2`, and closed (h continuous), so the `sSup` is the max. -/
-noncomputable def betaB (k : ℕ) (K : ℝ) : ℝ :=
-  sSup {x : ℝ | 0 ≤ x ∧ x ≤ 1 / 2 ∧ hb x ≤ (2 : ℝ) ^ (-(2 * (k : ℝ) + 3)) * K ^ (-((k : ℝ) - 1))}
-
 /-! ### Sanity checks against vacuous definitions -/
 
 section Sanity

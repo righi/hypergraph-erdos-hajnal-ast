@@ -1,0 +1,137 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{url}
+\hypersetup{
+  pdftitle={Supplementary note: a k-uniform Roedl-Schacht theorem (not formally verified)},
+  pdfauthor={Michael Amor Righi},
+  pdfsubject={Mathematics - Combinatorics},
+  pdfkeywords={hypergraphs, Erdos-Hajnal, Roedl-Schacht, blow-up lemma}
+}
+
+% ---------------------------------------------------------------------------
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition*}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Named (fixed-label) results: Theorem B, Theorem B'.
+\theoremstyle{plain}
+\newcommand{\thmlabelname}{}
+\newtheorem*{namedthminner}{\thmlabelname}
+\newenvironment{namedthm}[1]
+  {\renewcommand{\thmlabelname}{#1}\begin{namedthminner}}
+  {\end{namedthminner}}
+\newcommand{\nref}[2]{\hyperref[#1]{#2}}
+
+\numberwithin{equation}{section}
+
+% ---------------------------------------------------------------------------
+% Notation
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Hb}{\overline{H}}
+\newcommand{\rhofull}{\rho_{\mathrm{full}}}
+\newcommand{\sigp}{\sigma'}
+\newcommand{\etap}{\eta'}
+\newcommand{\Kk}[1]{K^{(#1)}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\avg}{\operatorname*{avg}}
+\newcommand{\binent}{h}
+\newcommand{\REPO}{\url{https://github.com/righi/hypergraph-erdos-hajnal-ast}}
+\newcommand{\COMP}{\texttt{computations/}}
+
+\emergencystretch=3em
+\begin{document}
+
+\title[A $k$-uniform R\"odl--Schacht theorem]{Supplementary note: a $k$-uniform R\"odl--Schacht theorem\\ (not formally verified)}
+
+\author{Michael Amor Righi}
+\email{michael@righi.me}
+
+\date{Preprint, 2 December 2026}
+
+\begin{abstract}
+This note supplements the paper~\cite{Main}. Using the Entropy-Defect Blow-up Lemma of~\cite{Main} (through its Corollary~2), we prove a $k$-uniform analogue of a theorem of R\"odl and Schacht~\cite[Theorem~4]{RS} on complete partite subgraphs in hypergraphs that contain almost all simplices of a polyad, in which the admissible defect depends only on $k$ and on the desired constant $K$, and not on the simplex density. We also give a non-partite form, and a second, qualitative proof of~\cite[Theorem~C]{Main} that uses only a qualitative embedding lemma. \emph{The results of this note are not formally verified}, and the main results of~\cite{Main}, in particular its Theorems~C and~D, do not depend on them.
+
+\smallskip
+\noindent This preprint is licensed under CC BY 4.0.
+\end{abstract}
+
+\maketitle
+
+% ===========================================================================
+\section{Setting}\label{sec:setting}
+
+\emph{The results of this note are \textbf{not} machine-verified.} They were previously an appendix of~\cite{Main}; the formalization accompanying~\cite{Main} (available at \REPO) records the statement of Theorem~\nref{thm:B}{B} as a definition only, without proof, and nothing in it depends on that statement. We include these results because they give the $k$-uniform analogue of~\cite[Theorem~4]{RS}, which R\"odl and Schacht proved for $k=3$ (for $k=2$ it is a K\H{o}v\'ari--S\'os--Tur\'an-type statement), and because they give a second, qualitative route to~\cite[Theorem~C]{Main}.
+
+We use the notation of~\cite{Main}. Let $k\ge2$ and let $V_1,\dots,V_k$ be disjoint sets, each of size $N$. A \emph{polyad} $P$ on $(V_1,\dots,V_k)$ is a set of $(k-1)$-sets each having at most one vertex in each $V_i$. A \emph{simplex} of $P$ is a tuple $v=(v_1,\dots,v_k)\in V_1\times\dots\times V_k$ such that $\{v_\ell:\ell\ne i\}\in P$ for every $i\in[k]$. Write $\Sigma=\Sigma(P)$ for the set of simplices, $\sigp=|\Sigma|/N^k$, and, for $G\subseteq\Sigma$, $\etap=1-|G|/|\Sigma|$. ``$G\supseteq\Kk{k}(t,\dots,t)$'' means that there are $U_i\subseteq V_i$ with $|U_i|=t$ and $U_1\times\dots\times U_k\subseteq G$. Logarithms are to base $2$, and $\binent(x)=-x\log x-(1-x)\log(1-x)$. A $k$-graph $H$ on $n$ vertices is \emph{$k$-$(\varepsilon,\rho)$-dense} if for all pairwise disjoint $V_1,\dots,V_k\subseteq V(H)$ and every polyad $P$ on $(V_1,\dots,V_k)$ with at least $\varepsilon n^k$ simplices, at least $\rho|\Sigma(P)|$ of the simplices $(v_1,\dots,v_k)$ of $P$ satisfy $\{v_1,\dots,v_k\}\in H$. Finally, $R_{r,F}(t)$ is the largest $n$ such that some induced-$F$-free $r$-graph on $n$ vertices has neither itself nor its complement $\Hb$ containing $\Kk{r}(t,\dots,t)$~\cite{AST}.
+
+We use the following consequence of the Entropy-Defect Blow-up Lemma, proved (and formally verified) in~\cite{Main}.
+
+\phantomsection\label{cor:2}
+\begin{namedthm}{Corollary 2 \textup{(\cite[Corollary~2]{Main})}}
+Let $N\ge k^2$, $\sigp\ge\sigma>0$, $\etap\le\eta\le1/2$, and let $t$ be an integer with $2\le t\le\sqrt N/e$. If
+\begin{equation}\label{eq:cor2}
+\frac{k(2t)^{k-1}}{\sigma}+(2t)^k\binent(\eta)\le\frac18\,t\log N,
+\end{equation}
+then $G\supseteq\Kk{k}(t,\dots,t)$.
+\end{namedthm}
+
+% ===========================================================================
+\section{A \texorpdfstring{$k$}{k}-uniform R\"odl--Schacht theorem}\label{sec:B}
+
+\phantomsection\label{thm:B}
+\begin{namedthm}{Theorem B}
+Let $k\ge2$ and $K>0$, and let $\beta=\beta(k,K)=\max\{x\in[0,1/2]:\binent(x)\le2^{-(2k+3)}K^{-(k-1)}\}$. For every $c\in(0,1]$ there is $N_0(k,K,c)$ such that the following holds. If $P$ has at least $cN^k$ simplices, $N\ge N_0$ and $|G|\ge(1-\beta)|\Sigma|$, then $G\supseteq\Kk k(t,\dots,t)$ with $t=\lceil K(\log N)^{1/(k-1)}\rceil$.
+\end{namedthm}
+
+\begin{proof}
+Let $L=\log N$ and choose $N_0$ such that every $N\ge N_0$ satisfies: (a) $N\ge k^2$; (b) $KL^{1/(k-1)}>1$, so that $2\le t\le2KL^{1/(k-1)}$; (c) $2KL^{1/(k-1)}\le\sqrt N/e$; (d) $L^{1/(k-1)}\ge k2^{k+3}(2K)^{k-2}/c$ for $k\ge3$, or $L\ge64/c$ for $k=2$. We check \eqref{eq:cor2} of Corollary~\nref{cor:2}{2} with $\sigma=c$ and $\eta=\beta$. Simplex term: $k(2t)^{k-1}/c=t\cdot k2^{k-1}t^{k-2}/c\le tL/16$ by (d). Defect term: $(2t)^k\binent(\beta)\le t\cdot2^k(2K)^{k-1}L\cdot2^{-(2k+3)}K^{-(k-1)}=tL/16$. Apply Corollary~\nref{cor:2}{2}.
+\end{proof}
+
+The defining feature, as in~\cite[Theorem~4]{RS}, is the order of quantifiers: $\beta$ depends only on $(k,K)$ and not on the simplex density $c$.
+
+\begin{namedthm}{Theorem B$'$ (non-partite form)}
+Let $\beta'=\beta(k,2K)/2$ and $c>0$. Suppose an $n$-vertex $(k-1)$-graph $P$ has at least $cn^k$ $k$-cliques, and $H\subseteq K_k(P)$ satisfies $|H|\ge(1-\beta')|K_k(P)|$. If $n\ge n_0(k,K,c)$, then $H$ contains a complete $k$-partite $k$-graph with parts of size at least $K(\log n)^{1/(k-1)}$.
+\end{namedthm}
+
+\begin{proof}
+Let $N=\lfloor n/k\rfloor$ and choose an ordered $k$-tuple of disjoint $N$-sets uniformly at random. Each ordered $k$-tuple of distinct vertices is transversal with probability $N^k/(n)_k$. Let $\mathrm{simp}$ be the number of transversal ordered cliques and $\mathrm{bad}$ the number of those not in $H$. Then $\E[\mathrm{simp}]\ge k!\,cN^k$ and $\E[\mathrm{bad}]\le\beta'\E[\mathrm{simp}]$, so $\E[\mathrm{simp}-\mathrm{bad}/(2\beta')]\ge\E[\mathrm{simp}]/2$. Fix an outcome with $\mathrm{simp}-\mathrm{bad}/(2\beta')\ge\E[\mathrm{simp}]/2$. Then $\mathrm{simp}\ge cN^k$ and $\mathrm{bad}\le2\beta'\mathrm{simp}$, so $\sigp\ge c$ and $\etap\le\beta(k,2K)$. Theorem~B with $2K$ in place of $K$ gives parts of size at least $2K(\log N)^{1/(k-1)}$. For $n\ge4k^2$ we have $N\ge\sqrt n$, so $\log N\ge\frac12\log n$, and $2\cdot2^{-1/(k-1)}\ge1$ gives parts of size at least $K(\log n)^{1/(k-1)}$. Take $n_0=\max(4k^2,k(N_0(k,2K,c)+1))$.
+\end{proof}
+
+\section{A qualitative route to the question of Amir, Shapira and Tyomkyn}\label{sec:route}
+This route uses only the qualitative embedding statement: for each $k$-graph $F$ and each $\rho\in(0,1/2]$ there is $\varepsilon=\varepsilon(F,\rho)>0$ such that, for all large $n$, if $H$ and $\Hb$ are both $k$-$(\varepsilon,\rho)$-dense then $H$ contains an induced copy of $F$. \cite[Lemma~6.1]{Main} provides this, and so does the regularity-based lemma referred to in~\cite[\S5]{CFS} and~\cite{RRS}.
+
+\begin{proof}[Second proof of {\cite[Theorem~C]{Main}}]
+Let $k=r$ and fix $K>0$. Let $\beta=\beta(k,K)$, and let $\varepsilon=\varepsilon(F,\beta)$ and $n_1$ come from the embedding statement with $\rho=\beta$. Put $n_0=\max(n_1,N_0(k,K,\varepsilon))$. If $H$ is induced-$F$-free on $n\ge n_0$ vertices, one of $H,\Hb$ (call it $\hat H$) is not $k$-$(\varepsilon,\beta)$-dense, so there are disjoint $V_1,\dots,V_k$ and a polyad $P$ with at least $\varepsilon n^k$ simplices, fewer than a $\beta$-proportion of which lie in $\hat H$. Let $H^*$ be the other one of $H,\Hb$ and $G=\{v\in\Sigma(P):\{v_1,\dots,v_k\}\in H^*\}$; then $|G|>(1-\beta)|\Sigma(P)|$. Pad each $V_i$ to size exactly $n$; $\Sigma(P)$ is unchanged and $\sigp\ge\varepsilon$. Theorem~B (with $N=n$) gives $U_i\subseteq V_i$ with $|U_i|=t\ge K(\log n)^{1/(k-1)}$ and $U_1\times\dots\times U_k\subseteq G$; no $U_i$ contains a padded vertex, since a padded vertex lies in no simplex. So $\Kk k(t,\dots,t)\subseteq H^*$.
+
+$R_{r,F}(t)$ is finite, being at most $2^{O(t^{r-1})}$ by~\cite{Erd} (see~\cite[eq.~(1)]{AST}). If $R_{r,F}(t)\ge n_0(K)$, take a witness $H$ on $n=R_{r,F}(t)$ vertices. The above gives $t'\ge K(\log n)^{1/(r-1)}$ with $\Kk r(t',\dots,t')$ in $H$ or $\Hb$; since neither contains $\Kk r(t,\dots,t)$, $t'\le t-1$, so $\log n<(t/K)^{r-1}$. Hence $\log R_{r,F}(t)\le\max(\log n_0(K),(t/K)^{r-1})$, so $\limsup_t\log R_{r,F}(t)/t^{r-1}\le K^{-(r-1)}$. Let $K\to\infty$.
+\end{proof}
+
+This shows that the bare answer to the question of Amir, Shapira and Tyomkyn depends only on \cite[Theorem~1]{Main} (through Corollary~\nref{cor:2}{2} and Theorem~\nref{thm:B}{B}) together with a known embedding lemma.
+
+% ===========================================================================
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -15,13 +15,17 @@
 ## Contents
 | Path | What |
 |---|---|
-| `paper/` | Manuscript (LaTeX source, `main.pdf`, `refs.bib`) |
-| `lean/` | Complete Lean 4 formalization; see `lean/README.md` |
+| `paper/entropy-defect-blowup-AST.tex`, `.pdf` | Manuscript (LaTeX source and PDF); bibliography `paper/refs.bib`; build with `make -C paper` |
+| `paper/supplement-theorem-B.tex`, `.pdf` | Supplementary note on Theorem B (not formally verified) |
+| `computations/` | Python scripts (standard library only) that regenerate every numerical table and computational claim of the paper; see `computations/README.md` |
+| `lean/` | Complete Lean 4 formalization (Lake project, library `P1Lean`); see `lean/README.md` |
+| `lean/P1Lean/Statements.lean` | The paper's main results as `Prop`-valued specifications `P1.Spec.*`; `lean/P1Lean/Final.lean` proves each one |
 | `lean/P1Lean/STATEMENTS.md` | How the formal definitions and statements correspond to the paper |
 | `lean/P1Lean/AST_AUDIT.md` | Independent statement-fidelity audit against the original question |
+| `lean/P1Lean/Supplementary/TheoremBStatement.lean` | Statement of Theorem B only (**not proved**; no theorem asserts it) |
 | `docs/independent/` | Reading notes from the two independent formalizations of the question |
 | `docs/NOVELTY.md` | Concise literature and novelty audit |
-| `verification/` | Closure audit, independent kernel re-check (nanoda), clean-build script and evidence |
+| `verification/` | Clean-room script, closure audit, independent kernel re-check (nanoda), negative controls, evidence of recorded runs (`VERIFICATION.md`, `REPRODUCE.md`) |
 | `AI-DISCLOSURE.md` | How AI systems were used |
 
 ## Verification status
@@ -29,20 +33,21 @@
   - Theorem 1 and Corollaries 2–3;
   - the embedding lemma (Lemma 6.1);
   - Theorems C and D;
-  - the self-contained statements `amir_shapira_tyomkyn_question` and `amir_shapira_tyomkyn_quantitative`.
-- **Axioms:** only `propext`, `Classical.choice` and `Quot.sound`. No `sorry` and no `native_decide` appear in any closure.
-- **Independent kernel:** nanoda 0.4.31 re-checked 31,344 declarations with no errors.
-- **Not formally verified:** Theorem B (a k-uniform Rödl–Schacht theorem, in the appendix). Theorems C and D do not use it.
+  - the self-contained statements `amir_shapira_tyomkyn_question` and `amir_shapira_tyomkyn_quantitative`, whose statements use only Lean core and Mathlib.
+- **Statements are kernel-linked to their specifications:** each `P1.X_final` theorem has as its declared type the `Prop`-valued specification `P1.Spec.X` of `Statements.lean`; the closure audit checks this.
+- **Axioms:** only `propext`, `Classical.choice` and `Quot.sound`. The library contains no `sorry`, no `admit`, no `axiom` declaration and no `native_decide`; `lake build` prints no `declaration uses 'sorry'` warning.
+- **Independent kernel:** nanoda 0.4.31 re-checks the exported closure of the 15 main declarations, Mathlib included, with unpermitted axioms treated as a hard error. Negative controls (a scratch module with an axiom and a `sorry`) confirm that the build check, source scan, closure audit and nanoda each reject them. Recorded runs and results: `verification/VERIFICATION.md`.
+- **Not formally verified:** Theorem B (a k-uniform Rödl–Schacht theorem, in the supplementary note). It appears in Lean only as a statement (`P1.Unproved.theoremB`). Theorems C and D do not use it.
 - **No human expert has yet reviewed the mathematics.** Lean certifies correctness relative to the formal statements; their fidelity is documented in `STATEMENTS.md` and `AST_AUDIT.md`.
 
 ## Build and check
 ```bash
 cd lean
-lake exe cache get      # Mathlib build cache
-lake build              # ~18k jobs; only this project's modules compile
-lake env lean P1Lean/AST.lean    # prints nothing on success
+lake exe cache get              # Mathlib build cache
+lake build                      # ~18k jobs; only this project's 17 modules compile; no sorry warnings
+lake env lean P1Lean/AST.lean   # 23 lines "... depends on axioms: [propext, Classical.choice, Quot.sound]"
 ```
-To check the axioms, run `#print axioms amir_shapira_tyomkyn_question` in a file that imports `P1Lean.AST`. For a clean-room rebuild with the export and the nanoda re-check, see `verification/REPRODUCE.md`. Expect 13 `declaration uses 'sorry'` warnings, all from `lean/P1Lean/Statements.lean`. They come from statement stubs whose proved versions are in `Final.lean`; the closure audit confirms the main theorems never reach them.
+`lake env lean P1Lean/Final.lean` prints the same axiom line for each of the 11 `P1.*_final` theorems, and `lake env lean ../verification/Audit.lean` (from `lean/`) runs the full closure audit. For the clean-room rebuild with the source scan, export, nanoda re-check and negative controls, see `verification/REPRODUCE.md`. The paper builds with `make -C paper`, and the computations run with `make -C paper computations`.
 
 ## License
 Code: Apache-2.0. Manuscript and documentation: CC BY 4.0. See `LICENSE.md`.

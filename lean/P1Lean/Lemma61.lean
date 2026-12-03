@@ -3,8 +3,8 @@ import P1Lean.Defs
 /-!
 # Lemma 6.1 (counting embedding lemma), §6.1 of proof-v3.md
 
-Proved without `sorry`. The main theorems `P1.lemma61'` and `P1.lemma61_count'` have exactly
-the types of `P1.lemma61` and `P1.lemma61_count` in `Statements.lean`.
+Proved without `sorry`. The main theorems `P1.lemma61'` and `P1.lemma61_count'` state exactly
+the specifications `P1.Spec.lemma61` and `P1.Spec.lemma61_count` of `Statements.lean` (unfolded).
 
 Proof structure (following the paper):
 * `L61.exists_parts`: disjoint parts `U_1,…,U_f` of size `m = ⌊n/f⌋`.
@@ -362,7 +362,7 @@ lemma exists_parts [Fintype α] (f : ℕ) (hf : 1 ≤ f) (hn : 2 * f ≤ Fintype
 end L61
 
 open L61 in
-/-- **Lemma 6.1, counting part.** Same type as `P1.lemma61_count` in `Statements.lean`. -/
+/-- **Lemma 6.1, counting part.** States exactly `P1.Spec.lemma61_count` (unfolded). -/
 theorem lemma61_count' (k f : ℕ) (hk : 2 ≤ k) (hf : 1 ≤ f) (F : Finset (Finset (Fin f)))
     (hF : IsUniform k F) (ρ : ℝ) (hρ0 : 0 < ρ) (hρ : ρ ≤ 1 / 2)
     {α : Type*} [DecidableEq α] [Fintype α] (H : Finset (Finset α)) (hH : IsUniform k H)
@@ -440,7 +440,7 @@ theorem lemma61_count' (k f : ℕ) (hk : 2 ≤ k) (hf : 1 ≤ f) (F : Finset (Fi
   have h6 : 0 ≤ ρ ^ (f.choose k) * a := mul_nonneg hρM ha
   nlinarith [mul_nonneg h6 (by linarith : (0 : ℝ) ≤ 1 - 2 * ρ)]
 
-/-- **Lemma 6.1, existence part.** Same type as `P1.lemma61` in `Statements.lean`. -/
+/-- **Lemma 6.1, existence part.** States exactly `P1.Spec.lemma61` (unfolded). -/
 theorem lemma61' (k f : ℕ) (hk : 2 ≤ k) (hf : 1 ≤ f) (F : Finset (Finset (Fin f)))
     (hF : IsUniform k F) (ρ : ℝ) (hρ0 : 0 < ρ) (hρ : ρ ≤ 1 / 2)
     {α : Type*} [DecidableEq α] [Fintype α] (H : Finset (Finset α)) (hH : IsUniform k H)

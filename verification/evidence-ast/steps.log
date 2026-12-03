@@ -1,0 +1,19 @@
+[2026-12-03T02:45:42Z] WORKDIR=$WORKDIR REPO_URL=(development repository) REPO_REF=p1-ast-toplevel-2026-12-02 EXPORT_MODULE=P1Lean.AST CAP_MEM=32G CAPPER=systemd SLOTS=12
+[2026-12-03T02:45:42Z] EXPORT_DECLS=amir_shapira_tyomkyn_question amir_shapira_tyomkyn_quantitative ASTA_question ASTB_question P1.theorem1_final P1.corollary2_final P1.corollary3_final P1.lemma61_final P1.lemma61_count_final P1.theoremD_final P1.theoremD_ramsey_final P1.theoremD_ramseyR_final P1.theoremC_final P1.theoremC_littleO_final P1.hb_le_final
+[2026-12-03T02:45:42Z] start 0 (s0_clone)
+[2026-12-03T02:45:42Z] done  0 (s0_clone) in 0 s
+[2026-12-03T02:45:42Z] start a (sa_toolchain)
+[2026-12-03T02:46:48Z] done  a (sa_toolchain) in 66 s
+[2026-12-03T02:46:48Z] start b (sb_build)
+[2026-12-03T02:49:01Z] done  b (sb_build) in 133 s
+[2026-12-03T02:49:01Z] start c (sc_scan)
+[2026-12-03T02:49:01Z] done  c (sc_scan) in 0 s
+[2026-12-03T02:49:01Z] start d (sd_audit)
+[2026-12-03T02:49:54Z] done  d (sd_audit) in 53 s
+[2026-12-03T02:49:54Z] start e (se_export_nanoda)
+[2026-12-03T02:50:09Z] done  e (se_export_nanoda) in 15 s
+[2026-12-03T02:50:09Z] start h (sh_hashes)
+[2026-12-03T02:50:10Z] done  h (sh_hashes) in 1 s
+[2026-12-03T02:50:10Z] start s (ss_summary)
+[2026-12-03T02:50:11Z] done  s (ss_summary) in 1 s
+[2026-12-03T02:50:11Z] ALL STEPS DONE

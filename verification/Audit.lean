@@ -1,17 +1,34 @@
 /-
-P1 audit script (NOT part of the P1Lean library; it lives outside the repository).
-Run from the P1Lean checkout:   lake env lean <path>/Audit.lean
-(optionally AUDIT_DECLS="P1.a P1.b ..." to change the roots; default: the 11 main results)
-For each main declaration it computes the full constant closure (types, definition values,
-theorem proofs, opaque values, inductive constructors/recursors) and reports
-  * axioms in the closure (expected: exactly propext, Classical.choice, Quot.sound)
-  * sorryAx, Lean.ofReduceBool / Lean.ofReduceNat (native_decide), Lean.trustCompiler
-  * opaque, partial, unsafe, @[extern], @[implemented_by] constants in the closure
-  * per-package / per-module counts, and any module outside core/Mathlib(+deps)/P1Lean.
-Closure listings are written to $AUDIT_OUT (default: current directory).
+Closure audit for the P1Lean formalization. It is NOT part of the library.
+Run it from the Lake project directory (lean/):   lake env lean ../verification/Audit.lean
+Optional environment variables:
+  AUDIT_DECLS  space-separated roots (default: the 15 main declarations listed in `defaultRoots`)
+  AUDIT_OUT    directory for the closure listings (default: current directory)
+
+It imports the whole library (`import P1Lean`, which imports every module) and reports:
+
+* for each root, the full constant closure (types, definition values, theorem proofs, opaque
+  values, inductive constructors/recursors) and in it
+  - the axioms (required: exactly propext, Classical.choice, Quot.sound)
+  - sorryAx, Lean.ofReduceBool / ofReduceNat / reduceBool / reduceNat, Lean.trustCompiler, and
+    the unproved statements of `Supplementary/TheoremBStatement.lean` (forbidden)
+  - opaque, partial, unsafe, @[extern], @[implemented_by] constants
+  - per-package / per-module counts, and any module outside core/Mathlib(+deps)/P1Lean
+* for each root `P1.X_final`: it is a theorem whose declared type is literally the constant
+  `P1.Spec.X` (same universe parameters), and `P1.Spec.X` is a `def` of type `Prop`
+* for the whole library (every declaration of every `P1Lean*` module, including the
+  statement-only supplementary file): no `axiom` declaration, no declaration whose type or value
+  mentions sorryAx, and the closure of all library declarations has no sorryAx and no axiom
+  outside the three standard ones
+* for each root, which P1Lean constants its *statement* depends on
+
+The command `#p1ControlAudit` is used only by the negative controls of `reproduce-clean.sh`. They
+generate a scratch module `NegControl` outside the library and a copy of this file that imports it
+and ends with `#p1ControlAudit` instead of `#p1ClosureAudit`; the same functions then run on the
+scratch module.
 -/
 import Lean
-import P1Lean.Final
+import P1Lean
 
 open Lean Meta Elab Command
 
@@ -61,7 +78,11 @@ def modOf (env : Environment) (c : Name) : Name :=
 
 def sortNames (a : Array Name) : Array Name := a.qsort (·.toString < ·.toString)
 
+def permittedAxioms : Array Name := #[``Classical.choice, ``Quot.sound, ``propext]
+
 def defaultRoots : Array Name := #[
+  `amir_shapira_tyomkyn_question, `amir_shapira_tyomkyn_quantitative,
+  `ASTA_question, `ASTB_question,
   ``P1.theorem1_final, ``P1.corollary2_final, ``P1.corollary3_final, ``P1.lemma61_final,
   ``P1.lemma61_count_final, ``P1.theoremD_final, ``P1.theoremD_ramsey_final,
   ``P1.theoremD_ramseyR_final, ``P1.theoremC_final, ``P1.theoremC_littleO_final,
@@ -75,19 +96,26 @@ def getRoots : IO (Array Name) := do
     return if ws.isEmpty then defaultRoots else ws.toArray
   | none => return defaultRoots
 
-/-- Constants that must NOT be reachable (the intentionally unproved statements). -/
+/-- Constants that must NOT be reachable from any root. -/
 def forbidden : Array Name := #[``sorryAx, `Lean.ofReduceBool, `Lean.ofReduceNat,
   `Lean.reduceBool, `Lean.reduceNat, `Lean.trustCompiler,
-  `P1.theoremB, `P1.betaB_spec, `P1.theorem1, `P1.corollary2, `P1.corollary3, `P1.lemma61,
-  `P1.lemma61_count, `P1.theoremD, `P1.theoremD_ramsey, `P1.theoremD_ramseyR, `P1.theoremC,
-  `P1.theoremC_littleO, `P1.hb_le]
+  `P1.Unproved.theoremB, `P1.Unproved.betaB_spec]
 
-def auditOne (n : Name) : CommandElabM Unit := do
+/-- Does the declaration's own type or value mention `sorryAx`? -/
+def usesSorryDirectly (ci : ConstantInfo) : Bool :=
+  let es := #[ci.type] ++ ((ci.value? (allowOpaque := true)).toArray)
+  es.any (·.getUsedConstants.contains ``sorryAx)
+
+/-- The axioms in a closure, sorted. -/
+def closureAxioms (env : Environment) (s : NameSet) : Array Name :=
+  sortNames (s.toArray.filter fun c => env.find? c matches some (.axiomInfo _))
+
+/-- Report for one root; `reproduce-clean.sh` checks the key lines. -/
+def auditOne (n : Name) (writeFiles : Bool := true) : CommandElabM Unit := do
   let env ← getEnv
   let s := fullClosure env #[n]
   let mut counts : Std.HashMap String Nat := {}
   let mut mods : Std.HashMap Name Nat := {}
-  let mut axs : Array Name := #[]
   let mut opaques : Array Name := #[]
   let mut partials : Array Name := #[]
   let mut unsafes : Array Name := #[]
@@ -100,18 +128,19 @@ def auditOne (n : Name) : CommandElabM Unit := do
     let pkg := pkgOf m
     counts := counts.insert pkg (counts.getD pkg 0 + 1)
     mods := mods.insert m (mods.getD m 0 + 1)
-    if ci matches .axiomInfo _ then axs := axs.push c
     if ci matches .opaqueInfo _ then opaques := opaques.push c
     if ci.isPartial then partials := partials.push c
     if ci.isUnsafe then unsafes := unsafes.push c
     if isExtern env c then externs := externs.push c
     if (Compiler.implementedByAttr.getParam? env c).isSome then implBy := implBy.push c
     lines := lines.push s!"{c}\t{m}\t{pkg}"
-  let out := ((← IO.getEnv "AUDIT_OUT").getD ".")
-  IO.FS.writeFile (System.FilePath.mk out / s!"closure-{n}.tsv") (String.intercalate "\n" lines.toList ++ "\n")
-  let modLines := (mods.toList.toArray.qsort (·.1.toString < ·.1.toString)).map
-    fun (m, k) => s!"{m}\t{pkgOf m}\t{k}"
-  IO.FS.writeFile (System.FilePath.mk out / s!"modules-{n}.tsv") (String.intercalate "\n" modLines.toList ++ "\n")
+  if writeFiles then
+    let out := ((← IO.getEnv "AUDIT_OUT").getD ".")
+    IO.FS.writeFile (System.FilePath.mk out / s!"closure-{n}.tsv") (String.intercalate "\n" lines.toList ++ "\n")
+    let modLines := (mods.toList.toArray.qsort (·.1.toString < ·.1.toString)).map
+      fun (m, k) => s!"{m}\t{pkgOf m}\t{k}"
+    IO.FS.writeFile (System.FilePath.mk out / s!"modules-{n}.tsv") (String.intercalate "\n" modLines.toList ++ "\n")
+  let axs := closureAxioms env s
   logInfo m!"closure of {n}: {s.size} constants in {mods.size} modules"
   for (k, v) in counts.toList.toArray.qsort (·.1 < ·.1) do
     let nm := (mods.toList.filter (fun (m, _) => pkgOf m == k)).length
@@ -120,18 +149,51 @@ def auditOne (n : Name) : CommandElabM Unit := do
   logInfo m!"  P1Lean modules: {p1mods.map fun (m, k) => s!"{m}:{k}"}"
   let other := (mods.toList.filter (fun (m, _) => (pkgOf m).startsWith "OTHER")).toArray
   logInfo m!"  modules outside core/Mathlib(+deps)/P1Lean: {other.map (·.1)}"
-  logInfo m!"axioms in closure: {sortNames axs}"
-  logInfo m!"axioms exactly [Classical.choice, Quot.sound, propext]: {sortNames axs == #[``Classical.choice, ``Quot.sound, ``propext]}"
+  logInfo m!"axioms in closure: {axs}"
+  logInfo m!"axioms exactly [Classical.choice, Quot.sound, propext]: {axs == permittedAxioms}"
+  logInfo m!"unpermitted axioms in closure: {axs.filter (!permittedAxioms.contains ·)}"
   logInfo m!"forbidden constants present: {forbidden.filter s.contains}"
   logInfo m!"sorryAx in closure: {s.contains ``sorryAx}"
   logInfo m!"Lean.ofReduceBool/ofReduceNat (native_decide) in closure: {s.contains `Lean.ofReduceBool || s.contains `Lean.ofReduceNat}"
   logInfo m!"Lean.trustCompiler in closure: {s.contains `Lean.trustCompiler}"
   logInfo m!"P1Lean.Statements constants in closure: {(sortNames s.toArray).filter (fun c => modOf env c == `P1Lean.Statements)}"
+  logInfo m!"P1Lean.Supplementary constants in closure: {(sortNames s.toArray).filter (fun c => (`P1Lean.Supplementary).isPrefixOf (modOf env c))}"
   logInfo m!"partial defs in closure ({partials.size}): {partials}"
   logInfo m!"unsafe constants in closure ({unsafes.size}): {unsafes}"
   logInfo m!"opaque constants in closure ({opaques.size}): {opaques}"
   logInfo m!"@[extern] constants in closure ({externs.size}): {externs}"
   logInfo m!"@[implemented_by] constants in closure ({implBy.size}): {implBy}"
+
+/-- Scan every declaration of the modules selected by `inLib`: `axiom` declarations,
+declarations whose own type or value mentions `sorryAx`, and the closure of all of them. -/
+def libraryScan (label : String) (inLib : Name → Bool) (writeModules : Bool) : CommandElabM Unit := do
+  let env ← getEnv
+  let mut mods : Array Name := #[]
+  let mut decls : Array Name := #[]
+  for i in [:env.header.moduleNames.size] do
+    let m := env.header.moduleNames[i]!
+    if inLib m then
+      mods := mods.push m
+      decls := decls ++ env.header.moduleData[i]!.constNames
+  let mut axiomDecls : Array Name := #[]
+  let mut sorryDecls : Array Name := #[]
+  for c in decls do
+    let some ci := env.find? c | continue
+    if ci matches .axiomInfo _ then axiomDecls := axiomDecls.push c
+    if usesSorryDirectly ci then sorryDecls := sorryDecls.push c
+  let cl := fullClosure env decls
+  let axs := closureAxioms env cl
+  if writeModules then
+    let out := ((← IO.getEnv "AUDIT_OUT").getD ".")
+    IO.FS.writeFile (System.FilePath.mk out / "library-modules.txt")
+      (String.intercalate "\n" ((sortNames mods).map toString).toList ++ "\n")
+  logInfo m!"{label}: {mods.size} modules, {decls.size} declarations: {sortNames mods}"
+  logInfo m!"{label}: axiom declarations: {sortNames axiomDecls}"
+  logInfo m!"{label}: declarations whose type or value uses sorryAx: {sortNames sorryDecls}"
+  logInfo m!"{label}: closure of all declarations: {cl.size} constants"
+  logInfo m!"{label}: axioms in closure: {axs}"
+  logInfo m!"{label}: axioms in closure within [Classical.choice, Quot.sound, propext]: {axs.all permittedAxioms.contains}"
+  logInfo m!"{label}: sorryAx in closure: {cl.contains ``sorryAx}"
 
 elab "#p1ClosureAudit" : command => do
   let auditRoots ← getRoots
@@ -144,24 +206,24 @@ elab "#p1ClosureAudit" : command => do
   logInfo m!"union closure of all {auditRoots.size} main declarations: {u.size} constants"
   let p1 := (sortNames u.toArray).filter (fun c => pkgOf (modOf env c) == "P1Lean")
   logInfo m!"P1Lean constants in union closure: {p1.size}"
-  -- P1Lean declarations whose own type/value mention sorryAx directly (expect: only Statements.lean)
-  let mut withSorry : Array Name := #[]
-  for (c, ci) in env.constants.toList do
-    if pkgOf (modOf env c) == "P1Lean" then
-      let es := #[ci.type] ++ ((ci.value? (allowOpaque := true)).toArray)
-      if es.any (·.getUsedConstants.contains ``sorryAx) then withSorry := withSorry.push c
-  logInfo m!"P1Lean declarations (whole library) that use sorryAx directly: {sortNames withSorry}"
-  logInfo m!"  of which in the union closure: {withSorry.filter u.contains}"
-  -- the proved types must be syntactically identical (Expr ==, same universe params) to Statements.lean
+  -- the whole library: every declaration of every P1Lean module
+  libraryScan "whole library" (fun m => m.getRoot == `P1Lean) true
+  -- specification check: P1.X_final is a theorem whose declared type is the constant P1.Spec.X
   for n in auditRoots do
     let s := n.getString!
     unless s.endsWith "_final" do continue
-    let stmt := Name.mkStr n.getPrefix (String.intercalate "_" (s.splitOn "_").dropLast)
-    match env.find? n, env.find? stmt with
+    let x := String.intercalate "_" (s.splitOn "_").dropLast
+    let spec := Name.mkStr (Name.mkStr n.getPrefix "Spec") x
+    match env.find? n, env.find? spec with
     | some a, some b =>
-      logInfo m!"type of {n} == type of {stmt} ({modOf env stmt}): {a.type == b.type && a.levelParams == b.levelParams}"
-    | some _, none => logInfo m!"type comparison {n}: no Statements counterpart {stmt}"
-    | _, _ => logInfo m!"type comparison {n} vs {stmt}: MISSING"
+      let isThm := a matches .thmInfo _
+      let isDefProp := (b matches .defnInfo _) && b.type == .sort .zero
+      let sameType := a.type == mkConst spec (a.levelParams.map mkLevelParam) &&
+        a.levelParams == b.levelParams
+      logInfo m!"declared type of {n} is the constant {spec}: {isThm && sameType}"
+      logInfo m!"{spec} is a def : Prop: {isDefProp}"
+    | some _, none => logInfo m!"specification check {n}: MISSING {spec}"
+    | _, _ => logInfo m!"specification check {n} vs {spec}: MISSING"
   -- constants mentioned in each root's STATEMENT (type), transitively through definitions, that
   -- come from P1Lean modules (a self-contained statement should mention none)
   for n in auditRoots do
@@ -173,35 +235,21 @@ elab "#p1ClosureAudit" : command => do
     logInfo m!"statement of {n}: P1Lean constants used directly: {direct}"
     logInfo m!"statement of {n}: P1Lean non-theorem constants reachable through the statement's definitions ({viaDefs.size}): {viaDefs}"
     logInfo m!"statement of {n}: modules outside core/Mathlib(+deps) reachable from the statement: {(sortNames tcl.toArray).filter (fun c => let p := pkgOf (modOf env c); p != "Mathlib" && p != "core (Init/Std/Lean)" && p != "Batteries" && p != "other Mathlib deps") |>.map (modOf env ·) |>.toList.eraseDups}"
-  -- negative control: the traversal must find sorryAx in the closure of the sorry'd statements
-  for n in #[`P1.theorem1, `P1.theoremD, `P1.theoremB] do
-    logInfo m!"negative control: sorryAx in closure of {n} (expect true): {(fullClosure env #[n]).contains ``sorryAx}"
 
-/-! ### Axioms (kernel-level report of Lean itself) -/
-#print axioms P1.theorem1_final
-#print axioms P1.corollary2_final
-#print axioms P1.corollary3_final
-#print axioms P1.lemma61_final
-#print axioms P1.lemma61_count_final
-#print axioms P1.theoremD_final
-#print axioms P1.theoremD_ramsey_final
-#print axioms P1.theoremD_ramseyR_final
-#print axioms P1.theoremC_final
-#print axioms P1.theoremC_littleO_final
-#print axioms P1.hb_le_final
+/-- Negative controls: the same functions applied to the scratch module `NegControl` generated by
+`reproduce-clean.sh` (an `axiom`, a theorem using it, and a theorem proved by `sorry`). Each
+`control:` line states the value that a working audit must print. -/
+elab "#p1ControlAudit" : command => do
+  let env ← getEnv
+  for n in #[`NegControl.uses_bogus, `NegControl.uses_sorry] do
+    unless env.contains n do throwError "control declaration {n} not found"
+    auditOne n (writeFiles := false)
+  let sB := fullClosure env #[`NegControl.uses_bogus]
+  let sS := fullClosure env #[`NegControl.uses_sorry]
+  logInfo m!"control: unpermitted axioms in closure of NegControl.uses_bogus (expect [NegControl.bogus]): {(closureAxioms env sB).filter (!permittedAxioms.contains ·)}"
+  logInfo m!"control: axiom set of NegControl.uses_bogus accepted (expect false): {closureAxioms env sB == permittedAxioms}"
+  logInfo m!"control: sorryAx in closure of NegControl.uses_sorry (expect true): {sS.contains ``sorryAx}"
+  logInfo m!"control: axiom set of NegControl.uses_sorry accepted (expect false): {closureAxioms env sS == permittedAxioms}"
+  libraryScan "control: scratch module NegControl" (fun m => m == `NegControl) false
 
-/-! ### Statements -/
-#check @P1.theorem1_final
-#check @P1.corollary2_final
-#check @P1.corollary3_final
-#check @P1.lemma61_final
-#check @P1.lemma61_count_final
-#check @P1.theoremD_final
-#check @P1.theoremD_ramsey_final
-#check @P1.theoremD_ramseyR_final
-#check @P1.theoremC_final
-#check @P1.theoremC_littleO_final
-#check @P1.hb_le_final
-
-/-! ### Dependency closures -/
 #p1ClosureAudit

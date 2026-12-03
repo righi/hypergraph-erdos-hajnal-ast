@@ -1,0 +1,47 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{AST}
+Michal Amir, Asaf Shapira, and Mykhaylo Tyomkyn, \emph{Two
+  {E}rd{\H{o}}s--{H}ajnal-type theorems in hypergraphs}, J. Combin. Theory Ser.
+  B \textbf{146} (2021), 417--438,
+  \href{https://doi.org/10.1016/j.jctb.2020.03.001}{doi:10.1016/j.jctb.2020.03.001};
+  arXiv:1805.07781.
+
+\bibitem{CFS}
+David Conlon, Jacob Fox, and Benny Sudakov, \emph{Erd{\H{o}}s--{H}ajnal-type
+  theorems in hypergraphs}, J. Combin. Theory Ser. B \textbf{102} (2012),
+  no.~5, 1142--1154,
+  \href{https://doi.org/10.1016/j.jctb.2012.05.005}{doi:10.1016/j.jctb.2012.05.005};
+  arXiv:1104.5544.
+
+\bibitem{Erd}
+Paul Erd{\H{o}}s, \emph{On extremal problems of graphs and generalized graphs},
+  Israel J. Math. \textbf{2} (1964), no.~3, 183--190,
+  \href{https://doi.org/10.1007/BF02759942}{doi:10.1007/BF02759942}.
+
+\bibitem{RRS}
+Christian Reiher, Vojt{\v{e}}ch R{\"o}dl, and Mathias Schacht, \emph{On a
+  generalisation of {M}antel's theorem to uniformly dense hypergraphs}, Int.
+  Math. Res. Not. IMRN (2018), no.~16, 4899--4941,
+  \href{https://doi.org/10.1093/imrn/rnx017}{doi:10.1093/imrn/rnx017};
+  arXiv:1607.07068.
+
+\bibitem{Main}
+Michael~Amor Righi, \emph{An entropy-defect blow-up lemma for hypergraphs and a
+  question of {A}mir, {S}hapira and {T}yomkyn}, Preprint, 2 December 2026.
+  Available at \url{https://github.com/righi/hypergraph-erdos-hajnal-ast} (file
+  \texttt{paper/entropy-defect-blowup-AST.pdf}), 2026.
+
+\bibitem{RS}
+Vojt{\v{e}}ch R{\"o}dl and Mathias Schacht, \emph{Complete partite subgraphs in
+  dense hypergraphs}, Random Structures Algorithms \textbf{41} (2012), no.~4,
+  557--573, \href{https://doi.org/10.1002/rsa.20441}{doi:10.1002/rsa.20441}.
+
+\end{thebibliography}

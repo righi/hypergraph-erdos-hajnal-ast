@@ -1,9 +1,17 @@
 # P1Lean: formal statements vs. proof-v3.md
 
 Source: `attempts/P1/proof-v3.md` (draft v3, 2026-12-02).
-Files: `P1Lean/Defs.lean` (definitions plus sanity `example`s, no `sorry`) and
-`P1Lean/Statements.lean` (13 statements, each proved by `sorry`).
+Files: `P1Lean/Defs.lean` (definitions plus sanity `example`s), `P1Lean/Statements.lean` (11 statements, as
+`Prop`-valued specifications `P1.Spec.*`, all proved in `Final.lean`) and
+`P1Lean/Supplementary/TheoremBStatement.lean` (the 2 statements of the supplementary Theorem B, as `Prop`-valued
+definitions `P1.Unproved.*`, **not proved**). There is no `sorry` anywhere in the library.
 Everything lives in namespace `P1`.
+
+**Mechanism.** A specification is a definition `def Spec.X : Prop := ∀ (binders), conclusion` whose binders,
+hypotheses and conclusion are exactly those of the paper's statement (universe-polymorphic, `Type u`, where the
+statement quantifies over an ambient type). `Final.lean` proves it by `theorem X_final : Spec.X := ...`, whose declared
+type is the specification constant itself. The kernel checks the proof against the specification, so the paper only
+needs to be compared with `Statements.lean` and `Defs.lean`.
 
 ## Global conventions
 
@@ -33,8 +41,8 @@ Everything lives in namespace `P1`.
 | `IsDense k ε ρ H` | k-(ε,ρ)-dense (§6 Definition) | Quantifies over **all** pairwise disjoint `V : Fin k → Finset α` (any sizes, empty allowed) and **all** `P` with `IsPartiteGraph k V P` and `ε·n^k ≤ \|Σ(P)\|`, where `n = Fintype.card α = \|V(H)\|`. Conclusion: `ρ·\|Σ(P)\| ≤ #{v ∈ Σ(P) : {v_1,…,v_k} ∈ H}`, with the set written `univ.image v`. Literal. |
 | `RamseyWitness r F t n` | "some induced-F-free r-graph on n vertices has neither G nor Ḡ ⊇ K^{(r)}_{t,…,t}" | Vertex set `Fin n`. This loses nothing, because all notions are invariant under relabelling. |
 | `ramseyR r F t := sSup {n \| RamseyWitness r F t n}` | R_{r,F}(t) = largest such n | **Caution:** in ℕ, `sSup` of an unbounded set is 0. Every statement about `ramseyR` therefore also asserts `BddAbove` of the witness set, and the primary statements avoid `ramseyR` altogether (see below). |
-| `betaB k K := sSup {x ∈ [0,1/2] : hb x ≤ 2^{−(2k+3)} K^{−(k−1)}}` | β(k,K) = max{…} (Theorem B) | The set contains 0, is bounded by 1/2, and is closed (h is continuous), so the sup is the max. `betaB_spec` (statement, sorry) records 0 < β ≤ 1/2 and h(β) ≤ bound, which rules out a junk value. |
-| `expB r M`, `saveC r M` | b = 1/(r−1) + 1/(4M(r−1)²), c = (r−1)/(4M(r−1)+1) | literal |
+| `betaB k K := sSup {x ∈ [0,1/2] : hb x ≤ 2^{−(2k+3)} K^{−(k−1)}}` (in `Supplementary/TheoremBStatement.lean`) | β(k,K) = max{…} (Theorem B) | The set contains 0, is bounded by 1/2, and is closed (h is continuous), so the sup is the max. The specification `Unproved.betaB_spec` (**not proved**) records 0 < β ≤ 1/2 and h(β) ≤ bound, which would rule out a junk value. |
+| `expB r M`, `saveC r M` (in `Statements.lean`) | b = 1/(r−1) + 1/(4M(r−1)²), c = (r−1)/(4M(r−1)+1) | literal |
 
 ### Sanity `example`s (all proved, in `Defs.lean`)
 
@@ -46,23 +54,26 @@ Everything lives in namespace `P1`.
 6. The complete k-graph `univ.powersetCard k` **is** k-(ε,ρ)-dense for every ε and every ρ ≤ 1. So density is satisfiable and not vacuously false. This also checks that simplices of disjoint classes are genuine k-sets.
 7. `RamseyWitness r F t n` holds whenever `1 ≤ r` and `n < min(t, f)`. So the witness predicate is not empty by definition, and the bounds on `RamseyWitness` sizes in Theorems C/D have content.
 
-## Statements (`Statements.lean`)
+## Statements (`Statements.lean`, and `Supplementary/TheoremBStatement.lean` for Theorem B)
+
+Every row except the two `Unproved.*` rows is proved by the `*_final` theorem of the same name in `Final.lean`
+(`Spec.X` is proved by `X_final`).
 
 | Lean | Paper | Hypotheses, exactly as formalised | Deviations, and why they are harmless |
 |---|---|---|---|
-| `hb_le` | (1.1): h(η) ≤ η log(e/η) for 0 < η ≤ 1 | literal | none |
-| `theorem1` | **Theorem 1** (§3) | k ≥ 2; V disjoint, each of card N; `IsPartiteGraph k V P`; σ′ > 0; G ⊆ Σ; G ≠ ∅; 2 ≤ t ≤ N; `(k(2t)^{k−1}/σ′ + (2t)^k·hb η′)/(1−η′) ≤ t·log₂(N/(e t)) − log₂ k` | None. All of the paper's side conditions are kept. 1−η′ > 0 follows from G ≠ ∅. |
-| `corollary2` | **Corollary 2** (§3) | k ≥ 2, k² ≤ N, 0 < σ ≤ σ′, η′ ≤ η ≤ 1/2, 2 ≤ t, t ≤ √N/e (in ℝ), `k(2t)^{k−1}/σ + (2t)^k·hb η ≤ (1/8)·t·log₂ N` | G ≠ ∅ is **dropped**, so this is slightly stronger. It follows from σ′ > 0 and η′ ≤ 1/2. This is the form Theorem D uses. |
-| `corollary3` | **Corollary 3** (§3) | the same as Cor 2, but with the min-bound written as `2^{k+4}·hb η·t^{k−1} ≤ log₂ N` and `k·2^{k+3}·t^{k−2} ≤ σ·log₂ N` | These are equivalent to t ≤ (L/(2^{k+4}h))^{1/(k−1)} and t ≤ (σL/(k2^{k+3}))^{1/(k−2)} for t, L ≥ 0, but avoid division by h(η) = 0. With literal Lean division, x/0 = 0 would make the hypothesis **false**, a vacuity trap that this form avoids. At k = 2 the second condition is literally σL ≥ 64, the paper's replacement. σ ≤ σ′ is implicit in the paper and made explicit here. |
-| `betaB_spec` | "β(k,K) = max{…}" | K > 0 | auxiliary: says the max exists and is positive |
-| `theoremB` | **Theorem B** (§5) | k ≥ 2, K > 0, c ∈ (0,1]; ∃ N₀ ∀ N ≥ N₀ ∀ α V P G: V disjoint of card N, P k-partite, `c·N^k ≤ \|Σ\|`, G ⊆ Σ, `(1−β(k,K))\|Σ\| ≤ \|G\|` ⟹ `PartiteContainsK V G ⌈K·(log₂ N)^{1/(k−1)}⌉₊` | The order of quantifiers is faithful: β depends only on (k,K), and N₀ only on (k,K,c), being chosen before the ambient type, V, P and G. |
-| `lemma61` | **Lemma 6.1**, existence | k ≥ 2, f ≥ 1, F k-uniform on Fin f, ρ ∈ (0,1/2], ε = ρ^{C(f,k)}·((2f)^f)⁻¹/4, H k-uniform on α with \|α\| ≥ 2f, `IsDense k ε ρ H` and `IsDense k ε ρ (compl k H)` ⟹ `HasInducedCopy k F H` | Uniformity of H is assumed ("H is a k-graph"). Density only looks at k-sets anyway. There is no other lower bound on n, as the paper stresses. |
-| `lemma61_count` | Lemma 6.1, "in fact … at least (ρ^M/2)(n/(2f))^f labelled induced copies" | same | Copies are counted as `Set.ncard` of the embeddings φ with `IsInducedCopy`. This set is finite, so `ncard` is the true count. |
-| `theoremD` | **Theorem D**, main part (§6.2) | r ≥ 2, f ≥ r, F r-uniform on Fin f; ∃ n₀ ∀ n ≥ n₀ ∀ H r-uniform on Fin n, H induced-F-free ⟹ `ContainsK r t H ∨ ContainsK r t (compl r H)` with `t = ⌊(log₂ n)^b⌋₊`, b = `expB r (C(f,r))` | Vertex set `Fin n` (WLOG). |
-| `theoremD_ramsey` | Theorem D, consequence: log R_{r,F}(t) < (t+1)^{r−1−c} for t ≥ t₀ | ∃ t₀ ∀ t ≥ t₀ ∀ n, `RamseyWitness r F t n → log₂ n < (t+1)^{r−1−c}` | **Direction:** an upper bound on every witness size. Since R(t) is by definition the largest witness size, this is equivalent to log R(t) < …, and it also implies that R(t) is finite. It avoids the junk-value issue of `sSup`. |
-| `theoremD_ramseyR` | the same, via `ramseyR` | ∃ t₀ ∀ t ≥ t₀: `BddAbove {n \| witness}` ∧ `log₂ (ramseyR r F t) < (t+1)^{r−1−c}` | `BddAbove` is included so that `ramseyR` is the true maximum, not 0. |
-| `theoremC` | **Theorem C**: log R_{r,F}(t) = o(t^{r−1}), every r ≥ 2, every r-graph F | ∀ δ > 0 ∃ t₀ ∀ t ≥ t₀ ∀ n, `RamseyWitness r F t n → log₂ n ≤ δ·t^{r−1}` | Explicit ε–t₀ form, for any f, including f < r. Equivalent to the o(·) statement. |
-| `theoremC_littleO` | the same, with filters | `(∀ᶠ t, BddAbove {witnesses}) ∧ (t ↦ log₂ ramseyR r F t) =o[atTop] (t ↦ t^{r−1})` | The `BddAbove` conjunct is essential: without it the `IsLittleO` claim could hold vacuously, because `sSup` of an unbounded subset of ℕ is 0. |
+| `Spec.hb_le` | (1.1): h(η) ≤ η log(e/η) for 0 < η ≤ 1 | literal | none |
+| `Spec.theorem1` | **Theorem 1** (§3) | k ≥ 2; V disjoint, each of card N; `IsPartiteGraph k V P`; σ′ > 0; G ⊆ Σ; G ≠ ∅; 2 ≤ t ≤ N; `(k(2t)^{k−1}/σ′ + (2t)^k·hb η′)/(1−η′) ≤ t·log₂(N/(e t)) − log₂ k` | None. All of the paper's side conditions are kept. 1−η′ > 0 follows from G ≠ ∅. |
+| `Spec.corollary2` | **Corollary 2** (§3) | k ≥ 2, k² ≤ N, 0 < σ ≤ σ′, η′ ≤ η ≤ 1/2, 2 ≤ t, t ≤ √N/e (in ℝ), `k(2t)^{k−1}/σ + (2t)^k·hb η ≤ (1/8)·t·log₂ N` | G ≠ ∅ is **dropped**, so this is slightly stronger. It follows from σ′ > 0 and η′ ≤ 1/2. This is the form Theorem D uses. |
+| `Spec.corollary3` | **Corollary 3** (§3) | the same as Cor 2, but with the min-bound written as `2^{k+4}·hb η·t^{k−1} ≤ log₂ N` and `k·2^{k+3}·t^{k−2} ≤ σ·log₂ N` | These are equivalent to t ≤ (L/(2^{k+4}h))^{1/(k−1)} and t ≤ (σL/(k2^{k+3}))^{1/(k−2)} for t, L ≥ 0, but avoid division by h(η) = 0. With literal Lean division, x/0 = 0 would make the hypothesis **false**, a vacuity trap that this form avoids. At k = 2 the second condition is literally σL ≥ 64, the paper's replacement. σ ≤ σ′ is implicit in the paper and made explicit here. |
+| `Unproved.betaB_spec` (**NOT PROVED**) | "β(k,K) = max{…}" | K > 0 | auxiliary: says the max exists and is positive |
+| `Unproved.theoremB` (**NOT PROVED**) | **Theorem B** (§5) | k ≥ 2, K > 0, c ∈ (0,1]; ∃ N₀ ∀ N ≥ N₀ ∀ α V P G: V disjoint of card N, P k-partite, `c·N^k ≤ \|Σ\|`, G ⊆ Σ, `(1−β(k,K))\|Σ\| ≤ \|G\|` ⟹ `PartiteContainsK V G ⌈K·(log₂ N)^{1/(k−1)}⌉₊` | The order of quantifiers is faithful: β depends only on (k,K), and N₀ only on (k,K,c), being chosen before the ambient type, V, P and G. |
+| `Spec.lemma61` | **Lemma 6.1**, existence | k ≥ 2, f ≥ 1, F k-uniform on Fin f, ρ ∈ (0,1/2], ε = ρ^{C(f,k)}·((2f)^f)⁻¹/4, H k-uniform on α with \|α\| ≥ 2f, `IsDense k ε ρ H` and `IsDense k ε ρ (compl k H)` ⟹ `HasInducedCopy k F H` | Uniformity of H is assumed ("H is a k-graph"). Density only looks at k-sets anyway. There is no other lower bound on n, as the paper stresses. |
+| `Spec.lemma61_count` | Lemma 6.1, "in fact … at least (ρ^M/2)(n/(2f))^f labelled induced copies" | same | Copies are counted as `Set.ncard` of the embeddings φ with `IsInducedCopy`. This set is finite, so `ncard` is the true count. |
+| `Spec.theoremD` | **Theorem D**, main part (§6.2) | r ≥ 2, f ≥ r, F r-uniform on Fin f; ∃ n₀ ∀ n ≥ n₀ ∀ H r-uniform on Fin n, H induced-F-free ⟹ `ContainsK r t H ∨ ContainsK r t (compl r H)` with `t = ⌊(log₂ n)^b⌋₊`, b = `expB r (C(f,r))` | Vertex set `Fin n` (WLOG). |
+| `Spec.theoremD_ramsey` | Theorem D, consequence: log R_{r,F}(t) < (t+1)^{r−1−c} for t ≥ t₀ | ∃ t₀ ∀ t ≥ t₀ ∀ n, `RamseyWitness r F t n → log₂ n < (t+1)^{r−1−c}` | **Direction:** an upper bound on every witness size. Since R(t) is by definition the largest witness size, this is equivalent to log R(t) < …, and it also implies that R(t) is finite. It avoids the junk-value issue of `sSup`. |
+| `Spec.theoremD_ramseyR` | the same, via `ramseyR` | ∃ t₀ ∀ t ≥ t₀: `BddAbove {n \| witness}` ∧ `log₂ (ramseyR r F t) < (t+1)^{r−1−c}` | `BddAbove` is included so that `ramseyR` is the true maximum, not 0. |
+| `Spec.theoremC` | **Theorem C**: log R_{r,F}(t) = o(t^{r−1}), every r ≥ 2, every r-graph F | ∀ δ > 0 ∃ t₀ ∀ t ≥ t₀ ∀ n, `RamseyWitness r F t n → log₂ n ≤ δ·t^{r−1}` | Explicit ε–t₀ form, for any f, including f < r. Equivalent to the o(·) statement. |
+| `Spec.theoremC_littleO` | the same, with filters | `(∀ᶠ t, BddAbove {witnesses}) ∧ (t ↦ log₂ ramseyR r F t) =o[atTop] (t ↦ t^{r−1})` | The `BddAbove` conjunct is essential: without it the `IsLittleO` claim could hold vacuously, because `sSup` of an unbounded subset of ℕ is 0. |
 
 Not formalised: Theorem B′ (non-partite reformulation; not used downstream), and the intermediate results of §2 and Lemma 3.1 (proof internals, not main statements).
 
@@ -86,4 +97,7 @@ Not formalised: Theorem B′ (non-partite reformulation; not used downstream), a
 
 ## Build status
 
-`lake build`: **Build completed successfully (4615 jobs).** The only diagnostics are the 13 expected `declaration uses 'sorry'` warnings (all in `Statements.lean`) and Mathlib's "consider adding `module`" import notices. `Defs.lean` contains no `sorry`. `P1Lean.lean` imports `P1Lean.Defs` and `P1Lean.Statements`. `Smoke.lean` was deleted. `P1Lean/Entropy*` (another agent's work) was not touched or imported.
+`lake build`: **Build completed successfully (18325 jobs).** There are 0 `declaration uses 'sorry'` warnings, and no
+file uses `sorry`. The remaining diagnostics are Mathlib's "consider adding `module`" import notices,
+pre-existing linter and deprecation warnings in `Lemma61.lean`, and the `#print axioms` output of `Final.lean` and
+`AST.lean`. Each of the 11 `*_final` theorems depends only on `[propext, Classical.choice, Quot.sound]`.

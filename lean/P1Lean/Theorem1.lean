@@ -679,7 +679,7 @@ end Theorem1
 
 section Corollaries
 
-/-- Inequality (1.1) (the statement `hb_le` of `Statements.lean`). -/
+/-- Inequality (1.1) (the specification `P1.Spec.hb_le` of `Statements.lean`). -/
 theorem hb_le' (η : ℝ) (h0 : 0 < η) (h1 : η ≤ 1) :
     hb η ≤ η * Real.logb 2 (Real.exp 1 / η) :=
   binEnt2_le_mul_logb h0 h1

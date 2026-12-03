@@ -1,0 +1,86 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{AST}
+Michal Amir, Asaf Shapira, and Mykhaylo Tyomkyn, \emph{Two
+  {E}rd{\H{o}}s--{H}ajnal-type theorems in hypergraphs}, J. Combin. Theory Ser.
+  B \textbf{146} (2021), 417--438,
+  \href{https://doi.org/10.1016/j.jctb.2020.03.001}{doi:10.1016/j.jctb.2020.03.001};
+  arXiv:1805.07781.
+
+\bibitem{CFS}
+David Conlon, Jacob Fox, and Benny Sudakov, \emph{Erd{\H{o}}s--{H}ajnal-type
+  theorems in hypergraphs}, J. Combin. Theory Ser. B \textbf{102} (2012),
+  no.~5, 1142--1154,
+  \href{https://doi.org/10.1016/j.jctb.2012.05.005}{doi:10.1016/j.jctb.2012.05.005};
+  arXiv:1104.5544.
+
+\bibitem{CT}
+Thomas~M. Cover and Joy~A. Thomas, \emph{Elements of information theory},
+  second ed., Wiley-Interscience, Hoboken, NJ, 2006,
+  \href{https://doi.org/10.1002/047174882X}{doi:10.1002/047174882X}.
+
+\bibitem{Erd}
+Paul Erd{\H{o}}s, \emph{On extremal problems of graphs and generalized graphs},
+  Israel J. Math. \textbf{2} (1964), no.~3, 183--190,
+  \href{https://doi.org/10.1007/BF02759942}{doi:10.1007/BF02759942}.
+
+\bibitem{FS}
+Jacob Fox and Benny Sudakov, \emph{Density theorems for bipartite graphs and
+  related {R}amsey-type results}, Combinatorica \textbf{29} (2009), no.~2,
+  153--196,
+  \href{https://doi.org/10.1007/s00493-009-2475-5}{doi:10.1007/s00493-009-2475-5};
+  arXiv:0707.4159.
+
+\bibitem{FWZ}
+Jacob Fox, Yuval Wigderson, and Yunkun Zhou, \emph{Finding blowups one vertex
+  at a time}, \href{https://arxiv.org/abs/2605.23301}{arXiv:2605.23301} (v1, 22
+  May 2026), 2026.
+
+\bibitem{KRS}
+Yoshiharu Kohayakawa, Vojt{\v{e}}ch R{\"o}dl, and Jozef Skokan,
+  \emph{Hypergraphs, quasi-randomness, and conditions for regularity}, J.
+  Combin. Theory Ser. A \textbf{97} (2002), no.~2, 307--352,
+  \href{https://doi.org/10.1006/jcta.2001.3217}{doi:10.1006/jcta.2001.3217}.
+
+\bibitem{KST}
+Tam{\'a}s K{\H{o}}v{\'a}ri, Vera~T. S{\'o}s, and P{\'a}l Tur{\'a}n, \emph{On a
+  problem of {K}. {Z}arankiewicz}, Colloq. Math. \textbf{3} (1954), no.~1,
+  50--57,
+  \href{https://doi.org/10.4064/cm-3-1-50-57}{doi:10.4064/cm-3-1-50-57}.
+
+\bibitem{Mub}
+Dhruv Mubayi, \emph{Large blow-ups of uniform hypergraphs},
+  \href{https://arxiv.org/abs/2611.33108}{arXiv:2611.33108} (v1, 24 November
+  2026), 2026.
+
+\bibitem{Nik}
+Vladimir Nikiforov, \emph{Graphs with many $r$-cliques have large complete
+  $r$-partite subgraphs}, Bull. Lond. Math. Soc. \textbf{40} (2008), no.~1,
+  23--25, \href{https://doi.org/10.1112/blms/bdm093}{doi:10.1112/blms/bdm093}.
+
+\bibitem{RRS}
+Christian Reiher, Vojt{\v{e}}ch R{\"o}dl, and Mathias Schacht, \emph{On a
+  generalisation of {M}antel's theorem to uniformly dense hypergraphs}, Int.
+  Math. Res. Not. IMRN (2018), no.~16, 4899--4941,
+  \href{https://doi.org/10.1093/imrn/rnx017}{doi:10.1093/imrn/rnx017};
+  arXiv:1607.07068.
+
+\bibitem{Supp}
+Michael~Amor Righi, \emph{Supplementary note: a $k$-uniform
+  {R}{\"o}dl--{S}chacht theorem (not formally verified)}, Preprint, 2 December
+  2026. Available at \url{https://github.com/righi/hypergraph-erdos-hajnal-ast}
+  (file \texttt{paper/supplement-theorem-B.pdf}), 2026.
+
+\bibitem{RS}
+Vojt{\v{e}}ch R{\"o}dl and Mathias Schacht, \emph{Complete partite subgraphs in
+  dense hypergraphs}, Random Structures Algorithms \textbf{41} (2012), no.~4,
+  557--573, \href{https://doi.org/10.1002/rsa.20441}{doi:10.1002/rsa.20441}.
+
+\end{thebibliography}

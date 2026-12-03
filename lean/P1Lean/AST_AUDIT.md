@@ -133,8 +133,9 @@ Proved questions (root namespace):
   `Real.logb`, `Real.rpow`). No P1, ASTA or ASTB definitions appear in their types.
 - `saveC_pos_of_two_le : 0 < saveC r M` for r ≥ 2.
 
-Only `P1.theoremC_final` and `P1.theoremD_ramsey_final` are used. These are the sorry-free `*_final`
-theorems. No `sorry`'d declaration of `Statements.lean` is used, only the definition `saveC`.
+Only `P1.theoremC_final` and `P1.theoremD_ramsey_final` are used. Their declared types are the specifications
+`P1.Spec.theoremC` and `P1.Spec.theoremD_ramsey` of `Statements.lean`, which contains only definitions (no
+theorems, no `sorry`). The only other item used from `Statements.lean` is the definition `saveC`.
 Every theorem listed prints `[propext, Classical.choice, Quot.sound]` under `#print axioms`.
 
 ## 5. Discrepancies found and their resolution
@@ -210,11 +211,14 @@ Transversals of disjoint parts are automatically r-sets, so this is the same as 
 
 ## 7. Build
 
-`lake build` (full) completes successfully (18323 jobs). `P1Lean/AST.lean` and the two `Independent` copies compile
-with no warnings beyond the Mathlib "consider adding `module`" notices. The remaining warnings are:
+`lake build` (full) completes successfully (18325 jobs). `P1Lean/AST.lean` and the two `Independent` copies compile
+with no warnings beyond the Mathlib "consider adding `module`" notices. There are no `declaration uses 'sorry'`
+warnings: `Statements.lean` contains only `Prop`-valued specifications, and the unproved Theorem B is recorded as
+definitions only, in `Supplementary/TheoremBStatement.lean`. The only other warnings are pre-existing linter and
+deprecation warnings in the frozen `Lemma61.lean`: unused section variables, unused `hF`/`hH`, and deprecated
+`dif_pos`, `if_true`/`if_false` and `push_neg`.
 
-- the 13 expected `declaration uses 'sorry'` warnings in `Statements.lean`;
-- pre-existing linter and deprecation warnings in the frozen `Lemma61.lean`: unused section variables, unused
-  `hF`/`hH`, and deprecated `dif_pos`, `if_true`/`if_false` and `push_neg`.
+`lake env lean P1Lean/AST.lean` prints the 23 `#print axioms` lines at the end of the file, each reading
+`[propext, Classical.choice, Quot.sound]`.
 
 Of the existing files, only `P1Lean.lean` was modified, to add the three imports.

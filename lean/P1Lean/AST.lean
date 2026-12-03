@@ -19,8 +19,9 @@ Two independent formalizations of this question (written from the paper alone, w
 * state and prove two self-contained top-level theorems, `amir_shapira_tyomkyn_question` and
   `amir_shapira_tyomkyn_quantitative`, whose statements use only plain Mathlib notions.
 
-Only the `*_final` theorems of `Final.lean` are used (no `sorry`'d statement of `Statements.lean`).
-The only items used from `Statements.lean` are the definition `saveC`, via `theoremD_ramsey_final`.
+Only the `*_final` theorems of `Final.lean` are used. The only item used directly from
+`Statements.lean` is the definition `saveC` (it occurs in the specification `P1.Spec.theoremD_ramsey`,
+the type of `theoremD_ramsey_final`). The library contains no `sorry`.
 -/
 
 open Finset Filter Asymptotics

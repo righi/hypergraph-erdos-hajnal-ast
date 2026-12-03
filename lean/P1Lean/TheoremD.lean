@@ -4,14 +4,16 @@ import P1Lean.Defs
 # Theorem D and Theorem C from Corollary 2 and Lemma 6.1 (proof-v3.md §6.2)
 
 Corollary 2 and Lemma 6.1 are taken as explicit hypotheses (`Cor2Stmt`, `Lemma61Stmt`, verbatim
-copies of `P1.corollary2` and `P1.lemma61` from `Statements.lean`, monomorphised to `Type`).
+copies of the specifications `P1.Spec.corollary2` and `P1.Spec.lemma61` from `Statements.lean`,
+monomorphised to `Type`; `Final.lean` checks `Cor2Stmt = Spec.corollary2.{0}` and
+`Lemma61Stmt = Spec.lemma61.{0}` by `rfl`).
 -/
 
 namespace P1
 
 open Finset Filter Asymptotics
 
-/-- Verbatim statement of `P1.corollary2` (universe `Type`). -/
+/-- Verbatim copy of the specification `P1.Spec.corollary2` (universe `Type`). -/
 def Cor2Stmt : Prop :=
   ∀ {α : Type} [DecidableEq α] (k N t : ℕ) (_hk : 2 ≤ k)
     (V : Fin k → Finset α) (_hV : PairwiseDisjointClasses V) (_hN : ∀ i, (V i).card = N)
@@ -24,7 +26,7 @@ def Cor2Stmt : Prop :=
             ≤ (1 / 8) * t * Real.logb 2 N),
     PartiteContainsK V G t
 
-/-- Verbatim statement of `P1.lemma61` (universe `Type`). -/
+/-- Verbatim copy of the specification `P1.Spec.lemma61` (universe `Type`). -/
 def Lemma61Stmt : Prop :=
   ∀ (k f : ℕ) (_hk : 2 ≤ k) (_hf : 1 ≤ f) (F : Finset (Finset (Fin f)))
     (_hF : IsUniform k F) (ρ : ℝ) (_hρ0 : 0 < ρ) (_hρ : ρ ≤ 1 / 2)
