@@ -56,7 +56,7 @@ Mathlib cache; every heavy command under `env -i`). Any failed check stops the r
 # Part 1: final clean-room run (release tag `preprint-v1`)
 
 *To be filled by the final clean-room run. Command:*
-`WORKDIR=/var/tmp/aste-verify EXPECTED_COMMIT=<commit of preprint-v1> bash reproduce-clean.sh 2>&1 | tee /var/tmp/aste-verify.log`,
+`WORKDIR=/var/tmp/aste-verify EXPECTED_COMMIT=1f1cfb81d971f5dccb86d6e9fe9dc5bf77306754 bash reproduce-clean.sh 2>&1 | tee /var/tmp/aste-verify.log`,
 *then copy `$WORKDIR/evidence/` to `verification/evidence-final/`.*
 
 | field | value |
