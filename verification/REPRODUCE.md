@@ -28,9 +28,12 @@ bash reproduce-clean.sh
 The run recorded for that tag used the earlier versions of the two scripts, copied into
 `evidence-freeze/`. The current `Audit.lean` only adds checks.
 
-> **PLACEHOLDER URL.** The P1Lean repository is not public yet. Every command below uses
-> `REPO_URL`. In the recorded runs (`VERIFICATION.md`) a local clone stood in for it. Use the
-> public URL once it exists. The script refuses any commit other than `EXPECTED_COMMIT`.
+> **Repository.** By default the script clones `https://github.com/righi/hypergraph-erdos-hajnal-ast` at tag
+> `preprint-2026-12-02` and builds the Lake project in its `lean/` directory. The Lean sources there match
+> the development tag `p1-ast-toplevel-2026-12-02` used in the recorded runs; the only additions are
+> documentation, a README section and path-neutral wording in `AST_AUDIT.md`. The recorded runs
+> (`VERIFICATION.md`) cloned the development repository directly; see the script header for those settings.
+> Set `EXPECTED_COMMIT` to pin the exact commit.
 
 ## 1. Prerequisites
 

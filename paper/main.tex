@@ -56,7 +56,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\avg}{\operatorname*{avg}}
 \newcommand{\binent}{h}
-\newcommand{\REPO}{[REPOSITORY URL --- TO BE ADDED]}
+\newcommand{\REPO}{\url{https://github.com/righi/hypergraph-erdos-hajnal-ast}}
 
 \emergencystretch=3em
 \begin{document}
@@ -521,7 +521,6 @@ The Conlon--Fox--Sudakov conjecture $R_{r,F}(t)\le2^{t^{r-2+o(1)}}$ remains open
 \section{Formal verification}\label{sec:lean}
 
 The main results of this paper have been formalized in the Lean~4 proof assistant, using the Mathlib library. The formalization is available at \REPO.
-% TODO (author): insert repository URL (and, if desired, a permanent archive DOI).
 
 \subsection*{Toolchain and axioms}
 The development builds with Lean \texttt{v4.37.0-rc1} and Mathlib at commit \texttt{31ce06e}. For each main result, \texttt{\#print axioms} reports dependence only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; in particular no result depends on \texttt{sorryAx}.

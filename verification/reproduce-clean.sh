@@ -16,10 +16,13 @@
 #
 # Parameters (environment variables):
 #   WORKDIR         work directory (default $WORKDIR); must be empty, absent, or ours
-#   REPO_URL        P1Lean git URL. PLACEHOLDER: defaults to the local repository; replace with
-#                   the public URL once it exists.
-#   REPO_REF        tag/commit to check out (default p1-ast-toplevel-2026-12-02)
-#   EXPECTED_COMMIT full commit hash REPO_REF must resolve to (default 2ee1c9a68fe3...)
+#   REPO_URL        git URL (default https://github.com/righi/hypergraph-erdos-hajnal-ast.git)
+#   REPO_REF        tag/commit to check out (default preprint-2026-12-02)
+#   EXPECTED_COMMIT optional full commit hash that REPO_REF must resolve to
+#   LEAN_SUBDIR     Lake project directory inside the clone (default lean)
+#   The recorded runs (VERIFICATION.md) used the development repository, in which the Lake
+#   project is at the root: REPO_REF=p1-ast-toplevel-2026-12-02, LEAN_SUBDIR=.,
+#   EXPECTED_COMMIT=2ee1c9a68fe33dd6f01cf72d0480ea46d74619dd.
 #   EXPORT_MODULE   module that imports all EXPORT_DECLS (default P1Lean.AST)
 #   EXPORT_DECLS    space-separated top-level declarations to audit, export and check
 #                   (default: the 4 AST theorems of P1Lean/AST.lean + the 11 main results of
@@ -47,9 +50,10 @@ set -euo pipefail
 
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 WORKDIR=${WORKDIR:-$WORKDIR}
-REPO_URL=${REPO_URL:-<repo>/lean}   # PLACEHOLDER for the public URL
-REPO_REF=${REPO_REF:-p1-ast-toplevel-2026-12-02}
-EXPECTED_COMMIT=${EXPECTED_COMMIT:-2ee1c9a68fe33dd6f01cf72d0480ea46d74619dd}
+REPO_URL=${REPO_URL:-https://github.com/righi/hypergraph-erdos-hajnal-ast.git}
+REPO_REF=${REPO_REF:-preprint-2026-12-02}
+EXPECTED_COMMIT=${EXPECTED_COMMIT:-}   # optional: full commit hash REPO_REF must resolve to
+LEAN_SUBDIR=${LEAN_SUBDIR:-lean}       # Lake project directory inside the clone ("." if at root)
 EXPORT_MODULE=${EXPORT_MODULE:-P1Lean.AST}
 EXPORT_DECLS=${EXPORT_DECLS:-"amir_shapira_tyomkyn_question amir_shapira_tyomkyn_quantitative ASTA_question ASTB_question P1.theorem1_final P1.corollary2_final P1.corollary3_final P1.lemma61_final P1.lemma61_count_final P1.theoremD_final P1.theoremD_ramsey_final P1.theoremD_ramseyR_final P1.theoremC_final P1.theoremC_littleO_final P1.hb_le_final"}
 AUDIT_LEAN=${AUDIT_LEAN:-$SCRIPT_DIR/Audit.lean}
@@ -63,7 +67,8 @@ ELAN_URL=https://github.com/leanprover/elan/releases/download/$ELAN_VERSION/elan
 EXPECTED_TOOLCHAIN=leanprover/lean4:v4.37.0-rc1
 EXPECTED_MATHLIB=31ce06eaadf4a200c0e1407c5f10953cf606b8f8
 
-REPO=$WORKDIR/P1Lean
+CLONE=$WORKDIR/src
+REPO=$CLONE/$LEAN_SUBDIR
 H=$WORKDIR/home
 export ELAN_HOME=$WORKDIR/elan
 LOGS=$WORKDIR/logs
@@ -114,12 +119,14 @@ step() {  # step ID FUNCTION
 
 # ---------------------------------------------------------------------------------------------
 s0_clone() {
-  rm -rf "$REPO"
-  light 0-clone git clone -q "$REPO_URL" "$REPO"
-  git -C "$REPO" checkout -q --detach "$REPO_REF"
-  local head; head=$(git -C "$REPO" rev-parse HEAD)
+  rm -rf "$CLONE"
+  light 0-clone git clone -q "$REPO_URL" "$CLONE"
+  git -C "$CLONE" checkout -q --detach "$REPO_REF"
+  local head; head=$(git -C "$CLONE" rev-parse HEAD)
   echo "$head" | tee "$OUT/p1-commit.txt"
-  [ "$head" = "$EXPECTED_COMMIT" ] || { echo "HEAD $head != EXPECTED_COMMIT $EXPECTED_COMMIT"; exit 1; }
+  if [ -n "$EXPECTED_COMMIT" ]; then
+    [ "$head" = "$EXPECTED_COMMIT" ] || { echo "HEAD $head != EXPECTED_COMMIT $EXPECTED_COMMIT"; exit 1; }
+  fi
   [ ! -e "$REPO/.lake" ] || { echo "fresh clone unexpectedly has .lake"; exit 1; }
   [ "$(tr -d '[:space:]' < "$REPO/lean-toolchain")" = "$EXPECTED_TOOLCHAIN" ] || { echo "toolchain pin differs"; exit 1; }
   grep -q "rev = \"$EXPECTED_MATHLIB\"" "$REPO/lakefile.toml" || { echo "Mathlib pin differs"; exit 1; }
