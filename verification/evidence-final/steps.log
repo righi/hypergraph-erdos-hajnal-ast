@@ -1,0 +1,21 @@
+[2026-12-03T03:50:12Z] WORKDIR=$WORKDIR REPO_URL=https://github.com/righi/hypergraph-erdos-hajnal-ast.git REPO_REF=preprint-v1 EXPECTED_COMMIT=1f1cfb81d971f5dccb86d6e9fe9dc5bf77306754 LEAN_SUBDIR=lean EXPORT_MODULE=P1Lean.AST CAP_MEM=32G CAPPER=systemd SLOTS=12
+[2026-12-03T03:50:12Z] EXPORT_DECLS=amir_shapira_tyomkyn_question amir_shapira_tyomkyn_quantitative ASTA_question ASTB_question P1.theorem1_final P1.corollary2_final P1.corollary3_final P1.lemma61_final P1.lemma61_count_final P1.theoremD_final P1.theoremD_ramsey_final P1.theoremD_ramseyR_final P1.theoremC_final P1.theoremC_littleO_final P1.hb_le_final
+[2026-12-03T03:50:12Z] start 0 (s0_clone)
+[2026-12-03T03:50:13Z] done  0 (s0_clone) in 1 s
+[2026-12-03T03:50:13Z] start a (sa_toolchain)
+[2026-12-03T03:51:19Z] done  a (sa_toolchain) in 66 s
+[2026-12-03T03:51:19Z] start b (sb_build)
+[2026-12-03T03:53:26Z] done  b (sb_build) in 127 s
+[2026-12-03T03:53:26Z] start c (sc_scan)
+[2026-12-03T03:53:26Z] done  c (sc_scan) in 0 s
+[2026-12-03T03:53:26Z] start d (sd_audit)
+[2026-12-03T03:54:09Z] done  d (sd_audit) in 43 s
+[2026-12-03T03:54:09Z] start e (se_export_nanoda)
+[2026-12-03T03:54:22Z] done  e (se_export_nanoda) in 13 s
+[2026-12-03T03:54:22Z] start n (sn_controls)
+[2026-12-03T03:54:28Z] done  n (sn_controls) in 6 s
+[2026-12-03T03:54:28Z] start h (sh_hashes)
+[2026-12-03T03:54:29Z] done  h (sh_hashes) in 1 s
+[2026-12-03T03:54:29Z] start s (ss_summary)
+[2026-12-03T03:54:30Z] done  s (ss_summary) in 1 s
+[2026-12-03T03:54:30Z] ALL STEPS DONE

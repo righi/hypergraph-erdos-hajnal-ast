@@ -1,0 +1,15 @@
+{
+ "export_file_path": "$WORKDIR/controls/ctrl-bogus.ndjson",
+ "use_stdin": false,
+ "num_threads": 16,
+ "stack_size_bytes": 268435456,
+ "permitted_axioms": ["propext","Classical.choice","Quot.sound"],
+ "unpermitted_axiom_hard_error": true,
+ "nat_extension": true,
+ "string_extension": true,
+ "pp_declars": ["NegControl.uses_bogus"],
+ "pp_output_path": "$WORKDIR/controls/pp-bogus.txt",
+ "pp_to_stdout": false,
+ "pp_options": {"all": false,"explicit": false,"universes": false,"notation": true,"proofs": false,"indent": 2,"width": 100,"declar_sep": "\n\n"},
+ "print_success_message": true
+}

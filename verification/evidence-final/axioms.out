@@ -1,0 +1,78 @@
+'amir_shapira_tyomkyn_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'amir_shapira_tyomkyn_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ASTA_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ASTB_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theorem1_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.corollary2_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.corollary3_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.lemma61_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.lemma61_count_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremD_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremD_ramsey_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremD_ramseyR_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremC_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremC_littleO_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.hb_le_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+amir_shapira_tyomkyn_question : ∀ (r : ℕ),
+  4 ≤ r →
+    ∀ (f : ℕ) (F : Finset (Finset (Fin f))),
+      (∀ e ∈ F, e.card = r) →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ t₀,
+              ∀ (t : ℕ),
+                t₀ ≤ t →
+                  ∀ (n : ℕ) (H : Finset (Finset (Fin n))),
+                    (∀ e ∈ H, e.card = r) →
+                      (¬∃ φ, ∀ (e : Finset (Fin f)), e.card = r → (e ∈ F ↔ Finset.map φ e ∈ H)) →
+                        (¬∃ U,
+                              (Pairwise fun i j => Disjoint (U i) (U j)) ∧
+                                (∀ (i : Fin r), (U i).card = t) ∧
+                                  ∀ (u : Fin r → Fin n), (∀ (i : Fin r), u i ∈ U i) → Finset.image u Finset.univ ∈ H) →
+                          (¬∃ U,
+                                (Pairwise fun i j => Disjoint (U i) (U j)) ∧
+                                  (∀ (i : Fin r), (U i).card = t) ∧
+                                    ∀ (u : Fin r → Fin n),
+                                      (∀ (i : Fin r), u i ∈ U i) →
+                                        Finset.image u Finset.univ ∈ Finset.powersetCard r Finset.univ \ H) →
+                            ↑n ≤ 2 ^ (ε * ↑t ^ (r - 1))
+amir_shapira_tyomkyn_quantitative : ∀ (r : ℕ),
+  2 ≤ r →
+    ∀ (f : ℕ),
+      r ≤ f →
+        ∀ (F : Finset (Finset (Fin f))),
+          (∀ e ∈ F, e.card = r) →
+            ∃ c,
+              c = (↑r - 1) / (4 * ↑(f.choose r) * (↑r - 1) + 1) ∧
+                0 < c ∧
+                  ∃ t₀,
+                    ∀ (t : ℕ),
+                      t₀ ≤ t →
+                        ∀ (n : ℕ) (H : Finset (Finset (Fin n))),
+                          (∀ e ∈ H, e.card = r) →
+                            (¬∃ φ, ∀ (e : Finset (Fin f)), e.card = r → (e ∈ F ↔ Finset.map φ e ∈ H)) →
+                              (¬∃ U,
+                                    (Pairwise fun i j => Disjoint (U i) (U j)) ∧
+                                      (∀ (i : Fin r), (U i).card = t) ∧
+                                        ∀ (u : Fin r → Fin n),
+                                          (∀ (i : Fin r), u i ∈ U i) → Finset.image u Finset.univ ∈ H) →
+                                (¬∃ U,
+                                      (Pairwise fun i j => Disjoint (U i) (U j)) ∧
+                                        (∀ (i : Fin r), (U i).card = t) ∧
+                                          ∀ (u : Fin r → Fin n),
+                                            (∀ (i : Fin r), u i ∈ U i) →
+                                              Finset.image u Finset.univ ∈ Finset.powersetCard r Finset.univ \ H) →
+                                  Real.logb 2 ↑n < (↑t + 1) ^ (↑r - 1 - c)
+ASTA_question : ASTA.ASTQuestion
+ASTB_question : ASTB.ASTQuestion
+@P1.theorem1_final : P1.Spec.theorem1
+@P1.corollary2_final : P1.Spec.corollary2
+@P1.corollary3_final : P1.Spec.corollary3
+P1.lemma61_final : P1.Spec.lemma61
+P1.lemma61_count_final : P1.Spec.lemma61_count
+P1.theoremD_final : P1.Spec.theoremD
+P1.theoremD_ramsey_final : P1.Spec.theoremD_ramsey
+P1.theoremD_ramseyR_final : P1.Spec.theoremD_ramseyR
+P1.theoremC_final : P1.Spec.theoremC
+P1.theoremC_littleO_final : P1.Spec.theoremC_littleO
+P1.hb_le_final : P1.Spec.hb_le

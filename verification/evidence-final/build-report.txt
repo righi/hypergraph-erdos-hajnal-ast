@@ -1,0 +1,4 @@
+modules compiled from source in b-build (lake 'Built' lines), by package:
+     17 Built P1Lean
+'declaration uses sorry' warnings (required: 0): 0
+error lines: 0

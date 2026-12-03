@@ -66,7 +66,7 @@ Defaults:
 - `REPO_URL=https://github.com/righi/hypergraph-erdos-hajnal-ast.git`
 - `REPO_REF=preprint-v1` (the release tag)
 - `EXPECTED_COMMIT`: the commit of `preprint-v1`, filled into the script at release
-  (`RELEASE_COMMIT`). The script then stops if the tag resolves to another commit. Until it is
+  (`RELEASE_COMMIT`). For `preprint-v1` this is `1f1cfb81d971f5dccb86d6e9fe9dc5bf77306754`; pass it as `EXPECTED_COMMIT=1f1cfb81d971f5dccb86d6e9fe9dc5bf77306754`. The script then stops if the tag resolves to another commit. Until it is
   filled in, the commit is recorded but not checked; to pin it yourself, pass the full hash, e.g.
   `EXPECTED_COMMIT=$(git rev-parse preprint-v1) WORKDIR=/var/tmp/aste-verify bash reproduce-clean.sh`.
 - `LEAN_SUBDIR=lean`, `EXPORT_MODULE=P1Lean.AST`, and `EXPORT_DECLS` = the 15 main declarations:

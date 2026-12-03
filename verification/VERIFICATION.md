@@ -61,18 +61,18 @@ Mathlib cache; every heavy command under `env -i`). Any failed check stops the r
 
 | field | value |
 |---|---|
-| tag / commit | `preprint-v1` = **TO BE FILLED** |
-| tree / sha256(`git ls-tree -r HEAD`) | **TO BE FILLED** (`evidence-final/hashes.txt`) |
-| `reproduce-clean.sh` / `Audit.lean` sha256 | **TO BE FILLED** |
-| start / end (UTC), machine | **TO BE FILLED** |
-| `lake build` | **TO BE FILLED** (`Build completed successfully (N jobs)`, 0 sorry warnings, 17 P1Lean modules compiled) |
-| source scan | **TO BE FILLED** (expected: `0 hit(s) in code, 17 file(s) scanned`) |
-| axioms (15 roots) | **TO BE FILLED** |
-| closure audit | **TO BE FILLED** (union closure; specification check 11/11; whole library: no axiom declaration, no sorryAx) |
-| export | **TO BE FILLED** (bytes, sha256) |
-| nanoda (hard error on) | **TO BE FILLED** (`Checked N declarations with no errors`) |
-| negative controls | **TO BE FILLED** (all 4 rejected; outputs in `evidence-final/controls.txt`) |
-| timings | **TO BE FILLED** (`evidence-final/timings.tsv`) |
+| tag / commit | `preprint-v1` = `1f1cfb81d971f5dccb86d6e9fe9dc5bf77306754`, cloned from https://github.com/righi/hypergraph-erdos-hajnal-ast |
+| tree / sha256(`git ls-tree -r HEAD`) | `bc67c1779d8b7af8d529bd8e6b9f78cee4ea6824` / `b4c8866eba405b77da2c27082ecd79983a3c80d5935e785f9c269fe16191b05f` |
+| `reproduce-clean.sh` / `Audit.lean` sha256 | `b3189c6cd5830c75340b535c8384eff58e3750f1bd05244f6511e390c22ddfac` / `90c63fbce45640f6d7810c87e6cb8b3879509eaeeeb0739ac86346cd6ec6962d` (as in tag `preprint-v1`) |
+| start / end (UTC), machine | 2026-12-03T03:50:12Z / 03:54:30Z (4 min 18 s); x86-64 Linux, systemd memory cap 32 GB |
+| `lake build` | `Build completed successfully (18325 jobs)`, 0 sorry warnings, 17 P1Lean modules compiled, no Mathlib module rebuilt |
+| source scan | `0 hit(s) in code, 17 file(s) scanned` |
+| axioms (15 roots) | each `[propext, Classical.choice, Quot.sound]` (15/15) |
+| closure audit | union closure 30,757 constants (462 from P1Lean); specification check 11/11; whole library: no `axiom` declaration, no declaration using `sorryAx` |
+| export | 180,368,843 bytes, sha256 `dbc73f4edf718b0e2f6278eb108753b12214271fc0a0226e8aa316a5a2b04136` (identical to the pre-release validation) |
+| nanoda (hard error on) | `Checked 31357 declarations with no errors` |
+| negative controls | all 4 rejected as required (`evidence-final/controls.txt`); nanoda: `unpermitted axiom "NegControl.bogus"` and `"sorryAx"`, exit 1 |
+| timings | `evidence-final/timings.tsv` |
 
 ## 1.1 Pre-release validation of the current scripts (not the final evidence)
 
@@ -445,3 +445,11 @@ one file), `axioms.out`, `audit.out`, `closures.tar.gz` (per-root closure and mo
 `nanoda.json`, `nanoda.log`, `nanoda-pp.txt`, `build-report.txt`, `source-scan.txt`,
 `independent-copies.txt` and `AxiomCheck.lean`. The original per-step files and the full record
 of run A are archived privately. The 180 MB exports were not copied.
+
+### Manuscript checksums (tag `preprint-v1`)
+| file | sha256 |
+|---|---|
+| `paper/entropy-defect-blowup-AST.pdf` | `e175c5250369415355cd8f6462990369cd6ae60f053baa6aec1fe5734a668b47` |
+| `paper/supplement-theorem-B.pdf` | `7334141704686c7be796795d4b3e9eaf2ac217bbd2811e3b09449474f50dba82` |
+
+These are the files as committed. A rebuild with `make -C paper` gives the same text, but the PDF bytes differ because pdfTeX embeds the build time and a document ID.

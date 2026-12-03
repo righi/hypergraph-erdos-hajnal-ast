@@ -1,0 +1,1732 @@
+audit roots: [amir_shapira_tyomkyn_question,
+ amir_shapira_tyomkyn_quantitative,
+ ASTA_question,
+ ASTB_question,
+ P1.theorem1_final,
+ P1.corollary2_final,
+ P1.corollary3_final,
+ P1.lemma61_final,
+ P1.lemma61_count_final,
+ P1.theoremD_final,
+ P1.theoremD_ramsey_final,
+ P1.theoremD_ramseyR_final,
+ P1.theoremC_final,
+ P1.theoremC_littleO_final,
+ P1.hb_le_final]
+closure of amir_shapira_tyomkyn_question: 30648 constants in 1131 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23232 constants, 975 modules
+  P1Lean: 367 constants, 13 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.AST:5,
+ P1Lean.Defs:16,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:3,
+ P1Lean.Lemma61:40,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:2,
+ P1Lean.Theorem1:105,
+ P1Lean.TheoremD:53]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of amir_shapira_tyomkyn_quantitative: 30640 constants in 1131 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23231 constants, 975 modules
+  P1Lean: 360 constants, 13 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.AST:3,
+ P1Lean.Defs:16,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:3,
+ P1Lean.Lemma61:40,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:4,
+ P1Lean.Theorem1:105,
+ P1Lean.TheoremD:46]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremD_ramsey, P1.expB._proof_1, P1.saveC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of ASTA_question: 30682 constants in 1132 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23233 constants, 975 modules
+  P1Lean: 400 constants, 14 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.AST:16,
+ P1Lean.Defs:16,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:3,
+ P1Lean.Independent.A:21,
+ P1Lean.Lemma61:40,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:2,
+ P1Lean.Theorem1:105,
+ P1Lean.TheoremD:54]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of ASTB_question: 30676 constants in 1132 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23232 constants, 975 modules
+  P1Lean: 395 constants, 14 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.AST:18,
+ P1Lean.Defs:16,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:3,
+ P1Lean.Independent.B:14,
+ P1Lean.Lemma61:40,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:2,
+ P1Lean.Theorem1:105,
+ P1Lean.TheoremD:54]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of P1.theorem1_final: 19170 constants in 728 modules
+  Batteries: 112 constants, 8 modules
+  Mathlib: 12581 constants, 592 modules
+  P1Lean: 252 constants, 10 modules
+  core (Init/Std/Lean): 6225 constants, 118 modules
+  P1Lean modules: [P1Lean.Defs:9,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:13,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:1,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:2,
+ P1Lean.Theorem1:100]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theorem1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (55): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (16): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx]
+closure of P1.corollary2_final: 29895 constants in 1111 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 22609 constants, 959 modules
+  P1Lean: 260 constants, 10 modules
+  core (Init/Std/Lean): 6893 constants, 133 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.Defs:9,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:1,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:3,
+ P1Lean.Theorem1:104]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.corollary2, P1.Spec.corollary2._proof_1, P1.Spec.hb_le._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of P1.corollary3_final: 29901 constants in 1111 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 22612 constants, 959 modules
+  P1Lean: 263 constants, 10 modules
+  core (Init/Std/Lean): 6893 constants, 133 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.Defs:9,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:1,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:2,
+ P1Lean.Theorem1:108]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.corollary3, P1.Spec.hb_le._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of P1.lemma61_final: 12472 constants in 468 modules
+  Batteries: 101 constants, 7 modules
+  Mathlib: 6423 constants, 336 modules
+  P1Lean: 53 constants, 4 modules
+  core (Init/Std/Lean): 5895 constants, 121 modules
+  P1Lean modules: [P1Lean.Defs:9, P1Lean.Final:1, P1Lean.Lemma61:40, P1Lean.Statements:3]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.lemma61, P1.expB._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (55): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (16): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of P1.lemma61_count_final: 12461 constants in 468 modules
+  Batteries: 101 constants, 7 modules
+  Mathlib: 6415 constants, 336 modules
+  P1Lean: 50 constants, 4 modules
+  core (Init/Std/Lean): 5895 constants, 121 modules
+  P1Lean modules: [P1Lean.Defs:8, P1Lean.Final:1, P1Lean.Lemma61:38, P1Lean.Statements:3]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.lemma61_count, P1.expB._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (55): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (16): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of P1.theoremD_final: 30626 constants in 1130 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23228 constants, 975 modules
+  P1Lean: 349 constants, 12 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.Defs:15,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:3,
+ P1Lean.Lemma61:40,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:4,
+ P1Lean.Theorem1:105,
+ P1Lean.TheoremD:39]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremD, P1.expB, P1.expB._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of P1.theoremD_ramsey_final: 30637 constants in 1130 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23231 constants, 975 modules
+  P1Lean: 357 constants, 12 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.Defs:16,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:3,
+ P1Lean.Lemma61:40,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:4,
+ P1Lean.Theorem1:105,
+ P1Lean.TheoremD:46]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremD_ramsey, P1.expB._proof_1, P1.saveC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of P1.theoremD_ramseyR_final: 30654 constants in 1131 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23244 constants, 976 modules
+  P1Lean: 361 constants, 12 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.Defs:17,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:3,
+ P1Lean.Lemma61:40,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:4,
+ P1Lean.Theorem1:105,
+ P1Lean.TheoremD:49]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremD_ramseyR, P1.expB._proof_1, P1.saveC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of P1.theoremC_final: 30643 constants in 1130 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23232 constants, 975 modules
+  P1Lean: 362 constants, 12 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.Defs:16,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:3,
+ P1Lean.Lemma61:40,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:2,
+ P1Lean.Theorem1:105,
+ P1Lean.TheoremD:53]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of P1.theoremC_littleO_final: 30660 constants in 1131 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23245 constants, 976 modules
+  P1Lean: 366 constants, 12 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  P1Lean modules: [P1Lean.Defs:17,
+ P1Lean.Entropy:17,
+ P1Lean.Entropy.Binary:16,
+ P1Lean.Entropy.Core:50,
+ P1Lean.Entropy.Vector:12,
+ P1Lean.Final:3,
+ P1Lean.Lemma61:40,
+ P1Lean.Pattern.Defs:6,
+ P1Lean.Pattern.Lemma22:42,
+ P1Lean.Statements:2,
+ P1Lean.Theorem1:105,
+ P1Lean.TheoremD:56]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremC_littleO]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+ Array.getInternal,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.log2,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (17): [Array.foldlM,
+ Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx,
+ Sum.ctorIdx]
+closure of P1.hb_le_final: 16690 constants in 644 modules
+  Batteries: 98 constants, 6 modules
+  Mathlib: 10847 constants, 525 modules
+  P1Lean: 6 constants, 4 modules
+  core (Init/Std/Lean): 5739 constants, 109 modules
+  P1Lean modules: [P1Lean.Defs:2, P1Lean.Final:1, P1Lean.Statements:2, P1Lean.Theorem1:1]
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+axioms exactly [Classical.choice, Quot.sound, propext]: true
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le, P1.Spec.hb_le._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (54): [Array.emptyWithCapacity,
+ Array.mk,
+ Array.push,
+ Array.size,
+ Array.toList,
+ ByteArray.mk,
+ ByteArray.size,
+ Char.ofNatAux,
+ Int.add,
+ Int.decEq,
+ Int.decLe,
+ Int.decLt,
+ Int.decNonneg,
+ Int.divExact,
+ Int.ediv,
+ Int.emod,
+ Int.mul,
+ Int.natAbs,
+ Int.neg,
+ Int.negSucc,
+ Int.ofNat,
+ Int.sub,
+ Int.tdiv,
+ Int.tmod,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decEq,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.divExact,
+ Nat.gcd,
+ Nat.gcd._unary,
+ Nat.land,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.shiftLeft,
+ Nat.shiftRight,
+ Nat.sub,
+ String.Internal.append,
+ String.ofByteArray,
+ String.ofList,
+ String.toByteArray,
+ String.utf8ByteSize,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ panicCore]
+@[implemented_by] constants in closure (15): [Bool.ctorIdx,
+ Int.Internal.Linear.Poly.ctorIdx,
+ Lean.Grind.AC.Seq.ctorIdx,
+ Lean.Grind.CommRing.Expr.ctorIdx,
+ Lean.Grind.CommRing.Mon.ctorIdx,
+ Lean.Grind.CommRing.Poly.ctorIdx,
+ Lean.Grind.Linarith.Poly.ctorIdx,
+ Lean.Name.anonymous,
+ Lean.Name.num,
+ Lean.Name.str,
+ List.attachWith,
+ List.ctorIdx,
+ Nat.repr,
+ Option.ctorIdx,
+ Ordering.ctorIdx]
+union closure of all 15 main declarations: 30757 constants
+P1Lean constants in union closure: 462
+whole library: 17 modules, 751 declarations: [P1Lean,
+ P1Lean.AST,
+ P1Lean.Defs,
+ P1Lean.Entropy,
+ P1Lean.Entropy.Binary,
+ P1Lean.Entropy.Core,
+ P1Lean.Entropy.Vector,
+ P1Lean.Final,
+ P1Lean.Independent.A,
+ P1Lean.Independent.B,
+ P1Lean.Lemma61,
+ P1Lean.Pattern.Defs,
+ P1Lean.Pattern.Lemma22,
+ P1Lean.Statements,
+ P1Lean.Supplementary.TheoremBStatement,
+ P1Lean.Theorem1,
+ P1Lean.TheoremD]
+whole library: axiom declarations: []
+whole library: declarations whose type or value uses sorryAx: []
+whole library: closure of all declarations: 40621 constants
+whole library: axioms in closure: [Classical.choice, Quot.sound, propext]
+whole library: axioms in closure within [Classical.choice, Quot.sound, propext]: true
+whole library: sorryAx in closure: false
+declared type of P1.theorem1_final is the constant P1.Spec.theorem1: true
+P1.Spec.theorem1 is a def : Prop: true
+declared type of P1.corollary2_final is the constant P1.Spec.corollary2: true
+P1.Spec.corollary2 is a def : Prop: true
+declared type of P1.corollary3_final is the constant P1.Spec.corollary3: true
+P1.Spec.corollary3 is a def : Prop: true
+declared type of P1.lemma61_final is the constant P1.Spec.lemma61: true
+P1.Spec.lemma61 is a def : Prop: true
+declared type of P1.lemma61_count_final is the constant P1.Spec.lemma61_count: true
+P1.Spec.lemma61_count is a def : Prop: true
+declared type of P1.theoremD_final is the constant P1.Spec.theoremD: true
+P1.Spec.theoremD is a def : Prop: true
+declared type of P1.theoremD_ramsey_final is the constant P1.Spec.theoremD_ramsey: true
+P1.Spec.theoremD_ramsey is a def : Prop: true
+declared type of P1.theoremD_ramseyR_final is the constant P1.Spec.theoremD_ramseyR: true
+P1.Spec.theoremD_ramseyR is a def : Prop: true
+declared type of P1.theoremC_final is the constant P1.Spec.theoremC: true
+P1.Spec.theoremC is a def : Prop: true
+declared type of P1.theoremC_littleO_final is the constant P1.Spec.theoremC_littleO: true
+P1.Spec.theoremC_littleO is a def : Prop: true
+declared type of P1.hb_le_final is the constant P1.Spec.hb_le: true
+P1.Spec.hb_le is a def : Prop: true
+statement of amir_shapira_tyomkyn_question: P1Lean constants used directly: []
+statement of amir_shapira_tyomkyn_question: P1Lean non-theorem constants reachable through the statement's definitions (0): []
+statement of amir_shapira_tyomkyn_question: modules outside core/Mathlib(+deps) reachable from the statement: []
+statement of amir_shapira_tyomkyn_quantitative: P1Lean constants used directly: []
+statement of amir_shapira_tyomkyn_quantitative: P1Lean non-theorem constants reachable through the statement's definitions (0): []
+statement of amir_shapira_tyomkyn_quantitative: modules outside core/Mathlib(+deps) reachable from the statement: []
+statement of ASTA_question: P1Lean constants used directly: [ASTA.ASTQuestion]
+statement of ASTA_question: P1Lean non-theorem constants reachable through the statement's definitions (11): [ASTA.ASTQuestion,
+ ASTA.ASTQuestionFrom,
+ ASTA.IsWitness,
+ ASTA.SubexpBound,
+ ASTA.UHypergraph,
+ ASTA.UHypergraph.Contains,
+ ASTA.UHypergraph.InducedContains,
+ ASTA.UHypergraph.compl,
+ ASTA.UHypergraph.edges,
+ ASTA.UHypergraph.mk,
+ ASTA.completePartite]
+statement of ASTA_question: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Independent.A]
+statement of ASTB_question: P1Lean constants used directly: [ASTB.ASTQuestion]
+statement of ASTB_question: P1Lean non-theorem constants reachable through the statement's definitions (11): [ASTB.ASTQuestion,
+ ASTB.ASTQuestion_r,
+ ASTB.Admissible,
+ ASTB.RLeReal,
+ ASTB.UHypergraph,
+ ASTB.UHypergraph.ContainsInduced,
+ ASTB.UHypergraph.ContainsKPartite,
+ ASTB.UHypergraph.InducedFree,
+ ASTB.UHypergraph.compl,
+ ASTB.UHypergraph.edges,
+ ASTB.UHypergraph.mk]
+statement of ASTB_question: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Independent.B]
+statement of P1.theorem1_final: P1Lean constants used directly: [P1.Spec.theorem1]
+statement of P1.theorem1_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.IsPartiteGraph,
+ P1.IsTransversal,
+ P1.PairwiseDisjointClasses,
+ P1.PartiteContainsK,
+ P1.Spec.theorem1,
+ P1.etaDefect,
+ P1.hb,
+ P1.sigmaDens,
+ P1.simplices]
+statement of P1.theorem1_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+ P1Lean.Statements]
+statement of P1.corollary2_final: P1Lean constants used directly: [P1.Spec.corollary2]
+statement of P1.corollary2_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.IsPartiteGraph,
+ P1.IsTransversal,
+ P1.PairwiseDisjointClasses,
+ P1.PartiteContainsK,
+ P1.Spec.corollary2,
+ P1.etaDefect,
+ P1.hb,
+ P1.sigmaDens,
+ P1.simplices]
+statement of P1.corollary2_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+ P1Lean.Statements]
+statement of P1.corollary3_final: P1Lean constants used directly: [P1.Spec.corollary3]
+statement of P1.corollary3_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.IsPartiteGraph,
+ P1.IsTransversal,
+ P1.PairwiseDisjointClasses,
+ P1.PartiteContainsK,
+ P1.Spec.corollary3,
+ P1.etaDefect,
+ P1.hb,
+ P1.sigmaDens,
+ P1.simplices]
+statement of P1.corollary3_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+ P1Lean.Statements]
+statement of P1.lemma61_final: P1Lean constants used directly: [P1.Spec.lemma61]
+statement of P1.lemma61_final: P1Lean non-theorem constants reachable through the statement's definitions (10): [P1.HasInducedCopy,
+ P1.IsDense,
+ P1.IsInducedCopy,
+ P1.IsPartiteGraph,
+ P1.IsTransversal,
+ P1.IsUniform,
+ P1.PairwiseDisjointClasses,
+ P1.Spec.lemma61,
+ P1.compl,
+ P1.simplices]
+statement of P1.lemma61_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+ P1Lean.Statements]
+statement of P1.lemma61_count_final: P1Lean constants used directly: [P1.Spec.lemma61_count]
+statement of P1.lemma61_count_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.IsDense,
+ P1.IsInducedCopy,
+ P1.IsPartiteGraph,
+ P1.IsTransversal,
+ P1.IsUniform,
+ P1.PairwiseDisjointClasses,
+ P1.Spec.lemma61_count,
+ P1.compl,
+ P1.simplices]
+statement of P1.lemma61_count_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+ P1Lean.Statements]
+statement of P1.theoremD_final: P1Lean constants used directly: [P1.Spec.theoremD]
+statement of P1.theoremD_final: P1Lean non-theorem constants reachable through the statement's definitions (8): [P1.ContainsK,
+ P1.HasInducedCopy,
+ P1.IsInducedCopy,
+ P1.IsUniform,
+ P1.PairwiseDisjointClasses,
+ P1.Spec.theoremD,
+ P1.compl,
+ P1.expB]
+statement of P1.theoremD_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+ P1Lean.Statements]
+statement of P1.theoremD_ramsey_final: P1Lean constants used directly: [P1.Spec.theoremD_ramsey]
+statement of P1.theoremD_ramsey_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.ContainsK,
+ P1.HasInducedCopy,
+ P1.IsInducedCopy,
+ P1.IsUniform,
+ P1.PairwiseDisjointClasses,
+ P1.RamseyWitness,
+ P1.Spec.theoremD_ramsey,
+ P1.compl,
+ P1.saveC]
+statement of P1.theoremD_ramsey_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+ P1Lean.Statements]
+statement of P1.theoremD_ramseyR_final: P1Lean constants used directly: [P1.Spec.theoremD_ramseyR]
+statement of P1.theoremD_ramseyR_final: P1Lean non-theorem constants reachable through the statement's definitions (10): [P1.ContainsK,
+ P1.HasInducedCopy,
+ P1.IsInducedCopy,
+ P1.IsUniform,
+ P1.PairwiseDisjointClasses,
+ P1.RamseyWitness,
+ P1.Spec.theoremD_ramseyR,
+ P1.compl,
+ P1.ramseyR,
+ P1.saveC]
+statement of P1.theoremD_ramseyR_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+ P1Lean.Statements]
+statement of P1.theoremC_final: P1Lean constants used directly: [P1.Spec.theoremC]
+statement of P1.theoremC_final: P1Lean non-theorem constants reachable through the statement's definitions (8): [P1.ContainsK,
+ P1.HasInducedCopy,
+ P1.IsInducedCopy,
+ P1.IsUniform,
+ P1.PairwiseDisjointClasses,
+ P1.RamseyWitness,
+ P1.Spec.theoremC,
+ P1.compl]
+statement of P1.theoremC_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+ P1Lean.Statements]
+statement of P1.theoremC_littleO_final: P1Lean constants used directly: [P1.Spec.theoremC_littleO]
+statement of P1.theoremC_littleO_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.ContainsK,
+ P1.HasInducedCopy,
+ P1.IsInducedCopy,
+ P1.IsUniform,
+ P1.PairwiseDisjointClasses,
+ P1.RamseyWitness,
+ P1.Spec.theoremC_littleO,
+ P1.compl,
+ P1.ramseyR]
+statement of P1.theoremC_littleO_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+ P1Lean.Statements]
+statement of P1.hb_le_final: P1Lean constants used directly: [P1.Spec.hb_le]
+statement of P1.hb_le_final: P1Lean non-theorem constants reachable through the statement's definitions (2): [P1.Spec.hb_le,
+ P1.hb]
+statement of P1.hb_le_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Statements,
+ P1Lean.Defs]

@@ -1,0 +1,15 @@
+{
+ "export_file_path": "$WORKDIR/out/export/p1.ndjson",
+ "use_stdin": false,
+ "num_threads": 16,
+ "stack_size_bytes": 268435456,
+ "permitted_axioms": ["propext","Classical.choice","Quot.sound"],
+ "unpermitted_axiom_hard_error": true,
+ "nat_extension": true,
+ "string_extension": true,
+ "pp_declars": ["amir_shapira_tyomkyn_question","amir_shapira_tyomkyn_quantitative","ASTA_question","ASTB_question","P1.theorem1_final","P1.corollary2_final","P1.corollary3_final","P1.lemma61_final","P1.lemma61_count_final","P1.theoremD_final","P1.theoremD_ramsey_final","P1.theoremD_ramseyR_final","P1.theoremC_final","P1.theoremC_littleO_final","P1.hb_le_final"],
+ "pp_output_path": "$WORKDIR/out/nanoda/pp.txt",
+ "pp_to_stdout": false,
+ "pp_options": {"all": false,"explicit": false,"universes": false,"notation": true,"proofs": false,"indent": 2,"width": 100,"declar_sep": "\n\n"},
+ "print_success_message": true
+}
