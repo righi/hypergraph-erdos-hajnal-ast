@@ -483,3 +483,13 @@ The exports themselves (180 MB each) were not copied. They are at
 
 **Developer checkout.** It now sits at `2ee1c9a` with a clean tree. Neither verification wrote to
 tracked files there; both cloned the tag fresh.
+
+## Part C: clean-room run from the published repository (2026-12-03 UTC)
+
+- **Command:** `WORKDIR=<fresh> EXPECTED_COMMIT=7feee3082963d83dde7f7488f66c56abe30116ce bash reproduce-clean.sh`, using the script defaults: `REPO_URL=https://github.com/righi/hypergraph-erdos-hajnal-ast.git`, `REPO_REF=preprint-2026-12-02` and `LEAN_SUBDIR=lean`.
+- **Build:** `Build completed successfully (18323 jobs)`, with 0 errors. Only the 16 P1Lean modules were compiled. The only sorry warnings are the 13 intended stubs in `Statements.lean`.
+- **Axioms:** all 15 declarations depend only on `[propext, Classical.choice, Quot.sound]`, and the closure audit passed.
+- **nanoda 0.4.31:** `Checked 31344 declarations with no errors`.
+- **Export sha256:** `2e74e36dab1245a1383dc2dcd59b11169f23937934ef9288c6caa444cdccc6f6`. This is **byte-identical** to the Part B export from the development tag `p1-ast-toplevel-2026-12-02`, so the published repository reproduces exactly the verified kernel terms.
+- **Wall time:** about 4 min 20 s.
+- **Evidence:** `evidence-github/`.
