@@ -27,7 +27,7 @@
 
 | Work | Content relevant here |
 |---|---|
-| AST (JCTB, 2020) | Defines R_{r,F}(t). §1.2 asks whether R_{r,F}(t) ≤ 2^{o(t^{r−1})} for every r ≥ 4. Gives the lower bound t^{Ω(t^{r−2})} by stepping up (Cor. 1.4) and recalls the CFS conjecture. |
+| AST (JCTB 146 (2021), 417–438) | Defines R_{r,F}(t). §1.2 asks whether R_{r,F}(t) ≤ 2^{o(t^{r−1})} for every r ≥ 4. Gives the lower bound t^{Ω(t^{r−2})} by stepping up (Cor. 1.4) and recalls the CFS conjecture. |
 | RS (RSA, 2012) | Thm 4: a relative blow-up lemma for **3-graphs relative to a graph**, with K√(log n) parts and K → ∞ as the defect β → 0, independently of the triangle density. Proves the case r = 3 with 2^{t²/f(t)}, f of inverse-Ackermann type. Ends: "new ideas seem to be needed". |
 | CFS (JCTB, 2012) | Case r = 3 with 2^{t^{2−c(F)}}. Proves a 3-uniform embedding lemma with ε polynomial in ρ (Lemma 2.1) and a quantitative RS Thm 4 (Lemma 3.3). Lower bound 2^{Ω(t^{r−2})}. §5: the k-uniform embedding lemma extends, but "the real stumbling block … is Lemma 3.3". |
 | KRS (JCTA, 2002); RRS (IMRN, 2018) | Together they give the one-sided top-level statement π_{k−1}(F) = 0 for every k-graph F. RRS state that it "essentially follows" from KRS or from routine hypergraph regularity, with tower-type dependence. |

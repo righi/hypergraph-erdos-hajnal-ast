@@ -10,8 +10,7 @@
 \bibitem{AST}
 Michal Amir, Asaf Shapira, and Mykhaylo Tyomkyn, \emph{Two
   {E}rd{\H{o}}s--{H}ajnal-type theorems in hypergraphs}, J. Combin. Theory Ser.
-  B (2020), Published online 10 March 2020 (Elsevier PII S0095895620300101);
-  volume, issue year and pages to be confirmed. Preprint: arXiv:1805.07781.
+  B \textbf{146} (2021), 417--438, arXiv:1805.07781.
 
 \bibitem{CFS}
 David Conlon, Jacob Fox, and Benny Sudakov, \emph{Erd{\H{o}}s--{H}ajnal-type
@@ -55,7 +54,7 @@ Christian Reiher, Vojt{\v{e}}ch R{\"o}dl, and Mathias Schacht, \emph{On a
 
 \bibitem{RS}
 Vojt{\v{e}}ch R{\"o}dl and Mathias Schacht, \emph{Complete partite subgraphs in
-  dense hypergraphs}, Random Structures Algorithms (2012), Volume and pages to
-  be confirmed.
+  dense hypergraphs}, Random Structures Algorithms \textbf{41} (2012), no.~4,
+  557--573.
 
 \end{thebibliography}
