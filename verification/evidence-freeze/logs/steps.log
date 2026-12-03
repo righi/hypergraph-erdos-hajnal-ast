@@ -1,0 +1,19 @@
+[2026-12-03T02:36:13Z] WORKDIR=$WORKDIR REPO_URL=<repo>/lean REPO_REF=p1-formal-freeze-2026-12-02 EXPORT_MODULE=P1Lean.Final CAP_MEM=32G CAPPER=systemd SLOTS=12
+[2026-12-03T02:36:13Z] EXPORT_DECLS=P1.theorem1_final P1.corollary2_final P1.corollary3_final P1.lemma61_final P1.lemma61_count_final P1.theoremD_final P1.theoremD_ramsey_final P1.theoremD_ramseyR_final P1.theoremC_final P1.theoremC_littleO_final P1.hb_le_final
+[2026-12-03T02:36:13Z] start 0 (s0_clone)
+[2026-12-03T02:36:13Z] done  0 (s0_clone) in 0 s
+[2026-12-03T02:36:13Z] start a (sa_toolchain)
+[2026-12-03T02:37:23Z] done  a (sa_toolchain) in 70 s
+[2026-12-03T02:37:23Z] start b (sb_build)
+[2026-12-03T02:39:30Z] done  b (sb_build) in 127 s
+[2026-12-03T02:39:30Z] start c (sc_scan)
+[2026-12-03T02:39:30Z] done  c (sc_scan) in 0 s
+[2026-12-03T02:39:30Z] start d (sd_audit)
+[2026-12-03T02:40:02Z] done  d (sd_audit) in 32 s
+[2026-12-03T02:40:02Z] start e (se_export_nanoda)
+[2026-12-03T02:40:17Z] done  e (se_export_nanoda) in 15 s
+[2026-12-03T02:40:17Z] start h (sh_hashes)
+[2026-12-03T02:40:18Z] done  h (sh_hashes) in 1 s
+[2026-12-03T02:40:18Z] start s (ss_summary)
+[2026-12-03T02:40:18Z] done  s (ss_summary) in 0 s
+[2026-12-03T02:40:18Z] ALL STEPS DONE

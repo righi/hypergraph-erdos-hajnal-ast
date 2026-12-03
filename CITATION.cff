@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "An entropy-defect blow-up lemma for hypergraphs and a question of Amir, Shapira and Tyomkyn"
+authors:
+  - family-names: "Amor Righi"
+    given-names: "Michael"
+    email: "michael@righi.me"
+date-released: 2026-12-02
+version: "preprint-2026-12-02"
+license: "CC-BY-4.0 AND Apache-2.0"

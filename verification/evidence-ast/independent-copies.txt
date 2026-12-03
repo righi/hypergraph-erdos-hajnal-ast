@@ -1,0 +1,22 @@
+280db3cdab08fb2159ee417ab1e9e97a6109a9dde9762afc2a584838e69577d8  P1Lean/Independent/A.lean
+original: 3b2e3f9b4edfa5cc75d3866641fbc314fd33e4d233a421706f2e822cfd59b55b  (INDEP_A_ORIG)
+diff original copy:
+15c15
+< namespace AST
+---
+> namespace ASTA
+194c194
+< end AST
+---
+> end ASTA
+bd523b4fcdbd97b6077fa15705c3a1c8799842bc725e0aad69936385a12c2042  P1Lean/Independent/B.lean
+original: a7351ad40527633c8dcda237830a15666915561f66bccaee8c0c6bed216d70af  (INDEP_B_ORIG)
+diff original copy:
+16c16
+< namespace AST
+---
+> namespace ASTB
+330c330
+< end AST
+---
+> end ASTB

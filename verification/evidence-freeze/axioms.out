@@ -1,0 +1,136 @@
+'P1.theorem1_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.corollary2_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.corollary3_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.lemma61_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.lemma61_count_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremD_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremD_ramsey_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremD_ramseyR_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremC_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremC_littleO_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.hb_le_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P1.theorem1_final : ∀ {α : Type u_1} [inst : DecidableEq α] (k N t : ℕ),
+  2 ≤ k →
+    ∀ (V : Fin k → Finset α),
+      P1.PairwiseDisjointClasses V →
+        (∀ (i : Fin k), (V i).card = N) →
+          ∀ (P : Finset (Finset α)),
+            P1.IsPartiteGraph k V P →
+              0 < P1.sigmaDens V P N →
+                ∀ G ⊆ P1.simplices V P,
+                  G.Nonempty →
+                    2 ≤ t →
+                      t ≤ N →
+                        (↑k * (2 * ↑t) ^ (k - 1) / P1.sigmaDens V P N + (2 * ↑t) ^ k * P1.hb (P1.etaDefect V P G)) /
+                              (1 - P1.etaDefect V P G) ≤
+                            ↑t * Real.logb 2 (↑N / (Real.exp 1 * ↑t)) - Real.logb 2 ↑k →
+                          P1.PartiteContainsK V G t
+@P1.corollary2_final : ∀ {α : Type u_1} [inst : DecidableEq α] (k N t : ℕ),
+  2 ≤ k →
+    ∀ (V : Fin k → Finset α),
+      P1.PairwiseDisjointClasses V →
+        (∀ (i : Fin k), (V i).card = N) →
+          ∀ (P : Finset (Finset α)),
+            P1.IsPartiteGraph k V P →
+              ∀ G ⊆ P1.simplices V P,
+                ∀ (σ η : ℝ),
+                  0 < σ →
+                    σ ≤ P1.sigmaDens V P N →
+                      P1.etaDefect V P G ≤ η →
+                        η ≤ 1 / 2 →
+                          k ^ 2 ≤ N →
+                            2 ≤ t →
+                              ↑t ≤ √↑N / Real.exp 1 →
+                                ↑k * (2 * ↑t) ^ (k - 1) / σ + (2 * ↑t) ^ k * P1.hb η ≤ 1 / 8 * ↑t * Real.logb 2 ↑N →
+                                  P1.PartiteContainsK V G t
+@P1.corollary3_final : ∀ {α : Type u_1} [inst : DecidableEq α] (k N t : ℕ),
+  2 ≤ k →
+    ∀ (V : Fin k → Finset α),
+      P1.PairwiseDisjointClasses V →
+        (∀ (i : Fin k), (V i).card = N) →
+          ∀ (P : Finset (Finset α)),
+            P1.IsPartiteGraph k V P →
+              ∀ G ⊆ P1.simplices V P,
+                ∀ (σ η : ℝ),
+                  0 < σ →
+                    σ ≤ P1.sigmaDens V P N →
+                      P1.etaDefect V P G ≤ η →
+                        η ≤ 1 / 2 →
+                          k ^ 2 ≤ N →
+                            2 ≤ t →
+                              ↑t ≤ √↑N / Real.exp 1 →
+                                2 ^ (k + 4) * P1.hb η * ↑t ^ (k - 1) ≤ Real.logb 2 ↑N →
+                                  ↑k * 2 ^ (k + 3) * ↑t ^ (k - 2) ≤ σ * Real.logb 2 ↑N → P1.PartiteContainsK V G t
+P1.lemma61_final : ∀ (k f : ℕ),
+  2 ≤ k →
+    1 ≤ f →
+      ∀ (F : Finset (Finset (Fin f))),
+        P1.IsUniform k F →
+          ∀ (ρ : ℝ),
+            0 < ρ →
+              ρ ≤ 1 / 2 →
+                ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α] (H : Finset (Finset α)),
+                  P1.IsUniform k H →
+                    2 * f ≤ Fintype.card α →
+                      P1.IsDense k (ρ ^ f.choose k * ((2 * ↑f) ^ f)⁻¹ / 4) ρ H →
+                        P1.IsDense k (ρ ^ f.choose k * ((2 * ↑f) ^ f)⁻¹ / 4) ρ (P1.compl k H) → P1.HasInducedCopy k F H
+P1.lemma61_count_final : ∀ (k f : ℕ),
+  2 ≤ k →
+    1 ≤ f →
+      ∀ (F : Finset (Finset (Fin f))),
+        P1.IsUniform k F →
+          ∀ (ρ : ℝ),
+            0 < ρ →
+              ρ ≤ 1 / 2 →
+                ∀ {α : Type u_1} [inst : DecidableEq α] [inst_1 : Fintype α] (H : Finset (Finset α)),
+                  P1.IsUniform k H →
+                    2 * f ≤ Fintype.card α →
+                      P1.IsDense k (ρ ^ f.choose k * ((2 * ↑f) ^ f)⁻¹ / 4) ρ H →
+                        P1.IsDense k (ρ ^ f.choose k * ((2 * ↑f) ^ f)⁻¹ / 4) ρ (P1.compl k H) →
+                          ρ ^ f.choose k / 2 * (↑(Fintype.card α) / (2 * ↑f)) ^ f ≤
+                            ↑{φ | P1.IsInducedCopy k F H φ}.ncard
+P1.theoremD_final : ∀ (r f : ℕ),
+  2 ≤ r →
+    r ≤ f →
+      ∀ (F : Finset (Finset (Fin f))),
+        P1.IsUniform r F →
+          ∃ n₀,
+            ∀ (n : ℕ),
+              n₀ ≤ n →
+                ∀ (H : Finset (Finset (Fin n))),
+                  P1.IsUniform r H →
+                    ¬P1.HasInducedCopy r F H →
+                      P1.ContainsK r ⌊Real.logb 2 ↑n ^ P1.expB r (f.choose r)⌋₊ H ∨
+                        P1.ContainsK r ⌊Real.logb 2 ↑n ^ P1.expB r (f.choose r)⌋₊ (P1.compl r H)
+P1.theoremD_ramsey_final : ∀ (r f : ℕ),
+  2 ≤ r →
+    r ≤ f →
+      ∀ (F : Finset (Finset (Fin f))),
+        P1.IsUniform r F →
+          ∃ t₀,
+            ∀ (t : ℕ),
+              t₀ ≤ t →
+                ∀ (n : ℕ), P1.RamseyWitness r F t n → Real.logb 2 ↑n < (↑t + 1) ^ (↑r - 1 - P1.saveC r (f.choose r))
+P1.theoremD_ramseyR_final : ∀ (r f : ℕ),
+  2 ≤ r →
+    r ≤ f →
+      ∀ (F : Finset (Finset (Fin f))),
+        P1.IsUniform r F →
+          ∃ t₀,
+            ∀ (t : ℕ),
+              t₀ ≤ t →
+                BddAbove {n | P1.RamseyWitness r F t n} ∧
+                  Real.logb 2 ↑(P1.ramseyR r F t) < (↑t + 1) ^ (↑r - 1 - P1.saveC r (f.choose r))
+P1.theoremC_final : ∀ (r f : ℕ),
+  2 ≤ r →
+    ∀ (F : Finset (Finset (Fin f))),
+      P1.IsUniform r F →
+        ∀ (δ : ℝ),
+          0 < δ → ∃ t₀, ∀ (t : ℕ), t₀ ≤ t → ∀ (n : ℕ), P1.RamseyWitness r F t n → Real.logb 2 ↑n ≤ δ * ↑t ^ (r - 1)
+P1.theoremC_littleO_final : ∀ (r f : ℕ),
+  2 ≤ r →
+    ∀ (F : Finset (Finset (Fin f))),
+      P1.IsUniform r F →
+        (∀ᶠ (t : ℕ) in Filter.atTop, BddAbove {n | P1.RamseyWitness r F t n}) ∧
+          (fun t => Real.logb 2 ↑(P1.ramseyR r F t)) =o[Filter.atTop] fun t => ↑t ^ (r - 1)
+P1.hb_le_final : ∀ (η : ℝ), 0 < η → η ≤ 1 → P1.hb η ≤ η * Real.logb 2 (Real.exp 1 / η)
