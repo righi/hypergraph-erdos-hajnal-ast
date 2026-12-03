@@ -6,6 +6,7 @@ authors:
     given-names: "Michael"
     orcid: "https://orcid.org/0009-0006-3170-9540"
     email: "michael@righi.me"
-date-released: 2026-12-02
-version: "preprint-2026-12-02"
+date-released: 2026-12-03
+version: "preprint-v1.1"
+doi: "10.5281/zenodo.24770062"
 license: "CC-BY-4.0 AND Apache-2.0"

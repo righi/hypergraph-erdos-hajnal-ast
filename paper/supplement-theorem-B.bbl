@@ -35,8 +35,9 @@ Christian Reiher, Vojt{\v{e}}ch R{\"o}dl, and Mathias Schacht, \emph{On a
 
 \bibitem{Main}
 Michael~Amor Righi, \emph{An entropy-defect blow-up lemma for hypergraphs and a
-  question of {A}mir, {S}hapira and {T}yomkyn}, Preprint, 2 December 2026.
-  Available at \url{https://github.com/righi/hypergraph-erdos-hajnal-ast} (file
+  question of {A}mir, {S}hapira and {T}yomkyn}, Preprint, 3 December 2026,
+  \href{https://doi.org/10.5281/zenodo.24770062}{doi:10.5281/zenodo.24770062}.
+  Also at \url{https://github.com/righi/hypergraph-erdos-hajnal-ast} (file
   \texttt{paper/entropy-defect-blowup-AST.pdf}), 2026.
 
 \bibitem{RS}
