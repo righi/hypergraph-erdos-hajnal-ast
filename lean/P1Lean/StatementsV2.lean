@@ -1,7 +1,7 @@
 import P1Lean.Defs
 
 /-!
-# v2 candidate: statements of the explicit Theorem D (Theorem D′), as `Prop`-valued specifications
+# Statements of Theorem D, part (D-v2), and Corollary D′, as `Prop`-valued specifications
 
 This file only *states* results (no theorems, no proofs), in the style of `Statements.lean`, which
 is unchanged. `FinalV2.lean` proves each `P1.Spec.X` below by a theorem `P1.X_final` whose declared
@@ -17,7 +17,7 @@ Notation: `M = C(f,r)` is written `f.choose r`; logarithms are `Real.logb 2`; re
 
 namespace P1
 
-/-- The threshold exponent `x₀(F,c)` of Corollary (a) (blind review, §C):
+/-- The threshold exponent `x₀(F,c)` of Corollary D′ of the manuscript:
 `x₀ = (2/δ)·[log₂ K + (M/(M+1))·max(0, log₂(2M/(e·δ·(M+1)·ln 2)))]`, `δ = 1/(M+1) − c`. -/
 noncomputable def thrXv2 (r f : ℕ) (c : ℝ) : ℝ :=
   2 / (1 / ((f.choose r : ℝ) + 1) - c) *
@@ -31,7 +31,7 @@ namespace Spec
 
 set_option linter.unusedVariables false
 
-/-- **Theorem D′, main part (v2).** `r ≥ 2`, `F` an r-graph on `f ≥ r` vertices, `M = C(f,r)`,
+/-- **Theorem D, part (D-v2), main part.** `r ≥ 2`, `F` an r-graph on `f ≥ r` vertices, `M = C(f,r)`,
 `t ≥ 2` an integer with `t log₂ t ≥ 2^{M+1}`. If `log₂ n ≥ K·T(t)` then every induced-`F`-free
 r-graph `H` on `n` vertices has `H` or `H̄` containing `K^{(r)}(t,…,t)`. -/
 def theoremDv2 : Prop :=
@@ -45,7 +45,7 @@ def theoremDv2 : Prop :=
     (H : Finset (Finset (Fin n))) (hH : IsUniform r H) (hHF : ¬ HasInducedCopy r F H),
     ContainsK r t H ∨ ContainsK r t (compl r H)
 
-/-- **Theorem D′ (v2), the explicit log bound.** Under the same hypotheses on `r, f, F, t`,
+/-- **Theorem D, part (D-v2): the explicit log bound.** Under the same hypotheses on `r, f, F, t`,
 every `n` admitting a Ramsey witness satisfies
 `log₂ n < K · t^{r−1−1/(M+1)} · (log₂ t)^{M/(M+1)}`, `K = r·2^{r+5}·(2f)^f`. -/
 def theoremDv2_ramsey : Prop :=
@@ -56,7 +56,7 @@ def theoremDv2_ramsey : Prop :=
         ((t : ℝ) ^ ((r : ℝ) - 1 - 1 / ((f.choose r : ℝ) + 1)) *
           Real.logb 2 t ^ ((f.choose r : ℝ) / ((f.choose r : ℝ) + 1)))
 
-/-- **Theorem D′ (v2) via `ramseyR`**: the witness set is bounded (so `R_{r,F}(t)` is finite and
+/-- **Theorem D, part (D-v2), via `ramseyR`**: the witness set is bounded (so `R_{r,F}(t)` is finite and
 the `sSup` is not the junk value) and `log₂ R_{r,F}(t) < K·T(t)`. -/
 def theoremDv2_ramseyR : Prop :=
   ∀ (r f : ℕ) (hr : 2 ≤ r) (hf : r ≤ f) (F : Finset (Finset (Fin f))) (hF : IsUniform r F)
@@ -66,10 +66,10 @@ def theoremDv2_ramseyR : Prop :=
         ((t : ℝ) ^ ((r : ℝ) - 1 - 1 / ((f.choose r : ℝ) + 1)) *
           Real.logb 2 t ^ ((f.choose r : ℝ) / ((f.choose r : ℝ) + 1)))
 
-/-- **Corollary (a), explicit form.** For every `c < 1/(M+1)` and every admissible `t` with
+/-- **Corollary D′, explicit form.** For every `c < 1/(M+1)` and every admissible `t` with
 `t ≥ 2^{x₀(F,c)}`, every Ramsey witness size `n` has `log₂ n < t^{r−1−c}`. (Admissibility is
 upward closed in `t`, see `admissible_mono`, so the two conditions on `t` together say exactly
-`t ≥ t₀(F,c) = max(2^{x₀}, least admissible t)`, the review's threshold.) -/
+`t ≥ t₀(F,c) = max(2^{x₀}, least admissible t)`, the threshold of Corollary D′.) -/
 def theoremDv2_power : Prop :=
   ∀ (r f : ℕ) (hr : 2 ≤ r) (hf : r ≤ f) (F : Finset (Finset (Fin f))) (hF : IsUniform r F)
     (c : ℝ) (hc : c < 1 / ((f.choose r : ℝ) + 1))
@@ -77,7 +77,7 @@ def theoremDv2_power : Prop :=
     (hx : (2 : ℝ) ^ thrXv2 r f c ≤ t)
     (n : ℕ), RamseyWitness r F t n → Real.logb 2 n < (t : ℝ) ^ ((r : ℝ) - 1 - c)
 
-/-- **Corollary (a), single explicit integer threshold.** For every `c < 1/(M+1)` and every
+/-- **Corollary D′, single explicit integer threshold.** For every `c < 1/(M+1)` and every
 integer `t ≥ max(⌈2^{x₀(F,c)}⌉, 2^{M+1})`, every Ramsey witness size `n` has
 `log₂ n < t^{r−1−c}`. -/
 def theoremDv2_power_nat : Prop :=
@@ -86,7 +86,7 @@ def theoremDv2_power_nat : Prop :=
     (t : ℕ) (ht : max ⌈(2 : ℝ) ^ thrXv2 r f c⌉₊ (2 ^ (f.choose r + 1)) ≤ t)
     (n : ℕ), RamseyWitness r F t n → Real.logb 2 n < (t : ℝ) ^ ((r : ℝ) - 1 - c)
 
-/-- **Corollary (a), `∃ t₀` form** (the shape of v1's `theoremD_ramsey`): every `c < 1/(M+1)`
+/-- **Corollary D′, `∃ t₀` form** (the shape of v1's `theoremD_ramsey`): every `c < 1/(M+1)`
 is a valid power saving for all large `t`, with `R_{r,F}(t)` finite. -/
 def theoremDv2_power_ramseyR : Prop :=
   ∀ (r f : ℕ) (hr : 2 ≤ r) (hf : r ≤ f) (F : Finset (Finset (Fin f))) (hF : IsUniform r F)

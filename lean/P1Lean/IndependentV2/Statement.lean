@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# v2 candidate: an independent, Mathlib-only statement of Theorem D′
+# An independent, Mathlib-only statement of Theorem D, part (D-v2)
 
 Written a second time from the manuscript's definitions (§1.1, after Amir–Shapira–Tyomkyn),
 using **no** `P1` definition: own notions of r-graph, complement, induced copy, copy of
@@ -20,8 +20,8 @@ Modelling choices (deliberately different from `P1Lean/Defs.lean` where a choice
   `U_i` of size `t` and every transversal tuple an edge);
 * the complement is taken within the `r`-subsets of `V`.
 
-The statement `TheoremDv2` is the v2 explicit log bound, phrased over witnesses (blind review,
-issue 3). `P1Lean/BridgeV2.lean` proves `TheoremDv2 ↔ P1.Spec.theoremDv2_ramsey`.
+The statement `TheoremDv2` is the explicit log bound of part (D-v2), phrased over witnesses
+(as in the manuscript). `P1Lean/BridgeV2.lean` proves `TheoremDv2 ↔ P1.Spec.theoremDv2_ramsey`.
 -/
 
 namespace ASTv2Indep
@@ -56,7 +56,7 @@ def IsWitness (r : ℕ) {f : ℕ} (F : Set (Finset (Fin f))) (t n : ℕ) : Prop 
 noncomputable def R (r : ℕ) {f : ℕ} (F : Set (Finset (Fin f))) (t : ℕ) : ℕ :=
   sSup {n | IsWitness r F t n}
 
-/-- **Theorem D′ (v2), independent statement.** For all `r ≥ 2`, `f ≥ r`, every r-graph `F` on
+/-- **Theorem D, part (D-v2), independent statement.** For all `r ≥ 2`, `f ≥ r`, every r-graph `F` on
 `[f]`, `M = C(f,r)`, every integer `t ≥ 2` with `t·log₂ t ≥ 2^{M+1}` and every witness order
 `n`: `log₂ n < K·t^{r−1−1/(M+1)}·(log₂ t)^{M/(M+1)}` with `K = r·2^{r+5}·(2f)^f`. -/
 def TheoremDv2 : Prop :=

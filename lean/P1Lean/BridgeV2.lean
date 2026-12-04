@@ -3,14 +3,14 @@ import P1Lean.AST
 import P1Lean.IndependentV2.Statement
 
 /-!
-# v2 candidate: statement-fidelity bridge for Theorem D′, and self-contained top-level forms
+# Statement-fidelity bridge for Theorem D, part (D-v2), and self-contained top-level forms
 
 * `ASTv2Indep.TheoremDv2` (`IndependentV2/Statement.lean`, Mathlib only) is proved **equivalent**
   to the project specification `P1.Spec.theoremDv2_ramsey` (`indep_iff_spec`), and likewise the
   `R`-forms (`indepR_iff_specR`). The key step is `witness_iff`: the independent witness notion
   (any finite vertex type, `Set`-based edges, injective functions, subgraph-embedding of
   `K^{(r)}(t,…,t)`) coincides with `P1.RamseyWitness`.
-* `amir_shapira_tyomkyn_explicit_v2` and `amir_shapira_tyomkyn_quantitative_v2` are the v2
+* `amir_shapira_tyomkyn_explicit_v2` and `amir_shapira_tyomkyn_quantitative_v2` are the (D-v2)
   analogues of v1's self-contained `amir_shapira_tyomkyn_quantitative` (whose statement is
   unchanged): their types use only plain Mathlib notions.
 -/
@@ -182,7 +182,7 @@ end P1.BridgeV2
 
 open P1 P1.ASTBridge
 
-/-- **Theorem D′ (v2), written out.** For every `r ≥ 2`, every `r`-uniform `F` on `f ≥ r`
+/-- **Theorem D, part (D-v2), written out.** For every `r ≥ 2`, every `r`-uniform `F` on `f ≥ r`
 vertices, `M = C(f,r)`, every integer `t ≥ 2` with `t·log₂ t ≥ 2^{M+1}`, every `r`-uniform `H`
 on `Fin n` which contains no induced `F` and such that neither `H` nor its complement contains
 `K^{(r)}_{t,…,t}` satisfies `log₂ n < r·2^{r+5}·(2f)^f · t^{r−1−1/(M+1)} · (log₂ t)^{M/(M+1)}`. -/
@@ -208,7 +208,7 @@ theorem amir_shapira_tyomkyn_explicit_v2 :
   · rwa [containsK_iff]
   · rwa [containsK_iff]
 
-/-- **Quantitative form (v2):** every power saving `c < 1/(C(f,r)+1)` works, for all
+/-- **Corollary D′, self-contained quantitative form:** every power saving `c < 1/(C(f,r)+1)` works, for all
 `t ≥ t₀`, with `log₂ n < t^{r−1−c}` (v1's `amir_shapira_tyomkyn_quantitative`, unchanged, has the
 single saving `c = (r−1)/(4M(r−1)+1)` and the bound `(t+1)^{r−1−c}`). The threshold is explicit:
 `t₀ = max(⌈2^{x₀(F,c)}⌉, 2^{M+1})` with `x₀` as in `P1.thrXv2` (see `theoremDv2_power_nat_final`). -/
@@ -234,7 +234,7 @@ theorem amir_shapira_tyomkyn_quantitative_v2 :
   · rwa [containsK_iff]
   · rwa [containsK_iff]
 
-/-- v2 subsumes v1's saving: `(r−1)/(4M(r−1)+1) < 1/(M+1)` for `r ≥ 2`, `M ≥ 1`. -/
+/-- Corollary D′ covers the saving of part (D-v1): `(r−1)/(4M(r−1)+1) < 1/(M+1)` for `r ≥ 2`, `M ≥ 1`. -/
 theorem saveC_lt_v2_range (r M : ℕ) (hr : 2 ≤ r) (hM : 1 ≤ M) :
     saveC r M < 1 / ((M : ℝ) + 1) := by
   unfold saveC

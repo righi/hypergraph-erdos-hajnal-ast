@@ -3,9 +3,9 @@ import P1Lean.StatementsV2
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
-# v2 candidate: the explicit Theorem D′ from Corollary 2 and Lemma 6.1
+# Theorem D, part (D-v2): the explicit bound from Corollary 2 and Lemma 6.1
 
-Same route as v1 (`TheoremD.lean`, unchanged and reused): Lemma 6.1 + density dichotomy +
+Same route as part (D-v1) (`TheoremD.lean`, unchanged and reused): Lemma 6.1 + density dichotomy +
 padding + Corollary 2, packaged in v1's `core`. The only new ingredient is the choice of the
 density parameter as a function of `t`:
 
@@ -142,7 +142,7 @@ theorem constKv2_ge (hr : 2 ≤ r) (hf : r ≤ f) :
 
 end Params
 
-/-! ### Corollary 2's inequality for the v2 parameters -/
+/-! ### Corollary 2's inequality for the (D-v2) parameters -/
 
 /-- The inequality (3.3) of Corollary 2 for `ρ = (t log₂ t)^{−1/(M+1)}`, `σ = ε(F,ρ)`, from
 `log₂ n ≥ K·T(t)`. (Admissibility is not needed here: `ρ ≤ 1` suffices.) -/
@@ -288,9 +288,9 @@ theorem rhoV2_le_half (M t : ℕ) (ht : 2 ≤ t)
   rw [inv_le_comm₀ (by linarith) (by norm_num)]
   linarith
 
-/-! ### Theorem D′ -/
+/-! ### Theorem D, part (D-v2) -/
 
-/-- **Theorem D′, main part**, from Corollary 2 and Lemma 6.1. -/
+/-- **Theorem D, part (D-v2), main part**, from Corollary 2 and Lemma 6.1. -/
 theorem theoremDv2_of (h2 : Cor2Stmt) (h6 : Lemma61Stmt) (r f : ℕ) (hr : 2 ≤ r) (hf : r ≤ f)
     (F : Finset (Finset (Fin f))) (hF : IsUniform r F) (t : ℕ) (ht : 2 ≤ t)
     (hadm : (2 : ℝ) ^ (f.choose r + 1) ≤ (t : ℝ) * Real.logb 2 t) (n : ℕ)
@@ -337,7 +337,7 @@ theorem theoremDv2_of (h2 : Cor2Stmt) (h6 : Lemma61Stmt) (r f : ℕ) (hr : 2 ≤
     (Real.rpow_pos_of_pos (mul_pos hx0 (by have := one_le_logb_of_two_le ht; linarith)) _)
     (rhoV2_le_half _ t ht hadm) hn2f hnr ht htn (hyp_v2 r f hr hf t ht L hn)
 
-/-- **Theorem D′, the explicit log bound over Ramsey witnesses**, from Corollary 2 and
+/-- **Theorem D, part (D-v2): the explicit log bound over Ramsey witnesses**, from Corollary 2 and
 Lemma 6.1. -/
 theorem theoremDv2_ramsey_of (h2 : Cor2Stmt) (h6 : Lemma61Stmt) (r f : ℕ) (hr : 2 ≤ r)
     (hf : r ≤ f) (F : Finset (Finset (Fin f))) (hF : IsUniform r F) (t : ℕ) (ht : 2 ≤ t)
@@ -360,7 +360,7 @@ theorem constKv2_mul_boundTv2_pos (r f t : ℕ) (hr : 2 ≤ r) (hf : r ≤ f) (h
   have : 0 < boundTv2 r (f.choose r) t := by linarith
   positivity
 
-/-- **Theorem D′ via `ramseyR`**, from Corollary 2 and Lemma 6.1. -/
+/-- **Theorem D, part (D-v2), via `ramseyR`**, from Corollary 2 and Lemma 6.1. -/
 theorem theoremDv2_ramseyR_of (h2 : Cor2Stmt) (h6 : Lemma61Stmt) (r f : ℕ) (hr : 2 ≤ r)
     (hf : r ≤ f) (F : Finset (Finset (Fin f))) (hF : IsUniform r F) (t : ℕ) (ht : 2 ≤ t)
     (hadm : (2 : ℝ) ^ (f.choose r + 1) ≤ (t : ℝ) * Real.logb 2 t) :
@@ -371,7 +371,7 @@ theorem theoremDv2_ramseyR_of (h2 : Cor2Stmt) (h6 : Lemma61Stmt) (r f : ℕ) (hr
     bdd_of_logb_le fun n hn => (h n hn).le
   exact ⟨hbdd, logb_sSup_lt (constKv2_mul_boundTv2_pos r f t hr hf ht) hbdd h⟩
 
-/-! ### Corollary (a): every `c < 1/(M+1)` -/
+/-! ### Corollary D′: every `c < 1/(M+1)` -/
 
 /-- Tangent-line bound: `log₂ y ≤ ε y + log₂(1/(e ε ln 2))` for `y > 0`, `ε > 0`. -/
 theorem logb_le_tangent {y ε : ℝ} (hy : 0 < y) (hε : 0 < ε) :
@@ -454,7 +454,7 @@ theorem KT_le_rpow (r f : ℕ) (hr : 2 ≤ r) (hf : r ≤ f) (c : ℝ)
       = x ^ ((r : ℝ) - 1 - 1 / m) * (K * ℓ ^ ((M : ℝ) / m)) := by ring
     _ ≤ x ^ ((r : ℝ) - 1 - 1 / m) * x ^ δ := by gcongr
 
-/-- **Corollary (a), explicit form**, from Corollary 2 and Lemma 6.1. -/
+/-- **Corollary D′, explicit form**, from Corollary 2 and Lemma 6.1. -/
 theorem theoremDv2_power_of (h2 : Cor2Stmt) (h6 : Lemma61Stmt) (r f : ℕ) (hr : 2 ≤ r)
     (hf : r ≤ f) (F : Finset (Finset (Fin f))) (hF : IsUniform r F) (c : ℝ)
     (hc : c < 1 / ((f.choose r : ℝ) + 1)) (t : ℕ) (ht : 2 ≤ t)

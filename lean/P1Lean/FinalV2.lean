@@ -2,7 +2,7 @@ import P1Lean.StatementsV2
 import P1Lean.TheoremDv2
 import P1Lean.Final
 
-/-! # v2 candidate: final assembly of Theorem D′ and Corollary (a)
+/-! # Final assembly of Theorem D, part (D-v2), and Corollary D′
 
 As in `Final.lean` (unchanged), each `*_final` theorem has as its **declared type** the
 specification constant `P1.Spec.*` of `StatementsV2.lean`. Corollary 2 and Lemma 6.1 are
