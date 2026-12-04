@@ -6,7 +6,8 @@ not: `REPRODUCE.md` §3.
 
 | run | commit (tag) | declarations | nanoda 0.4.31 | export sha256 | evidence |
 |---|---|---|---|---|---|
-| **preprint-v2, from GitHub** (Part 0) | `add07b2` (`main`; `lean/` tree `ef791a7…`, the same as the release tag `preprint-v2`) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | `evidence-v2-prerelease/` (sanitized) |
+| **preprint-v2, release tag from GitHub** (Part 0) | tag `preprint-v2` (`6726a97a…`) → `642e108b`; `lean/` tree `ef791a7b…` | 29 | Checked 31662 declarations with no errors | `7c49a247…` | `evidence-v2/` |
+| preprint-v2, pre-release from GitHub (Part 0P) | `add07b2` (`main`; `lean/` tree `ef791a7…`, the same as the release tag `preprint-v2`) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | `evidence-v2-prerelease/` (sanitized) |
 | preprint-v2, release-preparation run (Part 0.2) | `7769757` (branch `release-prep`; same `lean/` tree; current script) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | archived privately |
 | preprint-v2, local clean room (Part 0.1) | `521c88d` (same `lean/` tree as the release) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | archived privately |
 | **Final** (Part 1) | `1f1cfb8` (`preprint-v1`) | 15 | Checked 31357 declarations with no errors | `dbc73f4e…` | `evidence-final/` |
@@ -35,7 +36,10 @@ declarations and the script as it was then.
 `reproduce-clean.sh` with `Audit.lean`, in a fresh `WORKDIR` (fresh elan, toolchain, clone and
 Mathlib cache; every heavy command under `env -i`). Any failed check stops the run.
 
-1. **Pins.** The clone is at `EXPECTED_COMMIT`, has no `.lake`, and pins the toolchain and Mathlib above.
+1. **Pins.** The clone is at `REPO_REF` (default: the tag `preprint-v2`).
+   - **Checked by default:** `git rev-parse HEAD:lean` must equal `EXPECTED_LEAN_TREE` (default `ef791a7b6dd89c6f85141b017da4a8205bfd2315`).
+   - **Optional:** `EXPECTED_COMMIT`. If it is set, HEAD must equal it. If it is not set, the commit is recorded in `ref.txt` but not checked.
+   - The clone has no `.lake`, and it pins the toolchain and Mathlib above.
 2. **Build.** `lake build` (every module) and `lake build $EXPORT_MODULE` (default `P1Lean`) succeed; **no**
    `declaration uses 'sorry'` warning anywhere; the tracked tree is unchanged.
 3. **Source scan.** Every `.lean` file under `lean/` (comments, docstrings and strings blanked
@@ -64,7 +68,55 @@ Mathlib cache; every heavy command under `env -i`). Any failed check stops the r
 
 ---
 
-# Part 0: release `preprint-v2` (Theorem D, part (D-v2), and Corollary D′)
+# Part 0: release run at tag `preprint-v2`
+
+On 2026-12-04 the `reproduce-clean.sh` and `Audit.lean` of the tagged commit itself were run end to end
+on the release tag `preprint-v2`, cloned from GitHub. Because the repository was still private, `REPO_URL`
+pointed to a fresh `git clone --mirror` of https://github.com/righi/hypergraph-erdos-hajnal-ast made
+immediately before the run; in that mirror `refs/tags/preprint-v2` was checked to be the annotated tag
+object `6726a97a9a494299e360dee54a918b755b4f0ac2`, which peels to commit
+`642e108b5c4fc044656cd40c0cc96f04aa746b89`. Fresh elan, toolchain and Mathlib cache in a new `WORKDIR`;
+the script itself was started under `env -i`, and every heavy command runs under the script's own
+`env -i`; systemd memory cap 32 GB. Evidence: [`evidence-v2/`](evidence-v2/) (sanitized; see its
+`PROVENANCE.txt`).
+
+Command (from a copy of `verification/` of the tagged commit):
+`env -i HOME=… PATH=/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR=… DBUS_SESSION_BUS_ADDRESS=… WORKDIR=… REPO_URL=file://<mirror> REPO_REF=preprint-v2 EXPECTED_COMMIT=642e108b5c4fc044656cd40c0cc96f04aa746b89 bash reproduce-clean.sh`
+(`EXPECTED_LEAN_TREE` at its default. `XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS` are passed only so
+that the default `CAPPER=systemd` can reach the user systemd; they are not needed without the outer `env -i`.)
+
+| field | value |
+|---|---|
+| tag | `preprint-v2`, annotated, tag object `6726a97a9a494299e360dee54a918b755b4f0ac2`, tagger Michael Amor Righi, 2026-12-04 |
+| commit | `642e108b5c4fc044656cd40c0cc96f04aa746b89`, tree `83b37b645d3e806f0c4b95cf28f15f57677c70ba` |
+| `lean/` tree | `ef791a7b6dd89c6f85141b017da4a8205bfd2315` = `EXPECTED_LEAN_TREE` (checked by the script) |
+| `reproduce-clean.sh` / `Audit.lean` sha256 | `6a4d0e42541cbd53a7cb2c24cce4f5ecde118611598c68acce9cb5b234c2a4c3` / `52432a60442f591a30e79b1258204b9b100ea307138838a0191432b2f7e84ace` |
+| start / end (UTC), machine | 2026-12-04T19:44:00Z / 19:49:06Z (5 min 6 s); x86-64 Linux, 48 cores, systemd memory cap 32 GB |
+| toolchain | elan `v4.4.0` (tarball sha256 `0e8250aa…`), `leanprover/lean4:v4.37.0-rc1` (commit `0b77e129…`); binaries as in Part 3.2 (`nanoda_bin` `5c34d612…`, 0.4.31) |
+| `lake build` | `Build completed successfully (18335 jobs)`, 0 sorry warnings, 0 error lines, 22 P1Lean modules compiled |
+| source scan | `0 hit(s) in code, 22 file(s) scanned` |
+| axioms (29 roots) | each `[propext, Classical.choice, Quot.sound]` (29/29) |
+| closure audit | all per-root checks 29/29; specification check 17/17; union closure 31,055 constants (542 from P1Lean); whole library: 22 modules, 841 declarations, `axiom declarations: []`, `declarations whose type or value uses sorryAx: []`, closure 40,908 constants with axioms `[Classical.choice, Quot.sound, propext]` and no `sorryAx` |
+| export | 185,485,950 bytes, sha256 `7c49a247c7e26693bdea178bfee78cbb967a2d3171f217d8cb47050eb74cc427` |
+| nanoda (hard error on) | `Checked 31662 declarations with no errors`, exit status 0, all 29 printed back as theorems |
+| negative controls | all 4 rejected as required; nanoda: `unpermitted axiom "NegControl.bogus"` and `"sorryAx"`, exit 1 |
+| package checkouts | all 9 at their manifest revisions and clean (Part 3.1) |
+| timings | toolchain 1:07, Mathlib cache 1:30, build 0:40, audit 1:13 (5.8 GB), export 0:13 (7.1 GB), nanoda 0:03 |
+
+**Agreement with the pre-release run.** The pre-release run of commit `add07b2` (same `lean/` tree,
+[`evidence-v2-prerelease/`](evidence-v2-prerelease/)) gave the same export sha256 and the same nanoda count;
+`axioms.out`, `audit.out`, `nanoda-pp.txt`, `nanoda.log`, `source-scan.txt` and `controls.txt` of the two runs
+are byte-identical, and so are the closure listings in `closures.tar.gz`.
+
+**Sanitization of `evidence-v2/`.** It is the script's own `$WORKDIR/evidence-sanitized` (absolute paths
+replaced by `$WORKDIR`, `$SCRIPT_DIR` and `file://$MIRROR`; hashes in `hashes.txt` are of the unsanitized
+files). In addition `closures.tar.gz` was repacked with
+`tar --owner=0 --group=0 --numeric-owner --mtime=@0 --sort=name` and `gzip -n` to drop local owner names and
+timestamps from the tar headers; its extracted content is unchanged.
+
+---
+
+# Part 0P: pre-release runs of the same `lean/` tree (Theorem D, part (D-v2), and Corollary D′)
 
 **How the release is identified.** The release is the annotated tag `preprint-v2`. The verified
 Lean sources are pinned by the git tree hash of `lean/`,
@@ -73,8 +125,7 @@ Lean sources are pinned by the git tree hash of `lean/`,
 content of `lean/`, not on the commit, so it can be stated here; the runs below were made on
 earlier commits with the same `lean/` tree. The release commit hash itself is not written into
 the repository (that would change the commit): it is resolved from the tag and recorded in the
-Zenodo archive (`MANIFEST.txt`) and in the post-release run, which will be added as
-`evidence-v2/` in a commit after the tag.
+Zenodo archive (`MANIFEST.txt`) and in the run at the tag, recorded in Part 0 and `evidence-v2/`, added in a commit after the tag.
 
 On 2026-12-04 the then current `reproduce-clean.sh` (version of `add07b2`) ran end to end on the promoted commit, cloned from
 GitHub. Because the repository was still private, `REPO_URL` pointed to a fresh `git clone --mirror`
@@ -88,7 +139,7 @@ Command (from a copy of `verification/` of the same commit):
 | field | value |
 |---|---|
 | commit | `add07b20847a559d207d0206b2d5bef9e69ab0da` (branch `main`), tree `35e89159b8ff1e9b2623e28911f927a81edd18fd` |
-| `lean/` sha256(`git ls-tree -r HEAD`) | `b62556d97c8c169e5332735d6d13ccde2da2eab71ffbecb0b387011a1201cc13` |
+| sha256(`git ls-tree -r HEAD`), whole repository at `add07b2` (not `lean/` only; the content pin is the `lean/` tree `ef791a7b…`) | `b62556d97c8c169e5332735d6d13ccde2da2eab71ffbecb0b387011a1201cc13` |
 | `reproduce-clean.sh` / `Audit.lean` sha256 | `028775e17f151c8af65e9ad89a07f4d5fc7d0a233ac66a918a52c718312d07f7` / `52432a60442f591a30e79b1258204b9b100ea307138838a0191432b2f7e84ace` |
 | start / end (UTC), machine | 2026-12-04T17:30:14Z / 17:35:20Z (5 min 7 s); x86-64 Linux, 48 cores, systemd memory cap 32 GB |
 | toolchain | elan `v4.4.0` (tarball sha256 `0e8250aa…`), `leanprover/lean4:v4.37.0-rc1` (commit `0b77e129…`); binaries as in Part 3.2 (`nanoda_bin` `5c34d612…`, 0.4.31) |
@@ -550,8 +601,8 @@ every work tree is clean.
 | `VERIFICATION.md` | this record |
 | `reproduce-clean.sh` | clean-room script (current version) |
 | `Audit.lean` | closure audit, specification check, whole-library scan, control command (current version) |
-| `evidence-v2/` | run of the tag `preprint-v2` from GitHub after release; *to be added in a later commit* |
-| `evidence-v2-prerelease/` | run of `add07b2` from GitHub (Part 0), sanitized (`$WORKDIR`, `file://$MIRROR`); see its `PROVENANCE.txt` |
+| `evidence-v2/` | run of the release tag `preprint-v2` (tag object `6726a97a…`, commit `642e108b…`) from GitHub (Part 0), sanitized; see its `PROVENANCE.txt` |
+| `evidence-v2-prerelease/` | run of `add07b2` from GitHub (Part 0P), sanitized (`$WORKDIR`, `file://$MIRROR`); see its `PROVENANCE.txt` |
 | `evidence-final/` | final run of `preprint-v1` (Part 1) |
 | `evidence-github/` | run C: `summary.txt` (key lines and timings table), `hashes.txt` |
 | `evidence-ast/` | run B, listed below |

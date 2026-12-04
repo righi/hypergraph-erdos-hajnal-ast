@@ -4,6 +4,14 @@
 
 **Cite as:** Michael Amor Righi, *An entropy-defect blow-up lemma for hypergraphs and a question of Amir, Shapira and Tyomkyn*, preprint, version preprint-v2 (4 December 2026), doi:[10.5281/zenodo.24770062](https://doi.org/10.5281/zenodo.24770062).
 
+**Quick links:**
+- [Main paper (PDF)](paper/entropy-defect-blowup-AST.pdf)
+- [Supplementary note (PDF)](paper/supplement-theorem-B.pdf)
+- [Verification instructions](verification/REPRODUCE.md)
+- [Verification record](verification/VERIFICATION.md)
+- [AI disclosure](AI-DISCLOSURE.md)
+- [Novelty audit](docs/NOVELTY.md)
+
 ## Result
 - **Main new contribution: Theorem 1, an entropy-defect blow-up lemma.** It is a defect-sensitive refinement of Mubayi's pattern inequality for k-partite k-graphs.
 - **Application: an answer to a question of Amir, Shapira and Tyomkyn** (arXiv:1805.07781, §1.2). For every r ≥ 4 and every r-graph F,

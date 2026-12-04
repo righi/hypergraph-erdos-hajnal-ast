@@ -15,5 +15,6 @@ Sanitized : the absolute work directory is written $WORKDIR, the mirror URL file
             script path <copy-of-this-repo-at-add07b2>/verification/reproduce-clean.sh. Hashes
             listed in hashes.txt are of the original (unsanitized) generated files. Nothing else
             was changed; closures.tar.gz is byte-identical to the run's output.
-Status    : superseded by verification/evidence-v2/, the run of the tag preprint-v2 from GitHub
-            after release (added in a later commit; the tag stays on the source commit).
+Status    : pre-release evidence. It was recorded before the tag preprint-v2 existed. The run
+            at the tag itself is recorded separately as verification/evidence-v2/, added in a
+            commit after the tag (the tag stays on the source commit).
