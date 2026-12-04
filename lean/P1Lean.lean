@@ -10,3 +10,8 @@ import P1Lean.Independent.A
 import P1Lean.Independent.B
 import P1Lean.AST
 import P1Lean.Supplementary.TheoremBStatement
+import P1Lean.StatementsV2
+import P1Lean.TheoremDv2
+import P1Lean.FinalV2
+import P1Lean.IndependentV2.Statement
+import P1Lean.BridgeV2
