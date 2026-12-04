@@ -66,11 +66,19 @@ WORKDIR=/var/tmp/aste-verify bash reproduce-clean.sh 2>&1 | tee /var/tmp/aste-ve
 
 Defaults:
 - `REPO_URL=https://github.com/righi/hypergraph-erdos-hajnal-ast.git`
-- `REPO_REF=preprint-v2` (the release tag)
-- `EXPECTED_COMMIT`: the commit of `preprint-v2`, filled into the script at release
-  (`RELEASE_COMMIT`). The script then stops if the tag resolves to another commit. Until it is
-  filled in, the commit is recorded but not checked; to pin it yourself, pass the full hash, e.g.
-  `EXPECTED_COMMIT=$(git rev-parse preprint-v2) WORKDIR=/var/tmp/aste-verify bash reproduce-clean.sh`.
+- `REPO_REF=preprint-v2` (the annotated release tag). Step 0 records the tag object, the tagger,
+  the commit, the root tree and the tree of `lean/` in `ref.txt`.
+- `EXPECTED_LEAN_TREE=ef791a7b6dd89c6f85141b017da4a8205bfd2315`: the git tree hash of `lean/` in
+  `preprint-v2` (`git rev-parse preprint-v2:lean`). The script stops if the checked-out `lean/`
+  has another tree. This pins exactly the verified sources (every file under `lean/`, by
+  content), independently of any commit hash, so it can be stored in the repository itself.
+  Set `EXPECTED_LEAN_TREE=` (empty) to record the tree without checking it.
+- `EXPECTED_COMMIT` (optional, empty by default): if set, the script also stops unless
+  `REPO_REF` resolves to this commit. The release commit hash is deliberately not stored in the
+  repository, since storing it would change the commit. It is published by the tag and recorded
+  in the Zenodo archive (`MANIFEST.txt`, archive file name) and in the post-release run in
+  `VERIFICATION.md`. To pin it yourself, e.g.
+  `EXPECTED_COMMIT=$(git rev-parse 'preprint-v2^{commit}') WORKDIR=/var/tmp/aste-verify bash reproduce-clean.sh`.
   (The earlier tag `preprint-v1` = `1f1cfb81d971f5dccb86d6e9fe9dc5bf77306754` has only the first 15 declarations; to
   check it, use the version of this script in that tag.)
 - `LEAN_SUBDIR=lean`, `EXPORT_MODULE=P1Lean` (the library root), and `EXPORT_DECLS` = the 29 main
@@ -89,8 +97,9 @@ Defaults:
     statements of (D-v2) and Corollary D′), `saveC_lt_v2_range`, `P1.admissible_mono`
 
 Other settings:
-- To check another branch or commit: `REPO_REF=main` (or a commit hash), with `EXPECTED_COMMIT`
-  to pin it.
+- To check another branch or commit: `REPO_REF=main` (or a commit hash), optionally with
+  `EXPECTED_COMMIT` to pin it. The `EXPECTED_LEAN_TREE` check still applies, so any commit with
+  the frozen `lean/` tree passes it.
 - Memory capping: by default every heavy step runs in `systemd-run --user --scope` with
   `MemoryMax=$CAP_MEM` (default 32G), no swap, 16 cores, nice 10. Without systemd user scopes use
   `CAPPER=none` (no cap; `memory.peak` is then not measured) or `CAPPER=/path/to/wrapper`, which
@@ -112,7 +121,7 @@ Any failed check stops the script with `FAIL: …` and a nonzero exit status.
 
 | step | action |
 |---|---|
-| 0 | `git clone $REPO_URL`, check out `$REPO_REF`. Checks: `HEAD = $EXPECTED_COMMIT` (if set); the clone has no `.lake`; `lean-toolchain` = `leanprover/lean4:v4.37.0-rc1`; the Mathlib pin in `lakefile.toml` = `31ce06ea…` |
+| 0 | `git clone $REPO_URL`, check out `$REPO_REF`; record tag object, commit and trees in `ref.txt`. Checks: tree of `lean/` = `$EXPECTED_LEAN_TREE` (if set); `HEAD = $EXPECTED_COMMIT` (if set); the clone has no `.lake`; `lean-toolchain` = `leanprover/lean4:v4.37.0-rc1`; the Mathlib pin in `lakefile.toml` = `31ce06ea…` |
 | a | Download elan `v4.4.0` into a fresh `ELAN_HOME=$WORKDIR/elan`; `elan toolchain install leanprover/lean4:v4.37.0-rc1`; a throttled view of the toolchain in which `lean` is a flock-semaphore wrapper |
 | b | `lake exe cache get`, `lake build` (default target `P1Lean`, which imports every module), `lake build $EXPORT_MODULE`. Fails on **any** `declaration uses 'sorry'` warning and on any change to the tracked tree |
 | c | Source scan of every `.lean` file of the Lake project (tracked or not, excluding only `.lake/`). Comments, docstrings and string literals are blanked out first; then **any** of the tokens `sorry`, `admit`, `axiom`, `native_decide`, `ofReduceBool`, `ofReduceNat`, `trustCompiler`, `skipKernelTC`, `implemented_by`, `extern`, `unsafe`, `addDecl` in code fails the run. No file is exempt. Also lists (informational) raw `grep` hits including comments, every `set_option`, and the hashes of `Independent/{A,B}.lean` |
@@ -120,7 +129,7 @@ Any failed check stops the script with `FAIL: …` and a nonzero exit status.
 | e | `lake env leanexport $EXPORT_MODULE -- $EXPORT_DECLS > p1.ndjson`; `nanoda_bin` with permitted axioms `propext`, `Classical.choice`, `Quot.sound`, **`unpermitted_axiom_hard_error: true`**, `pp_declars` = all `EXPORT_DECLS`. Requires exit status 0, the line `Checked N declarations with no errors`, and every declaration printed back as a `theorem` |
 | n | Negative controls (§2.4) |
 | h | sha256 of the export, `nanoda_bin`, `lean`, `lake`, `leanexport`, `libleanshared.so`, elan and its tarball, the audit and control inputs, every tracked source file, the P1Lean oleans; per git package: manifest revision, HEAD (asserted equal), tree hash, sha256 of `git ls-tree -r HEAD`, clean/dirty |
-| s | `out/summary.txt`, `out/timings.tsv` (one row per step: wall, user, sys, max RSS, cgroup peak, exit status), and `$WORKDIR/evidence/` with the files to archive |
+| s | `out/summary.txt`, `out/timings.tsv` (one row per step: wall, user, sys, max RSS, cgroup peak, exit status), `$WORKDIR/evidence/` with the files to archive, and its sanitized copy `$WORKDIR/evidence-sanitized/` |
 
 **Isolation.** Every heavy command runs as
 `CAPPER env -i HOME=$WORKDIR/home XDG_CACHE_HOME=… MATHLIB_CACHE_DIR=… ELAN_HOME=$WORKDIR/elan PATH=$WORKDIR/tc/bin:/usr/local/bin:/usr/bin:/bin …`,
@@ -159,6 +168,10 @@ and runs each check on it. **Each control must be rejected; a control that passe
   `independent-copies.txt`.
 - `$WORKDIR/evidence/`: the subset archived in `verification/` for a recorded run (everything
   except the 180 MB export; closure listings as `closures.tar.gz`).
+- `$WORKDIR/evidence-sanitized/`: the same files with the absolute work directory written
+  `$WORKDIR`, the script directory `$SCRIPT_DIR`, and a `file://` `REPO_URL` (local mirror)
+  written `file://$MIRROR (local mirror of the repository)`; `closures.tar.gz` is unchanged.
+  This is the copy to commit.
 
 ## 3. What each check establishes, and what it does not
 
@@ -210,7 +223,7 @@ root); they are archived privately and available on request.
 
 ## Notes for runs before the public release
 
-- **No default tag yet.** Until the tag `preprint-v2` exists, the default `REPO_REF` does not resolve. Set `REPO_REF` and `EXPECTED_COMMIT` to the commit you want to check.
+- **No default tag yet.** Until the tag `preprint-v2` exists, the default `REPO_REF` does not resolve. Set `REPO_REF` to the commit you want to check (and `EXPECTED_COMMIT` if you want it pinned); the `EXPECTED_LEAN_TREE` check applies as usual.
 - **Private repository.** While the repository is private, the default `https` `REPO_URL` cannot be cloned inside the script's `env -i` step. Make a `git clone --mirror` first and pass `REPO_URL=file://<mirror>`.
 - **Outer `env -i` with a systemd memory cap.** If you start the script itself under `env -i` and use the systemd memory cap, pass through `XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS`.
-- **Evidence paths.** `$WORKDIR/evidence/` contains absolute paths. Replace them with `$WORKDIR` before committing evidence, as was done for `evidence-final/`.
+- **Evidence paths.** `$WORKDIR/evidence/` contains absolute paths; commit `$WORKDIR/evidence-sanitized/` instead (written by step s; earlier versions of the script lacked it, and `evidence-final/` and `evidence-v2-prerelease/` were sanitized by hand in the same way).

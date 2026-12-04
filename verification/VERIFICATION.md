@@ -6,8 +6,9 @@ not: `REPRODUCE.md` §3.
 
 | run | commit (tag) | declarations | nanoda 0.4.31 | export sha256 | evidence |
 |---|---|---|---|---|---|
-| **preprint-v2, from GitHub** (Part 0) | `add07b2` (`main`; tag `preprint-v2` to point here or to a commit with the same `lean/` and `verification/` trees) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | archived privately (to be added as `evidence-v2/` after path sanitization) |
-| preprint-v2, local clean room (Part 0.1) | `521c88d` (same `lean/` and `verification/` trees as the release commit) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | archived privately |
+| **preprint-v2, from GitHub** (Part 0) | `add07b2` (`main`; `lean/` tree `ef791a7…`, the same as the release tag `preprint-v2`) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | `evidence-v2-prerelease/` (sanitized) |
+| preprint-v2, release-preparation run (Part 0.2) | `7769757` (branch `release-prep`; same `lean/` tree; current script) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | archived privately |
+| preprint-v2, local clean room (Part 0.1) | `521c88d` (same `lean/` tree as the release) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | archived privately |
 | **Final** (Part 1) | `1f1cfb8` (`preprint-v1`) | 15 | Checked 31357 declarations with no errors | `dbc73f4e…` | `evidence-final/` |
 | C (Part 2.1) | `7feee30` (`preprint-2026-12-02`, this repository) | 15 | Checked 31344 declarations with no errors | `2e74e36d…` (identical to B) | `evidence-github/` |
 | B (Part 2.2) | `2ee1c9a` (development tag `p1-ast-toplevel-2026-12-02`) | 15 | Checked 31344 declarations with no errors | `2e74e36d…` | `evidence-ast/` |
@@ -65,7 +66,17 @@ Mathlib cache; every heavy command under `env -i`). Any failed check stops the r
 
 # Part 0: release `preprint-v2` (Theorem D, part (D-v2), and Corollary D′)
 
-On 2026-12-04 the current `reproduce-clean.sh` ran end to end on the promoted commit, cloned from
+**How the release is identified.** The release is the annotated tag `preprint-v2`. The verified
+Lean sources are pinned by the git tree hash of `lean/`,
+`ef791a7b6dd89c6f85141b017da4a8205bfd2315` (`git rev-parse preprint-v2:lean`), which
+`reproduce-clean.sh` checks by default (`EXPECTED_LEAN_TREE`). A tree hash depends only on the
+content of `lean/`, not on the commit, so it can be stated here; the runs below were made on
+earlier commits with the same `lean/` tree. The release commit hash itself is not written into
+the repository (that would change the commit): it is resolved from the tag and recorded in the
+Zenodo archive (`MANIFEST.txt`) and in the post-release run, which will be added as
+`evidence-v2/` in a commit after the tag.
+
+On 2026-12-04 the then current `reproduce-clean.sh` (version of `add07b2`) ran end to end on the promoted commit, cloned from
 GitHub. Because the repository was still private, `REPO_URL` pointed to a fresh `git clone --mirror`
 of https://github.com/righi/hypergraph-erdos-hajnal-ast made immediately before the run. Fresh elan,
 toolchain and Mathlib cache in a new `WORKDIR`, the script itself started under `env -i`, every heavy
@@ -108,12 +119,38 @@ undefined references or citations, 0 overfull or underfull boxes; the rebuilt PD
 as the committed ones. `make -C paper computations`: every script reports ALL MATCH / ALL OK / ALL
 CHECKS PASSED, and Table 2 is reproduced.
 
+## 0.2 Release-preparation run with the current script
+
+On 2026-12-04 the current `reproduce-clean.sh` (with the `lean/` tree check and the sanitized
+evidence copy; sha256 `6a4d0e42541cbd53a7cb2c24cce4f5ecde118611598c68acce9cb5b234c2a4c3`,
+`Audit.lean` unchanged, `52432a60…`) ran end to end on commit
+`77697575c5a0e92b564706eeb4fb81e76ccd5ba5` (branch `release-prep`), from a `git clone --mirror`
+of the local repository (`REPO_URL=file://<mirror>`, `REPO_REF=<that commit>`,
+`EXPECTED_COMMIT` not set), the script started under `env -i`, fresh elan, toolchain and Mathlib
+cache, systemd memory cap 32 GB.
+
+| check | result |
+|---|---|
+| step 0 | `lean tree ef791a7b6dd89c6f85141b017da4a8205bfd2315` = `EXPECTED_LEAN_TREE`: ok |
+| start / end (UTC) | 2026-12-04T17:53:35Z / 17:59:13Z (5 min 39 s); max RSS 6.95 GB (export) |
+| `lake build` | `Build completed successfully (18335 jobs)`, 0 sorry warnings |
+| source scan | `0 hit(s) in code, 22 file(s) scanned` |
+| closure audit | 29/29 roots with axioms exactly `[Classical.choice, Quot.sound, propext]` |
+| export | sha256 `7c49a247c7e26693bdea178bfee78cbb967a2d3171f217d8cb47050eb74cc427` (identical to Parts 0 and 0.1) |
+| nanoda (hard error on) | `Checked 31662 declarations with no errors` |
+| negative controls | all rejected as required |
+
+A run of the same script with `REPO_REF=preprint-v1.1` (another `lean/` tree) stopped in step 0
+with `tree of lean/ afacb431… != EXPECTED_LEAN_TREE ef791a7b…`, and recorded the annotated tag
+object and tagger in `ref.txt`.
+
 ## 0.1 Local clean-room run of the same Lean tree (not the final evidence)
 
-On 2026-12-04 the current `reproduce-clean.sh` ran end to end with `REPO_URL` pointing to a local
+On 2026-12-04 the then current `reproduce-clean.sh` ran end to end with `REPO_URL` pointing to a local
 clone and `REPO_REF=EXPECTED_COMMIT=521c88d7bb9331174d8da533da96807cf68af40f`, whose `lean/` and
-`verification/` trees are identical to those of the release commit (later commits change only
-the paper, the computations, CITATION.cff and documentation). Fresh elan, toolchain and Mathlib
+`verification/` trees are identical to those of `add07b2` (the commits in between change only
+the paper, the computations, CITATION.cff and documentation); its `lean/` tree is that of the
+release. Fresh elan, toolchain and Mathlib
 cache, every heavy command under `env -i`, systemd memory cap 32 GB.
 
 | check | result |
@@ -513,7 +550,8 @@ every work tree is clean.
 | `VERIFICATION.md` | this record |
 | `reproduce-clean.sh` | clean-room script (current version) |
 | `Audit.lean` | closure audit, specification check, whole-library scan, control command (current version) |
-| `evidence-v2/` | run of release `preprint-v2` from GitHub (Part 0); *to be added* |
+| `evidence-v2/` | run of the tag `preprint-v2` from GitHub after release; *to be added in a later commit* |
+| `evidence-v2-prerelease/` | run of `add07b2` from GitHub (Part 0), sanitized (`$WORKDIR`, `file://$MIRROR`); see its `PROVENANCE.txt` |
 | `evidence-final/` | final run of `preprint-v1` (Part 1) |
 | `evidence-github/` | run C: `summary.txt` (key lines and timings table), `hashes.txt` |
 | `evidence-ast/` | run B, listed below |
