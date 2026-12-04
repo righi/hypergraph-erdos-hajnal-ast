@@ -71,7 +71,7 @@
 \renewcommand{\urladdrname}{\textit{ORCID}}
 \urladdr{https://orcid.org/0009-0006-3170-9540}
 
-\date{Preprint, 3 December 2026. DOI: \href{https://doi.org/10.5281/zenodo.24770062}{10.5281/zenodo.24770062}}
+\date{Preprint, 4 December 2026. DOI: \href{https://doi.org/10.5281/zenodo.24770062}{10.5281/zenodo.24770062}}
 
 \begin{abstract}
 Let $P$ be a $k$-partite $(k-1)$-uniform hypergraph on parts $V_1,\dots,V_k$ of size $N$, let $\Sigma$ be its set of simplices (transversal $k$-tuples all of whose $(k-1)$-subsets lie in $P$), of density $\sigp=|\Sigma|/N^k$, and let $G\subseteq\Sigma$ omit an $\etap$-fraction of $\Sigma$. Our main result, the \emph{Entropy-Defect Blow-up Lemma}, states that if
@@ -80,7 +80,7 @@ Let $P$ be a $k$-partite $(k-1)$-uniform hypergraph on parts $V_1,\dots,V_k$ of 
 \]
 where $\binent$ is the binary entropy function, then $G$ contains a complete $k$-partite $k$-graph $\Kk{k}(t,\dots,t)$. The proof recasts a recent pattern inequality of Mubayi in entropy form and splits the pattern entropy into a ``shape'' part of order $ks^{k-1}$ and a ``defect'' part of order $\sigp s^k\binent(\etap)$. Since the defect enters only through $\binent(\etap)$, at fixed $\sigp$ the guaranteed blow-up size divided by $(\log N)^{1/(k-1)}$ tends to infinity as $\etap\to0$; this is precisely the relative, defect-sensitive blow-up statement that the density-dichotomy method of R\"odl--Schacht and Conlon--Fox--Sudakov requires, and which Conlon, Fox and Sudakov identified as the obstacle beyond $3$-uniform hypergraphs.
 
-As an application we answer a question of Amir, Shapira and Tyomkyn: for every $r\ge4$ and every $r$-graph $F$, the largest $n$ for which some induced-$F$-free $r$-graph on $n$ vertices has neither itself nor its complement containing $\Kk{r}(t,\dots,t)$ is $2^{o(t^{r-1})}$. In fact we obtain the power saving $2^{(t+1)^{r-1-c}}$ with $c=(r-1)/(4\binom{f}{r}(r-1)+1)$, where $f=|V(F)|$. This concerns an Erd\H{o}s--Hajnal-type question for $r$-uniform hypergraphs; it does not concern the classical Erd\H{o}s--Hajnal conjecture for graphs. The main results have been formalized and checked in the Lean~4 proof assistant.
+As an application we answer a question of Amir, Shapira and Tyomkyn: for every $r\ge4$ and every $r$-graph $F$, the largest $n$ for which some induced-$F$-free $r$-graph on $n$ vertices has neither itself nor its complement containing $\Kk{r}(t,\dots,t)$ is $2^{o(t^{r-1})}$. In fact we obtain the power saving $2^{(t+1)^{r-1-c}}$ with $c=(r-1)/(4\binom{f}{r}(r-1)+1)$, where $f=|V(F)|$; re-optimising the parameters of the same argument also gives the explicit bound $\log R_{r,F}(t)<K_F\,t^{r-1-1/(M+1)}(\log t)^{M/(M+1)}$, $M=\binom fr$, whenever $t\log t\ge2^{M+1}$, which is asymptotically stronger but numerically weaker below a computable, very large crossover value of $t$. This concerns an Erd\H{o}s--Hajnal-type question for $r$-uniform hypergraphs; it does not concern the classical Erd\H{o}s--Hajnal conjecture for graphs. The main results, including both bounds, have been formalized and checked in the Lean~4 proof assistant.
 
 \smallskip
 \noindent This preprint is licensed under CC BY 4.0.
@@ -126,7 +126,9 @@ The decisive feature of \eqref{eq:thm1} is that the defect $\etap$ enters only t
 
 \phantomsection\label{thm:D}
 \begin{namedthm}{Theorem D}
-Let $r\ge2$, let $F$ be an $r$-graph on $f\ge r$ vertices, and put $M=\binom fr$ and
+Let $r\ge2$, let $F$ be an $r$-graph on $f\ge r$ vertices, and put $M=\binom fr$.
+\begin{enumerate}[label=\textup{(D-v\arabic*)},leftmargin=*]
+\item\label{thm:Dv1} Put
 \[
 b=\frac1{r-1}+\frac1{4M(r-1)^2}.
 \]
@@ -134,15 +136,46 @@ There is $n_0(F)$ such that for every induced-$F$-free $r$-graph $H$ on $n\ge n_
 \[
 \log R_{r,F}(t)<(t+1)^{1/b}=(t+1)^{r-1-c},\qquad c=\frac{r-1}{4M(r-1)+1}.
 \]
+\item\label{thm:Dv2} Put
+\[
+K=K_F=r\,2^{r+5}(2f)^f\qquad\text{and}\qquad T(t)=t^{\,r-1-\frac1{M+1}}(\log t)^{\frac M{M+1}}.
+\]
+Let $t\ge2$ be an integer with $t\log t\ge2^{M+1}$. Then for every $n$ with $\log n\ge K\,T(t)$ and every induced-$F$-free $r$-graph $H$ on $n$ vertices, $H$ or $\Hb$ contains $\Kk{r}(t,\dots,t)$. Consequently every $n$ admitting an induced-$F$-free $r$-graph on $n$ vertices such that neither it nor its complement contains $\Kk{r}(t,\dots,t)$ satisfies $\log n<K\,T(t)$; that is, $R_{r,F}(t)$ is finite and
+\[
+\log R_{r,F}(t)<K\,t^{\,r-1-\frac1{M+1}}(\log t)^{\frac M{M+1}}.
+\]
+\end{enumerate}
 \end{namedthm}
+
+Both parts are proved in Section~\ref{sec:ast}. Part~\ref{thm:Dv2} is obtained by re-optimising the parameters in the same proof (the same Lemma~\ref{lem:embed}, the same density dichotomy and the same Corollary~2), choosing the density parameter as a function of $t$ rather than of $n$; it is not a new mechanism. The two parts compare as follows.
+\begin{itemize}[leftmargin=*]
+\item \emph{Asymptotically, \ref{thm:Dv2} is stronger.} Its exponent saving is $1/(M+1)$, against $c=(r-1)/(4M(r-1)+1)<1/(4M)$ in~\ref{thm:Dv1}; the factor $(\log t)^{M/(M+1)}$ does not affect the exponent (Corollary~\nref{cor:Dc}{D$'$}).
+\item \emph{\ref{thm:Dv2} applies from a much smaller $t$, and its threshold is explicit.} The condition $t\log t\ge2^{M+1}$ holds for all $t\ge3$ when $M=1$, and in general from a value of $t$ of order $2^{M+1}/M$; \ref{thm:Dv1} is proved only from $t_0(F)$, which is of order $2^{52}$ already for $(r,f)=(3,3)$ (Table~\ref{tab:thresh}).
+\item \emph{Numerically, \ref{thm:Dv2} is weaker than \ref{thm:Dv1} until a crossover value $t^*$.} For every $t$ with $2\le t<t^*$ the bound of~\ref{thm:Dv2} is not smaller than the bound $(t+1)^{r-1-c}$ of~\ref{thm:Dv1}, and for $t\ge t^*$ it is the smaller one. For every pair $(r,f)$ with $r\ge3$ in Table~\ref{tab:thresh} we have $t^*>t_0$, where $t_0$ is the threshold given by the proof of~\ref{thm:Dv1}, so on the range $t_0\le t<t^*$ both parts are proved and \ref{thm:Dv1} gives the numerically smaller bound; for $r=2$ this range is empty when $f\le4$ and non-empty when $f=5,6$ (Section~\ref{sec:thresholds}). For example, $t^*\approx2^{97.7}$ for $(r,f)=(4,4)$, and $t^*$ is astronomically large for larger $M$ (about $2^{908}$ for $(4,6)$).
+\item \emph{Logical relation.} As bare statements, in which $n_0(F)$ and $t_0(F)$ are not specified, \ref{thm:Dv2} implies~\ref{thm:Dv1}: the bound on $R_{r,F}(t)$ follows with $t_0$ the larger of $t^*$ and the least integer $t$ with $t\log t\ge2^{M+1}$, and the $n_0$-form follows because $b\,(r-1-\frac1{M+1})<1$. We state~\ref{thm:Dv1} separately because its proof gives a numerically smaller bound on $t_0\le t<t^*$, where $t_0$ is the threshold its proof produces (Table~\ref{tab:thresh}).
+\end{itemize}
+
+\phantomsection\label{cor:Dc}
+\begin{namedthm}{Corollary D$'$ (every $c<1/(M+1)$)}
+Let $r$, $F$, $f$, $M$ and $K$ be as in Theorem~\nref{thm:D}{D}. Let $c<1/(M+1)$, put $\delta=\frac1{M+1}-c>0$,
+\[
+x_0=x_0(F,c)=\frac2\delta\Bigl[\log K+\frac M{M+1}\max\Bigl(0,\ \log\frac{2M}{e\,\delta\,(M+1)\ln2}\Bigr)\Bigr],
+\]
+and let $t_0(F,c)=\max\bigl(2^{x_0},\,t_1\bigr)$, where $t_1$ is the least integer $t\ge2$ with $t\log t\ge2^{M+1}$. Then for every integer $t\ge t_0(F,c)$,
+\[
+\log R_{r,F}(t)<K\,T(t)\le t^{\,r-1-c}.
+\]
+\end{namedthm}
+
+The endpoint $c=1/(M+1)$ is not reached by this argument, because of the factor $(\log t)^{M/(M+1)}$, and $\log t_0(F,c)=O(\delta^{-1}\log(K/\delta))$ grows without bound as $c\to1/(M+1)$. At $c$ equal to the saving of~\ref{thm:Dv1}, Corollary~\nref{cor:Dc}{D$'$} gives the conclusion of~\ref{thm:Dv1} outright, but only for $t\ge t_0(F,c)$, and $\lceil t_0(F,c)\rceil\ge t^*$ (because $K\,T(t)\le t^{r-1-c}<(t+1)^{r-1-c}$ for $t\ge t_0(F,c)$); for $r\ge3$ in Table~\ref{tab:thresh} this exceeds the threshold $t_0$ produced by the proof of~\ref{thm:Dv1}. So Corollary~\nref{cor:Dc}{D$'$} does not make the numerical bound of~\ref{thm:Dv1} on $t_0\le t<t^*$ redundant.
 
 \phantomsection\label{thm:C}
 \begin{namedthm}{Theorem C}
 For every $r\ge2$ and every $r$-graph $F$, $\log R_{r,F}(t)=o(t^{r-1})$. In particular, $R_{r,F}(t)\le 2^{o(t^{r-1})}$ for every $r\ge4$ and every $r$-graph $F$, which answers the question of Amir, Shapira and Tyomkyn affirmatively.
 \end{namedthm}
 
-For $r=3$, Theorem~\nref{thm:D}{D} has the same shape as the Conlon--Fox--Sudakov bound $2^{t^{2-c(F)}}$ (with $c=2/(8M+1)$), and for $r=2$ it is much weaker than what is known for graphs, where a theorem of Erd\H{o}s, Hajnal and Pach gives $R_{2,F}(t)\le t^{O_F(1)}$ (see~\cite{FS}); we claim nothing new for $r\le 3$.
-Theorem~1, Corollaries~2 and~3, Lemma~\ref{lem:embed}, and Theorems~C and~D have been formalized in Lean~4 (Section~\ref{sec:lean}).
+For $r=3$, Theorem~\nref{thm:D}{D} has the same shape as the Conlon--Fox--Sudakov bound $2^{t^{2-c(F)}}$, with $c=2/(8M+1)$ in~\ref{thm:Dv1} and any $c<1/(M+1)$ in Corollary~\nref{cor:Dc}{D$'$}. For small $f$ these explicit exponents are larger than the one stated in~\cite{CFS}: there the blow-up has parts of size $(\log n)^{1/2+\delta}$ with $\delta=1/(55f^2)$ \cite[Theorem~1.1]{CFS}, which corresponds to $c=4\delta/(1+2\delta)=4/(55f^2+2)$, and this is smaller than $2/(8M+1)$ exactly when $3\le f\le23$, and smaller than $1/(M+1)$ exactly when $3\le f\le85$ (script \texttt{computations/r3\_exponent\_comparison.py}). This compares only the explicit exponents as stated, not the best exponents obtainable by either method; the case $r=3$ of the question is due to R\"odl--Schacht and Conlon--Fox--Sudakov, and we do not claim a new result for $r=3$. For $r=2$, Theorem~\nref{thm:D}{D} is much weaker than what is known for graphs, where a theorem of Erd\H{o}s, Hajnal and Pach gives $R_{2,F}(t)\le t^{O_F(1)}$ (see~\cite{FS}); we claim nothing new for $r=2$.
+Theorem~1, Corollaries~2 and~3, Lemma~\ref{lem:embed}, Theorems~C and~D (both parts) and Corollary~\nref{cor:Dc}{D$'$} have been formalized in Lean~4 (Section~\ref{sec:lean}). Proposition~\ref{prop:barrier} (the limit of the parameter optimisation) and the variant constant in Remark~\ref{rem:K} are proved on paper only and are not formalized.
 
 \subsection{What is known and what is new}\label{sec:new}
 
@@ -158,18 +191,18 @@ We separate carefully what is previously known from what we believe to be new.
 \end{itemize}
 \item \emph{Independently formalized known mathematics.} Mubayi's inequality (Lemma~\ref{lem:mubayi}) is re-proved here and machine-checked in Lean as an intermediate step of the formal proof of Theorem~1. The embedding lemma (Lemma~\ref{lem:embed}), in the explicit form proved here, is also machine-checked.
 \item \emph{New quantitative refinements.} The explicit polynomial dependence $\varepsilon=\rho^{\binom fk}(2f)^{-f}/4$ in Lemma~\ref{lem:embed} for $k\ge4$, with a short regularity-free proof. We found no written version with polynomial $\varepsilon$ for $k\ge4$, but the fibre argument is very likely familiar to experts and may be folklore. The entropy form of Mubayi's inequality (Proposition~\ref{prop:entropy}), which replaces the pattern count by the pattern entropy, is a modest observation.
-\item \emph{Apparently novel theorems.} Theorem~1 and its Corollaries~2 and~3. The essential new ingredient is the entropy split (Lemma~\ref{lem:split}), whose defect term $\sigp s^k\binent(\etap)$ can be exploited only once the pattern count is replaced by the pattern entropy. We found no version of Theorem~1 in~\cite{Mub,FWZ,RS,CFS,AST}. The power saving in Theorem~\nref{thm:D}{D} for $r\ge4$ is likewise, to our knowledge, new. (A $k$-uniform analogue of~\cite[Theorem~4]{RS}, which also appears to be new for $k\ge4$, is given in a separate supplementary note~\cite{Supp}; see Remark~\ref{rem:supp}. It is not machine-verified, and nothing in this paper depends on it.)
-\item \emph{Resolution of the question of Amir, Shapira and Tyomkyn.} Theorem~\nref{thm:C}{C}, and its quantitative form Theorem~\nref{thm:D}{D}, answer the question for every $r\ge4$. In every source we checked, this question was open as of 2 December 2026. Its novelty rests on Theorem~1: once a defect-sensitive relative blow-up lemma is available, the deduction follows the standard density dichotomy. Indeed, the bare answer $2^{o(t^{r-1})}$ needs only Theorem~1 together with any qualitative embedding lemma (see the supplementary note~\cite{Supp}); the explicit polynomial $\varepsilon$ of Lemma~\ref{lem:embed} is needed only for the power saving in Theorem~\nref{thm:D}{D}, since regularity-based embedding lemmas give tower-type dependence.
+\item \emph{Apparently novel theorems.} Theorem~1 and its Corollaries~2 and~3. The essential new ingredient is the entropy split (Lemma~\ref{lem:split}), whose defect term $\sigp s^k\binent(\etap)$ can be exploited only once the pattern count is replaced by the pattern entropy. We found no version of Theorem~1 in~\cite{Mub,FWZ,RS,CFS,AST}. The power saving in Theorem~\nref{thm:D}{D} for $r\ge4$ is, to our knowledge, also new: we found no earlier bound of the form $\log R_{r,F}(t)\le t^{r-1-c(F)}$ for $r\ge4$. Its novelty derives from Theorem~1, and we make no claim that the exponent is optimal. Part~\ref{thm:Dv2} of Theorem~\nref{thm:D}{D} is a re-optimisation of the parameters in the proof of~\ref{thm:Dv1} (the density parameter is chosen as a function of $t$); it uses no new lemma. As bare statements it implies~\ref{thm:Dv1}, but the proof of~\ref{thm:Dv1} gives a numerically smaller bound on the range $t_0\le t<t^*$ (when this range is non-empty), where $t_0$ is the threshold that proof produces. (A $k$-uniform analogue of~\cite[Theorem~4]{RS}, which also appears to be new for $k\ge4$, is given in a separate supplementary note~\cite{Supp}; see Remark~\ref{rem:supp}. It is not machine-verified, and nothing in this paper depends on it.)
+\item \emph{Resolution of the question of Amir, Shapira and Tyomkyn.} Theorem~\nref{thm:C}{C}, and its quantitative form Theorem~\nref{thm:D}{D}, answer the question for every $r\ge4$. In every source we checked, this question was open as of 2 December 2026 (re-checked on 4 December 2026). Its novelty rests on Theorem~1: once a defect-sensitive relative blow-up lemma is available, the deduction follows the standard density dichotomy. Indeed, the bare answer $2^{o(t^{r-1})}$ needs only Theorem~1 together with any qualitative embedding lemma (see the supplementary note~\cite{Supp}); the explicit polynomial $\varepsilon$ of Lemma~\ref{lem:embed} is needed only for the power saving in Theorem~\nref{thm:D}{D}, since regularity-based embedding lemmas give tower-type dependence.
 \end{enumerate}
 
 Theorem~1 refines a lemma from a very recent preprint~\cite{Mub} (v1 posted 24 November 2026, not yet refereed). To avoid any logical dependence on it, everything we use from~\cite{Mub} is re-proved here in full.
 
 \subsection{Logical structure}\label{sec:structure}
 
-Theorem~1 uses Proposition~\ref{prop:entropy} (hence Lemmas~\ref{lem:holder} and~\ref{lem:mubayi} and Facts~\ref{fact:full} and~\ref{fact:mean}) and Lemma~\ref{lem:split} (hence the entropy facts (E1)--(E5)); it is self-contained, and no statement of~\cite{Mub} is used without proof. Corollary~2 uses Theorem~1, and Corollary~3 uses Corollary~2. Lemma~\ref{lem:embed} uses only the definition of $k$-$(\varepsilon,\rho)$-density. Theorem~\nref{thm:D}{D} uses Lemma~\ref{lem:embed}, Corollary~2 and inequality~\eqref{eq:hbound} directly, with parameters depending on $n$; Theorem~\nref{thm:C}{C} follows from Theorem~\nref{thm:D}{D}. Nothing depends on Section~\ref{sec:sanity} (sanity checks), Section~\ref{sec:remarks} (remarks) or the supplementary note~\cite{Supp}.
+Theorem~1 uses Proposition~\ref{prop:entropy} (hence Lemmas~\ref{lem:holder} and~\ref{lem:mubayi} and Facts~\ref{fact:full} and~\ref{fact:mean}) and Lemma~\ref{lem:split} (hence the entropy facts (E1)--(E5)); it is self-contained, and no statement of~\cite{Mub} is used without proof. Corollary~2 uses Theorem~1, and Corollary~3 uses Corollary~2. Lemma~\ref{lem:embed} uses only the definition of $k$-$(\varepsilon,\rho)$-density. Theorem~\nref{thm:D}{D} uses Lemma~\ref{lem:embed}, Corollary~2 and inequality~\eqref{eq:hbound} directly: part~\ref{thm:Dv1} with parameters depending on $n$, and part~\ref{thm:Dv2} with the same ingredients and parameters depending only on $t$. Corollary~\nref{cor:Dc}{D$'$} follows from~\ref{thm:Dv2} by an elementary inequality. Theorem~\nref{thm:C}{C} follows from~\ref{thm:Dv1} (and also from~\ref{thm:Dv2}). Proposition~\ref{prop:barrier} uses only the statements of Theorem~1 and Corollary~2, the value of $\varepsilon$ in Lemma~\ref{lem:embed}, and elementary bounds on $\binent$; nothing depends on it. Nothing depends on Section~\ref{sec:sanity} (sanity checks), Section~\ref{sec:remarks} (remarks) or the supplementary note~\cite{Supp}.
 
 \subsection{Organisation}
-Section~\ref{sec:prelim} collects notation and entropy facts. Section~\ref{sec:mubayi} re-proves Mubayi's pattern inequality and derives its entropy form. Section~\ref{sec:thm1} proves the entropy split and Theorem~1 with its corollaries. Section~\ref{sec:sanity} compares Theorem~1 with known results for $k=2,3$. Section~\ref{sec:embed} proves the embedding lemma, Section~\ref{sec:ast} proves Theorems~D and~C, and Section~\ref{sec:thresholds} discusses the size of the thresholds. Section~\ref{sec:remarks} contains concluding remarks, Section~\ref{sec:lean} describes the formal verification, and Section~\ref{sec:ai} discloses the use of AI tools. A $k$-uniform R\"odl--Schacht theorem, which is not formally verified, is given in a separate supplementary note~\cite{Supp} (Remark~\ref{rem:supp}).
+Section~\ref{sec:prelim} collects notation and entropy facts. Section~\ref{sec:mubayi} re-proves Mubayi's pattern inequality and derives its entropy form. Section~\ref{sec:thm1} proves the entropy split and Theorem~1 with its corollaries. Section~\ref{sec:sanity} compares Theorem~1 with known results for $k=2,3$. Section~\ref{sec:embed} proves the embedding lemma, Section~\ref{sec:ast} proves Theorems~D and~C and Corollary~\nref{cor:Dc}{D$'$} and shows the limit of the parameter optimisation (Proposition~\ref{prop:barrier}), and Section~\ref{sec:thresholds} discusses the size of the thresholds and compares the two parts of Theorem~\nref{thm:D}{D}. Section~\ref{sec:remarks} contains concluding remarks, Section~\ref{sec:lean} describes the formal verification, and Section~\ref{sec:ai} discloses the use of AI tools. A $k$-uniform R\"odl--Schacht theorem, which is not formally verified, is given in a separate supplementary note~\cite{Supp} (Remark~\ref{rem:supp}).
 
 % ===========================================================================
 \section{Preliminaries}\label{sec:prelim}
@@ -392,7 +425,7 @@ Let $k\ge2$, let $F$ be a $k$-graph on vertex set $[f]$ with $f\ge1$, let $M=\bi
 Let $H$ be a $k$-graph on $n\ge2f$ vertices such that both $H$ and $\Hb$ are $k$-$(\varepsilon,\rho)$-dense. Then $H$ contains an induced copy of $F$; in fact it contains at least $(\rho^M/2)(n/(2f))^f$ labelled induced copies.
 \end{lemma}
 
-There is no lower bound on $n$ depending on $\rho$ beyond $n\ge2f$; this is used in Theorem~\nref{thm:D}{D}, which applies the lemma with $\rho$ depending on $n$.
+There is no lower bound on $n$ depending on $\rho$ beyond $n\ge2f$; this is used in Theorem~\nref{thm:D}{D}, which applies the lemma with $\rho$ depending on $n$ (part~\ref{thm:Dv1}) or on $t$ (part~\ref{thm:Dv2}).
 
 \begin{proof}
 Choose disjoint $U_1,\dots,U_f\subseteq V(H)$, each of size $m=\lfloor n/f\rfloor\ge n/f-1\ge n/(2f)$. For each $k$-set $e\subseteq[f]$ let $A_e=H$ if $e\in E(F)$ and $A_e=\Hb$ otherwise. For $x=(x_1,\dots,x_f)\in U_1\times\dots\times U_f$ and $e=\{i_1<\dots<i_k\}$ write $x_e=(x_{i_1},\dots,x_{i_k})$ and $x(e)=\{x_{i_1},\dots,x_{i_k}\}$, a $k$-set since the $U_i$ are disjoint. Enumerate the $k$-subsets of $[f]$ as $e_1,\dots,e_M$, let $Z_0=U_1\times\dots\times U_f$ and
@@ -434,7 +467,7 @@ using $\rho\le1/2$. At $j=M$, since $\varepsilon\le\rho^Mc_0/4$ and $2\rho\le1$,
 % ===========================================================================
 \section{Proof of Theorems D and C}\label{sec:ast}
 
-\begin{proof}[Proof of Theorem~D]
+\begin{proof}[Proof of Theorem~D, part~\ref{thm:Dv1}]
 If $f<r$ then $F$ has no edges and every $r$-graph on at least $f$ vertices contains an induced copy of $F$; we assume $f\ge r$ as in the statement. The proof applies Lemma~\ref{lem:embed} and Corollary~2 directly, with $\sigma$ and $\eta$ depending on $n$.
 
 Put $a=1/(2M(r-1))$ and $\gamma=1/(4M(r-1)^2)$, so that $b=1/(r-1)+\gamma$. Let $L=\log n$, $\eta=\rho=L^{-a}$, $\sigma=\varepsilon(F,\eta)=\eta^M(2f)^{-f}/4$ (Lemma~\ref{lem:embed} with $k=r$), and $t=\lfloor L^b\rfloor$. Choose $n_0$ such that every $n\ge n_0$ satisfies:
@@ -469,16 +502,119 @@ using $\gamma(r-1)^2=1/(4M)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~C]
-If $F$ has fewer than $r$ vertices then $R_{r,F}(t)<|V(F)|$. Otherwise, by Theorem~\nref{thm:D}{D}, $\log R_{r,F}(t)<(t+1)^{r-1-c}$ for large $t$, and $(t+1)^{r-1-c}/t^{r-1}\to0$.
+If $F$ has fewer than $r$ vertices then $R_{r,F}(t)<|V(F)|$. Otherwise, by Theorem~\nref{thm:D}{D}, part~\ref{thm:Dv1}, $\log R_{r,F}(t)<(t+1)^{r-1-c}$ for large $t$, and $(t+1)^{r-1-c}/t^{r-1}\to0$. (Part~\ref{thm:Dv2} gives the same conclusion, since $T(t)/t^{r-1}\to0$.)
 \end{proof}
 
 \begin{remark}
-(1) Theorem~\nref{thm:D}{D} is consistent with the lower bounds $R_{r,F}(t)\ge2^{\Omega(t^{r-2})}$~\cite{CFS} and $R_{r,F}(t)\ge t^{\Omega(t^{r-2})}$~\cite[Corollary~1.4]{AST} for suitable $F$, since $1/b=r-1-c>r-2$ for every $M\ge1$. (2) Our $c$ depends on $F$ through $M$ and tends to $0$ as $|V(F)|$ grows, as in~\cite{CFS}. The Conlon--Fox--Sudakov conjecture (exponent $r-2+o(1)$) remains open.
+(1) Theorem~\nref{thm:D}{D} is consistent with the lower bounds $R_{r,F}(t)\ge2^{\Omega(t^{r-2})}$~\cite{CFS} and $R_{r,F}(t)\ge t^{\Omega(t^{r-2})}$~\cite[Corollary~1.4]{AST} for suitable $F$, since $1/b=r-1-c>r-2$ and $r-1-1/(M+1)>r-2$ for every $M\ge1$. (2) Our $c$, and the saving $1/(M+1)$ in~\ref{thm:Dv2}, depend on $F$ through $M$ and tend to $0$ as $|V(F)|$ grows, as in~\cite{CFS}. The Conlon--Fox--Sudakov conjecture (exponent $r-2+o(1)$) remains open.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~D, part~\ref{thm:Dv2}]
+This is a re-optimisation of the proof of part~\ref{thm:Dv1}: the ingredients (Lemma~\ref{lem:embed}, the density dichotomy with padding, Corollary~2 and inequality~\eqref{eq:hbound}) are the same, and only the choice of the density parameter changes. In part~\ref{thm:Dv1} it is $\rho=\eta=L^{-a}$, which depends on $n$; here it depends only on $t$, and is chosen so that the two terms of~\eqref{eq:cor2} are of the same order.
+
+Fix an integer $t\ge2$ with $u:=t\log t\ge2^{M+1}$, write $T=T(t)$, and put
+\[
+\rho=u^{-1/(M+1)}=(t\log t)^{-1/(M+1)},\qquad \eta=\rho,\qquad \sigma=\varepsilon(F,\rho)=\rho^M(2f)^{-f}/4
+\]
+(Lemma~\ref{lem:embed} with $k=r$). Let $n$ be an integer with $L=\log n\ge KT$. We check every hypothesis used in the proof of~\ref{thm:Dv1}, using only these two assumptions.
+
+\emph{Admissibility of $\rho$.} Clearly $\rho>0$, and $\rho\le1/2$ if and only if $u\ge2^{M+1}$. So the threshold $t\log t\ge2^{M+1}$ is exactly the condition $\rho\le1/2$ required by Lemma~\ref{lem:embed} and by Corollary~2, and nothing else is assumed. (Since $2\log2=2<2^{M+1}$, it excludes $t=2$; for $M=1$ it holds for every $t\ge3$.)
+
+\emph{Two identities.} Since $r-2+\frac M{M+1}=r-1-\frac1{M+1}$,
+\begin{equation}\label{eq:v2ident}
+t^{r-2}\rho^{-M}=t^{r-2}(t\log t)^{\frac M{M+1}}=T\qquad\text{and}\qquad t^{r-1}\rho=t^{\,r-1-\frac1{M+1}}(\log t)^{-\frac1{M+1}}=\frac T{\log t}.
+\end{equation}
+
+\emph{The simplex term.} By~\eqref{eq:v2ident}, $1/\sigma=4(2f)^f\rho^{-M}$ and $K/16=r2^{r+1}(2f)^f$,
+\[
+\frac{r(2t)^{r-1}}\sigma=t\cdot r2^{r-1}\cdot4(2f)^f\,t^{r-2}\rho^{-M}=t\cdot\frac K{16}\,T\le\frac{tL}{16}.
+\]
+(This is condition (D2) of part~\ref{thm:Dv1} with $L^b$ replaced by $t$; it holds with equality when $L=KT$.)
+
+\emph{The defect term.} Since $t\ge2$ we have $\log t\ge1$, so $\log e<\frac32\le\frac32\log t$; also $\log\log t\le\log t$ and $M+1\ge2$. Hence
+\[
+\log\frac e\rho=\log e+\frac{\log t+\log\log t}{M+1}\le\frac32\log t+\log t\le3\log t .
+\]
+By~\eqref{eq:hbound} and~\eqref{eq:v2ident},
+\[
+(2t)^r\binent(\rho)\le t\cdot2^rt^{r-1}\rho\log\frac e\rho\le t\cdot2^r\,\frac T{\log t}\cdot3\log t=t\cdot3\cdot2^rT\le\frac{tL}{16},
+\]
+because $f\ge r\ge2$ gives $K\ge r2^{r+5}\cdot16\ge2^{r+10}\ge48\cdot2^r$, so $3\cdot2^rT\le KT/16\le L/16$. The two terms sum to at most $tL/8$, which is~\eqref{eq:cor2} with $N=n$, $k=r$ and $\eta=\rho$.
+
+\emph{Side conditions.} As $t\ge2$, $T\ge1$, so $L\ge K\ge(2f)^f$ and $L\ge r2^{r+5}$; hence $n\ge\max(2f,r^2)$. Since $r-1-\frac1{M+1}\ge\frac12$ and $\log t\ge1$, we have $T\ge\sqrt t$, so $L\ge K\sqrt t\ge2^{11}\sqrt t\ge2\log t+2\log e$ (using $\log t\le2\sqrt t$); that is, $t\le\sqrt n/e$. Finally $\sigma>0$ and $\eta=\rho\le1/2$.
+
+\emph{Conclusion.} Let $H$ be induced-$F$-free on $n$ vertices. The dichotomy and padding steps of the proof of~\ref{thm:Dv1} apply word for word with $(\sigma,\eta)=(\varepsilon(F,\rho),\rho)$, since they use only $n\ge2f$ and $\rho\le1/2$: they give $A\in\{H,\Hb\}$, the other graph $B$, disjoint $V_1,\dots,V_r$ padded to size $n$, a polyad $P$ and $G\subseteq\Sigma(P)$ with $\sigp\ge\sigma$ and $\etap<\eta$. By the three preceding paragraphs, Corollary~2 applies and gives $B\supseteq\Kk r(t,\dots,t)$, exactly as before.
+
+\emph{Consequence.} Each condition above has the form $L\ge q$ with $q$ independent of $n$, so all of them hold for every $n$ with $\log n\ge KT$. Hence no such $n$ admits an induced-$F$-free $r$-graph on $n$ vertices with neither it nor its complement containing $\Kk r(t,\dots,t)$; every such $n$ satisfies $\log n<KT$. The set of these $n$ is therefore bounded (and contains $n=1$), so $R_{r,F}(t)$ is finite and $\log R_{r,F}(t)<KT$.
+\end{proof}
+
+\begin{remark}[the constant $K$]\label{rem:K}
+$K$ is exactly the constant produced by the term-by-term split of part~\ref{thm:Dv1} (each term of~\eqref{eq:cor2} bounded by $tL/16$), and is not optimised. Bounding the sum of the two terms of~\eqref{eq:cor2} directly, with the sharper estimate $\log(e/\rho)\le(\log e+(1+\mu)/(M+1))\log t$, $\mu=\max_{x\ge1}(\log x)/x=(\log e)/e<0.531$, one finds that any $K\ge r2^{r+4}(2f)^f+2^{r+3}(\log e+1.531/(M+1))$, about $K/2$, also suffices (the side conditions of the proof hold verbatim for such $K$, since it is at least $r2^{r+4}(2f)^f\ge2^{11}$). This variant is proved on paper only; it is not formalized.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\nref{cor:Dc}{D$'$}]
+Let $t\ge t_0(F,c)$ be an integer. Since $t\mapsto t\log t$ is increasing and $t\ge t_1$, part~\ref{thm:Dv2} applies and gives $\log R_{r,F}(t)<KT(t)$. It remains to show $KT(t)\le t^{r-1-c}$. Put $x=\log t\ge x_0>0$. Taking logarithms, $KT(t)\le t^{r-1-c}$ is equivalent to
+\[
+\log K+\frac M{M+1}\log x\le\delta x .
+\]
+For every $\epsilon>0$ and $x>0$, the tangent-line bound $\ln x\le x/a+\ln a-1$ at $a=1/(\epsilon\ln2)$ gives $\log x\le\epsilon x+\log\frac1{e\,\epsilon\ln2}$. With $\epsilon=\delta(M+1)/(2M)$,
+\[
+\frac M{M+1}\log x\le\frac{\delta x}2+\frac M{M+1}\log\frac{2M}{e\,\delta\,(M+1)\ln2}\le\frac{\delta x}2+\frac M{M+1}\max\Bigl(0,\log\frac{2M}{e\,\delta\,(M+1)\ln2}\Bigr),
+\]
+and $x\ge x_0$ says exactly that $\log K+\frac M{M+1}\max(0,\dots)\le\delta x/2$. Adding the two inequalities gives the claim.
+\end{proof}
+
+\subsection*{The limit of this optimisation}
+The proof of~\ref{thm:Dv2} uses, about the pair $(\sigp,\etap)$ produced by the dichotomy, only the two guarantees $\sigp\ge\varepsilon(F,\rho)$ and $\etap<\rho$. The next proposition shows that no choice of $\rho$ can do better than~\ref{thm:Dv2}, up to the constant, as long as only these two guarantees are used.
+
+\begin{proposition}[limit of the parameter optimisation]\label{prop:barrier}
+Let $r\ge2$, let $F$ be an $r$-graph on $f\ge r$ vertices, $M=\binom fr$, and let $\varepsilon(F,\rho)=\rho^M(2f)^{-f}/4$ be as in Lemma~\ref{lem:embed} with $k=r$. Put $A'=r2^{r+1}(2f)^f$, $B'=2^r$, $C=A'^{1/(M+1)}B'^{M/(M+1)}$ and
+\[
+c_F=\min\Bigl\{C\,\bigl(2(M+1)\bigr)^{-\frac M{M+1}},\ \ 2^{r+1}\Bigl(\frac{e\ln2}{2M}\Bigr)^{\frac M{M+1}}\Bigr\}>0.
+\]
+Let $t\ge2$ and $n\ge2$ be integers and let $\rho\in(0,1/2]$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item If inequality~\eqref{eq:thm1}, with $k=r$ and $N=n$, holds for \emph{every} pair $(\sigp,\etap)$ with $\sigp\ge\varepsilon(F,\rho)$ and $0\le\etap<\rho$, then $\log n\ge c_F\,T(t)$.
+\item If inequality~\eqref{eq:cor2}, with $k=r$ and $N=n$, holds for some $\sigma$ and $\eta$ with $0<\sigma\le\varepsilon(F,\rho)$ and $\rho\le\eta\le1/2$ \textup{(}these are exactly the parameters with which Corollary~2 covers every such pair\textup{)}, then $\log n\ge c_F\,T(t)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put $g(\rho)=A't^{r-2}\rho^{-M}+B't^{r-1}\binent(\rho)$. We first show that the hypothesis forces $g(\rho)\le\log n$.
+
+(a) Take $\sigp=\varepsilon(F,\rho)$ and $\etap<\rho$. As $1/(1-\etap)\ge1$, $t\log(n/(et))-\log r<t\log n$ and $1/\varepsilon(F,\rho)=4(2f)^f\rho^{-M}$, inequality~\eqref{eq:thm1} gives $A't^{r-1}\rho^{-M}+B't^r\binent(\etap)<t\log n$. Letting $\etap\to\rho$ ($\binent$ is continuous) and dividing by $t$ gives $g(\rho)\le\log n$.
+
+(b) As $\binent$ is increasing on $[0,1/2]$, \eqref{eq:cor2} with $\sigma\le\varepsilon(F,\rho)$ and $\eta\ge\rho$ implies $r(2t)^{r-1}/\varepsilon(F,\rho)+(2t)^r\binent(\rho)\le\frac18t\log n$; dividing by $t$ gives $g(\rho)\le\frac18\log n\le\log n$.
+
+It remains to show $g(\rho)\ge c_FT(t)$ for every $\rho\in(0,1/2]$. We use $\binent(\rho)\ge\rho\log(1/\rho)$ and $\binent(\rho)\ge2\rho$ on $[0,1/2]$ (the chord of the concave function $\binent$, with $\binent(1/2)=1$).
+
+\emph{Case A: $\log(1/\rho)\ge\log t/(2(M+1))$.} Put $X=A't^{r-2}\rho^{-M}$ and $Y=B't^{r-1}\rho\log(1/\rho)$. Then $g(\rho)\ge X+Y\ge\max(X,Y)\ge X^{1/(M+1)}Y^{M/(M+1)}$, and in the last product the powers of $\rho$ cancel:
+\[
+g(\rho)\ge C\,t^{\frac{r-2}{M+1}+\frac{(r-1)M}{M+1}}\Bigl(\log\frac1\rho\Bigr)^{\frac M{M+1}}\ge C\,\bigl(2(M+1)\bigr)^{-\frac M{M+1}}\,T(t),
+\]
+since $\frac{r-2+(r-1)M}{M+1}=r-1-\frac1{M+1}$.
+
+\emph{Case B: $\rho>t^{-1/(2(M+1))}$.} Then $g(\rho)\ge2B'\rho\,t^{r-1}>2B'\,t^{\,r-1-\frac1{2(M+1)}}=2B'\,T(t)\,\varphi(\log t)$, where $\varphi(x)=2^{x/(2(M+1))}x^{-M/(M+1)}$. On $x>0$, $\varphi$ is minimised at $x=2M/\ln2$, where it equals $(e\ln2/(2M))^{M/(M+1)}$. So $g(\rho)>2^{r+1}(e\ln2/(2M))^{M/(M+1)}T(t)$.
+
+In both cases $g(\rho)\ge c_FT(t)$, and hence $\log n\ge c_FT(t)$. (In case~(b) the argument even gives $\log n\ge8c_FT(t)$, since there $g(\rho)\le\frac18\log n$.)
+\end{proof}
+
+\begin{remark}[scope of Proposition~\ref{prop:barrier}]\label{rem:barrier}
+(1) \emph{What it says.} The parameter $\rho$ may be chosen arbitrarily, even depending on $n$, $t$ or $H$. An argument that verifies the hypothesis of Theorem~1 or of Corollary~2 (with $N=n$, as in the padding step) for the pair $(\sigp,\etap)$ produced by the dichotomy, using about that pair only $\sigp\ge\varepsilon(F,\rho)$ and $\etap<\rho$, cannot certify any $n$ with $\log n<c_FT(t)$. Hence part~\ref{thm:Dv2} is optimal for this route up to the factor $K/c_F$ (for example $K/c_F\approx528$ for $(r,f)=(2,2)$, $2.7\cdot10^5$ for $(4,4)$ and $2.6\cdot10^7$ for $(4,5)$). Part~\ref{thm:Dv1} is an instance of the same route, and its exponent $r-1-c$ is indeed larger than $r-1-1/(M+1)$.
+
+(2) \emph{What it does not say.} Proposition~\ref{prop:barrier} is \emph{not} a barrier for $R_{r,F}(t)$, about which it says nothing (the Conlon--Fox--Sudakov conjecture predicts the exponent $r-2+o(1)$), and it is \emph{not} a barrier for the Entropy-Defect Blow-up Lemma (Theorem~1) or for the density-dichotomy method in general:
+\begin{itemize}[leftmargin=*]
+\item the exponent saving $1/(M+1)$ comes entirely from the dependence $\varepsilon\sim\rho^M$ in Lemma~\ref{lem:embed}: an embedding lemma with $\varepsilon$ of order $\rho^{M'}$ would give the saving $1/(M'+1)$ by the same computation, so a better embedding lemma improves $1/(M+1)$;
+\item the factor $(\log t)^{M/(M+1)}$ comes only from the shape $\binent(\eta)\sim\eta\log(1/\eta)$ of the defect term in Theorem~1: with a defect term linear in $\eta$, the same optimisation gives $\Theta(t^{r-1-1/(M+1)})$ with no logarithmic factor (recall from Section~\ref{sec:sanity} that Theorem~1 loses a factor of order $\ln(e/\eta)$ against K\H{o}v\'ari--S\'os--Tur\'an at $k=2$);
+\item arguments that use further information lie outside its scope, for instance the many copies in the counting form of Lemma~\ref{lem:embed}, the actual sizes of the parts $V_i$, iteration of the dichotomy, or structural information about the polyad $P$.
+\end{itemize}
+(3) Proposition~\ref{prop:barrier} is proved on paper only; it is not formalized.
 \end{remark}
 
 % ===========================================================================
 \section{Size of the thresholds}\label{sec:thresholds}
 
+\subsection*{Part~\ref{thm:Dv1}}
 Write $\lambda=\log\log n$. Condition (D1) holds once $L^{a/2}\ge2^{r+4}(\log e+a\log L)$; since $1/a=2M(r-1)$, this requires $\lambda$ of order $M(r-1)(r+\log M)$, roughly $M\log M$ for fixed $r$. Condition (D2) holds once $L^{1/(4(r-1))}\ge r2^{r+5}(2f)^f$, which requires $\lambda$ of order $(r-1)f\log f$. Hence $\lambda_0=\log\log n_0=\mathrm{poly}(M)$ for fixed $r$, so
 the threshold $n_0=2^{2^{\mathrm{poly}(M)}}$ is doubly exponential, while
 \[
@@ -486,24 +622,35 @@ t_0\approx(\log n_0)^b=2^{b\lambda_0}=2^{\mathrm{poly}(M)}
 \]
 is singly exponential.
 
-Table~\ref{tab:thresh} gives, for small $(r,f)$, the least integer $\lambda$ at which (i), (D1) and (D2) all hold, together with the condition that fails at $\lambda-1$. It is regenerated exactly by the script \texttt{computations/thresholds.py} in the repository (see Section~\ref{sec:lean}), which evaluates the conditions in the logarithmic domain and also confirms that they hold for every integer in $[\lambda,\lambda+10^4]$. The last column is $\lfloor b\lambda\rfloor$, where $\log t_0\approx b\lambda$. For $(r,f)=(4,4)$ the value is exact in closed form: (D2) reads $L^{1/9}\ge2^{23}$, so $\lambda=207$. The proof of Theorem~\nref{thm:D}{D} establishes the conditions for all larger $L$; the table only illustrates their size.
+Table~\ref{tab:thresh} gives, for small $(r,f)$, the least integer $\lambda$ at which (i), (D1) and (D2) all hold, together with the condition that fails at $\lambda-1$. It is regenerated exactly by the script \texttt{computations/thresholds.py} in the repository (see Section~\ref{sec:lean}), which evaluates the conditions in the logarithmic domain and also confirms that they hold for every integer in $[\lambda,\lambda+10^4]$. The last column is $\lfloor b\lambda\rfloor$, where $\log t_0\approx b\lambda$. For $(r,f)=(4,4)$ the value is exact in closed form: (D2) reads $L^{1/9}\ge2^{23}$, so $\lambda=207$. The proof of part~\ref{thm:Dv1} establishes the conditions for all larger $L$; the table only illustrates their size.
+
+\subsection*{Part~\ref{thm:Dv2} and comparison of the two parts}
+The threshold of part~\ref{thm:Dv2} is explicit: it is the least integer $t_1\ge2$ with $t\log t\ge2^{M+1}$, which is $3$ for $M=1$ and of order $2^{M+1}/M$ in general (roughly $2^{M+1}/(M+1-\log(M+1))$) (for $M=1,\dots,15$ it is $3,4,7,10,16,27,47,81,144,256,463,843,1547,2855,5298$). The crossover $t^*$ is the least integer $t\ge2$ at which the bound $K\,T(t)$ of~\ref{thm:Dv2} is smaller than the bound $(t+1)^{r-1-c}$ of~\ref{thm:Dv1}. The difference of the logarithms of the two bounds is a convex function of $\log t$ that is negative at $t=2$ and tends to $+\infty$, so the bound of~\ref{thm:Dv2} is not smaller than that of~\ref{thm:Dv1} for every $2\le t<t^*$, and is the smaller one for every $t\ge t^*$. In Table~\ref{tab:thresh}, $\log t^*$ exceeds $\lfloor b\lambda\rfloor$ in every row, so there is a range of $t$ on which both parts are proved and~\ref{thm:Dv1} gives the numerically smaller bound (for $(4,4)$, roughly $2^{74.75}\le t<2^{97.7}$). The same holds for every pair with $3\le r\le6$ and $r\le f\le r+4$ that we computed. For $r=2$ this range is empty when $f\le4$ ($t^*$ is below the threshold of~\ref{thm:Dv1}) and non-empty when $f=5,6$ (roughly $2^{429.94}\le t<2^{492.19}$ and $2^{639.67}\le t<2^{837.47}$, respectively). For larger $M$ the crossover is astronomically large (for example $t^*\approx2^{20012}$ for $(r,f)=(6,10)$).
+
+Table~\ref{tab:thresh} is regenerated exactly by the command
+\begin{center}
+\texttt{python3 -B computations/table2\_v2.py}
+\end{center}
+which computes the first six columns with the script \texttt{computations/thresholds.py}, and the last two columns (exactly, with certified integer thresholds) with the comparison script \texttt{computations/compare.py}; it prints the regenerated values next to the printed ones and exits with status~$0$ only if they all agree.
 
 \begin{table}[ht]
-\centering
-\begin{tabular}{@{}cccccc@{}}
+\centering\small
+\begin{tabular}{@{}cccccccc@{}}
 \toprule
-$(r,f)$ & $M$ & $c$ & least $\lambda=\log\log n$ & binding condition & $\lfloor b\lambda\rfloor\approx\log t_0$\\
+ & & \multicolumn{4}{c}{part~\ref{thm:Dv1}} & \multicolumn{2}{c}{part~\ref{thm:Dv2}}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+$(r,f)$ & $M$ & $c$ & least $\lambda=\log\log n$ & binding & $\lfloor b\lambda\rfloor\approx\log t_0$ & $t_1$ & $\log t^*$\\
 \midrule
-$(3,3)$ & 1 & 0.222 & 94 & (D1) & 52\\
-$(3,4)$ & 4 & 0.061 & 373 & (D1) & 192\\
-$(4,4)$ & 1 & 0.231 & 207 & (D2) & 74\\
-$(4,5)$ & 5 & 0.049 & 766 & (D1) & 259\\
-$(4,6)$ & 15 & 0.0166 & 2296 & (D1) & 769\\
-$(5,5)$ & 1 & 0.235 & 371 & (D2) & 98\\
+$(3,3)$ & 1 & 0.222 & 94 & (D1) & 52 & 3 & 73.59\\
+$(3,4)$ & 4 & 0.061 & 373 & (D1) & 192 & 10 & 198.66\\
+$(4,4)$ & 1 & 0.231 & 207 & (D2) & 74 & 3 & 97.70\\
+$(4,5)$ & 5 & 0.049 & 766 & (D1) & 259 & 16 & 293.13\\
+$(4,6)$ & 15 & 0.0166 & 2296 & (D1) & 769 & 5298 & 908.49\\
+$(5,5)$ & 1 & 0.235 & 371 & (D2) & 98 & 3 & 122.40\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{Thresholds in the proof of Theorem~D for small $(r,f)$ (script \texttt{computations/thresholds.py}).}\label{tab:thresh}
+\caption{Thresholds in the proof of Theorem~D for small $(r,f)$. Part~\ref{thm:Dv1}: least $\lambda$, binding condition and $\lfloor b\lambda\rfloor$ (script \texttt{computations/\allowbreak thresholds.py}). Part~\ref{thm:Dv2}: the least admissible $t$, denoted $t_1$, and the crossover $t^*$ from which on~\ref{thm:Dv2} is the stronger bound (script \texttt{computations/\allowbreak compare.py}). All columns: \texttt{computations/\allowbreak table2\_v2.py}.}\label{tab:thresh}
 \end{table}
 
 % ===========================================================================
@@ -514,11 +661,11 @@ Mubayi's proof bounds the pattern count by $Q\le2^{ms^k}$, where $m$ is the numb
 \end{remark}
 
 \begin{remark}[constants]
-Theorem~1 loses the factor $4\binent(\eta)/((1-\eta)\log(1/(1-\eta)))$ against K\H{o}v\'ari--S\'os--Tur\'an at $k=2$ (Section~\ref{sec:sanity}); this is irrelevant for the applications. The constant $c$ in Theorem~\nref{thm:D}{D} is not optimised; in particular the cubic $\rho$-exponent $\binom fk$ in Lemma~\ref{lem:embed} makes it worse, for $r=3$ and $f\ge21$, than a Conlon--Fox--Sudakov-type quadratic exponent would give.
+Theorem~1 loses the factor $4\binent(\eta)/((1-\eta)\log(1/(1-\eta)))$ against K\H{o}v\'ari--S\'os--Tur\'an at $k=2$ (Section~\ref{sec:sanity}); this is irrelevant for the applications. The constant $c$ in part~\ref{thm:Dv1} of Theorem~\nref{thm:D}{D} is not optimised (part~\ref{thm:Dv2} and Corollary~\nref{cor:Dc}{D$'$} improve it to any $c<1/(M+1)$ for large $t$, and Proposition~\ref{prop:barrier} shows that $1/(M+1)$ is the limit of this particular optimisation); in particular the cubic $\rho$-exponent $\binom fk$ in Lemma~\ref{lem:embed} makes it worse, for $r=3$ and $f\ge21$, than a Conlon--Fox--Sudakov-type quadratic exponent would give.
 \end{remark}
 
 \begin{remark}[open problems]
-The Conlon--Fox--Sudakov conjecture $R_{r,F}(t)\le2^{t^{r-2+o(1)}}$ remains open for all $r\ge3$, and nothing here bears on the classical Erd\H{o}s--Hajnal conjecture for graphs. It would be interesting to know whether the entropy-defect method can improve the exponent $r-1-c$ substantially, or whether it yields improved bounds in Mubayi's blow-up theorem~\cite{Mub} or the graph case~\cite{FWZ,Nik}.
+The Conlon--Fox--Sudakov conjecture $R_{r,F}(t)\le2^{t^{r-2+o(1)}}$ remains open for all $r\ge3$, and nothing here bears on the classical Erd\H{o}s--Hajnal conjecture for graphs. It would be interesting to know whether the entropy-defect method can improve the exponent substantially beyond $r-1-1/(M+1)$ (by Remark~\ref{rem:barrier}, this would need a better embedding lemma or information beyond the two guarantees used in Proposition~\ref{prop:barrier}; a sharper defect term would only remove the factor $(\log t)^{M/(M+1)}$), or whether it yields improved bounds in Mubayi's blow-up theorem~\cite{Mub} or the graph case~\cite{FWZ,Nik}.
 \end{remark}
 
 \begin{remark}[a $k$-uniform R\"odl--Schacht theorem]\label{rem:supp}
@@ -528,13 +675,13 @@ Corollary~2 also yields a $k$-uniform analogue of~\cite[Theorem~4]{RS} (which R\
 % ===========================================================================
 \section{Formal verification}\label{sec:lean}
 
-The main results of this paper have been formalized in the Lean~4 proof assistant, using the Mathlib library. The formalization is available at \REPO.
+The main results of this paper have been formalized in the Lean~4 proof assistant, using the Mathlib library. The formalization is available at \REPO. The declarations for part~\ref{thm:Dv2} of Theorem~\nref{thm:D}{D} and for Corollary~\nref{cor:Dc}{D$'$} (marked $^\dagger$ in Table~\ref{tab:lean}) are in five separate files (\texttt{StatementsV2.lean}, \texttt{TheoremDv2.lean}, \texttt{FinalV2.lean}, \texttt{IndependentV2/Statement.lean} and \texttt{BridgeV2.lean}), which build on the formalization of the other results without changing any of it.
 
 \subsection*{Toolchain and axioms}
 The development builds with Lean \texttt{v4.37.0-rc1} and Mathlib at commit \texttt{31ce06e}. For each main result, \texttt{\#print axioms} reports dependence only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; in particular no result depends on \texttt{sorryAx}. The library contains no unproved declarations: there is no \texttt{sorry} anywhere in it.
 
 \subsection*{What is proved}
-Each result is stated once, as a \texttt{Prop}-valued specification in the file \texttt{Statements.lean} (for instance \texttt{P1.Spec.theorem1} for Theorem~1). The corresponding theorem, in the namespace \texttt{P1} and with a name ending in \texttt{\_final}, has that specification as its type, so the Lean kernel checks the proof directly against the stated specification. Table~\ref{tab:lean} lists the proved declarations. The two root-level theorems \texttt{amir\_shapira\_tyomkyn\_question} and \texttt{amir\_shapira\_tyomkyn\_quantitative}, and the theorems \texttt{ASTA\_question} and \texttt{ASTB\_question} about the two independent formalizations of the question (see~(b) below), are stated in the file \texttt{AST.lean}.
+Each result is stated once, as a \texttt{Prop}-valued specification in the file \texttt{Statements.lean}, or \texttt{StatementsV2.lean} for part~\ref{thm:Dv2} and Corollary~\nref{cor:Dc}{D$'$} (for instance \texttt{P1.\allowbreak Spec.\allowbreak theorem1} for Theorem~1 and \texttt{P1.\allowbreak Spec.\allowbreak theoremDv2\_ramsey} for part~\ref{thm:Dv2}). The corresponding theorem, in the namespace \texttt{P1} and with a name ending in \texttt{\_final}, has that specification as its type, so the Lean kernel checks the proof directly against the stated specification. Table~\ref{tab:lean} lists the proved declarations. The two root-level theorems \texttt{amir\_\allowbreak shapira\_\allowbreak tyomkyn\_\allowbreak question} and \texttt{amir\_\allowbreak shapira\_\allowbreak tyomkyn\_\allowbreak quantitative}, and the theorems \texttt{ASTA\_question} and \texttt{ASTB\_question} about the two independent formalizations of the question (see~(b) below), are stated in the file \texttt{AST.lean}; their counterparts for part~\ref{thm:Dv2}, \texttt{amir\_\allowbreak shapira\_\allowbreak tyomkyn\_\allowbreak explicit\_\allowbreak v2} and \texttt{amir\_\allowbreak shapira\_\allowbreak tyomkyn\_\allowbreak quantitative\_\allowbreak v2}, are stated, like them, using only core Lean and Mathlib notions, in the file \texttt{BridgeV2.lean}.
 
 \begin{table}[ht]
 \centering\small
@@ -548,23 +695,40 @@ Corollary 2 & \texttt{P1.corollary2\_final} & proved\\
 Corollary 3 & \texttt{P1.corollary3\_final} & proved\\
 Lemma~\ref{lem:embed} (existence) & \texttt{P1.lemma61\_final} & proved\\
 Lemma~\ref{lem:embed} (count) & \texttt{P1.lemma61\_count\_final} & proved\\
-Theorem D (three forms) & \texttt{P1.theoremD\_final}, & proved\\
+Theorem D~\ref{thm:Dv1} (three forms) & \texttt{P1.theoremD\_final}, & proved\\
  & \texttt{P1.theoremD\_ramsey\_final}, & \\
  & \texttt{P1.theoremD\_ramseyR\_final} & \\
+Theorem D~\ref{thm:Dv2} (three forms)$^\dagger$ & \texttt{P1.theoremDv2\_final}, & proved\\
+ & \texttt{P1.theoremDv2\_ramsey\_final}, & \\
+ & \texttt{P1.theoremDv2\_ramseyR\_final} & \\
+Cor.~D$'$, threshold $t_0(F,c)$$^\dagger$ & \texttt{P1.theoremDv2\_power\_final} & proved\\
+Cor.~D$'$, integer threshold$^\dagger$ & \texttt{P1.theoremDv2\_power\_nat\_final} & proved with\\
+ & & larger threshold\\
+Cor.~D$'$, $\exists t_0$ form$^\dagger$ & \texttt{P1.theoremDv2\_power\_ramseyR\_final} & proved\\
+Remark~\ref{rem:K} (variant constant) & --- & proved on paper;\\
+ & & not formalized\\
+Proposition~\ref{prop:barrier} & --- & proved on paper;\\
+ & & not formalized\\
 Theorem C (two forms) & \texttt{P1.theoremC\_final}, & proved\\
  & \texttt{P1.theoremC\_littleO\_final} & \\
 AST question (self-contained) & \texttt{amir\_shapira\_tyomkyn\_question} & proved\\
 Theorem D (self-contained, $c>0$) & \texttt{amir\_shapira\_tyomkyn\_quantitative} & proved\\
+\ref{thm:Dv2} (self-contained)$^\dagger$ & \texttt{amir\_shapira\_tyomkyn\_explicit\_v2} & proved\\
+Cor.~D$'$ ($\exists t_0$, self-contained)$^\dagger$ & \texttt{amir\_shapira\_tyomkyn\_quantitative\_v2} & proved\\
+\ref{thm:Dv2}, independent stmt.$^\dagger$ & \texttt{P1.BridgeV2.indep\_iff\_spec}, & proved\\
+ & \texttt{P1.BridgeV2.indepR\_iff\_specR} & \\
 AST question (formalizations A, B) & \texttt{ASTA\_question}, \texttt{ASTB\_question} & proved\\
 Theorem B of~\cite{Supp} & statement only (a definition in & not proved;\\
  & \texttt{Supplementary/TheoremBStatement.lean}) & not used\\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{Correspondence between the paper and the Lean declarations.}\label{tab:lean}
+\caption{Correspondence between the paper and the Lean declarations. $^\dagger$: declarations for part~\ref{thm:Dv2} and Corollary~\nref{cor:Dc}{D$'$}, in the files \texttt{StatementsV2.lean}, \texttt{FinalV2.lean} and \texttt{BridgeV2.lean}.}\label{tab:lean}
 \end{table}
 
 The formal proof of Theorem~1 includes, as intermediate results, Mubayi's inequality (Lemma~\ref{lem:mubayi}), its entropy form (Proposition~\ref{prop:entropy}), the entropy split (Lemma~\ref{lem:split}) and the extraction step, together with a library of discrete Shannon entropy developed for this purpose. These intermediate statements are checked by the kernel and need not be trusted. The statement of Theorem~B of the supplementary note~\cite{Supp} is recorded in the repository as a definition only; it is not proved, no theorem asserts it, and nothing depends on it. Theorems~C and~D do not depend on Theorem~B, either in the paper or in the formalization.
+
+The formal proof of part~\ref{thm:Dv2} follows the paper: it derives the hypothesis of Corollary~2 from \texttt{P1.corollary2\_final} and \texttt{P1.lemma61\_final} (via their \texttt{Type}-instances \texttt{P1.cor2\_proved} and \texttt{P1.lemma61\_proved}) through the core lemma of the formal proof of part~\ref{thm:Dv1}, with the same $K$, the same threshold $t\log t\ge2^{M+1}$ and the strict inequality (it uses the cruder estimate $\log(e/\rho)\le5\log t$ in place of $3\log t$, which also suffices). \texttt{P1.theoremDv2\_power\_final} states Corollary~\nref{cor:Dc}{D$'$} with exactly the threshold $t_0(F,c)$, in the equivalent form ``$t\ge2$, $t\log t\ge2^{M+1}$ and $t\ge2^{x_0}$'' (equivalent because admissibility is upward closed, \texttt{P1.admissible\_mono}). Only \texttt{P1.theoremDv2\_power\_nat\_final} states an integer threshold, namely the \emph{larger} threshold $t\ge\max(\lceil2^{x_0}\rceil,2^{M+1})$, with $2^{M+1}$ in place of $t_1$; this weakens only that form. The $\exists t_0$ forms \texttt{P1.theoremDv2\_power\_ramseyR\_final} and \texttt{amir\_shapira\_tyomkyn\_quantitative\_v2} state only that a threshold exists; they are proved with this integer threshold as the witness. The lemma \texttt{saveC\_lt\_v2\_range} checks that the saving $c$ of part~\ref{thm:Dv1} is less than $1/(M+1)$. Proposition~\ref{prop:barrier} and the variant constant in Remark~\ref{rem:K} are not formalized.
 
 Two different questions must be separated when assessing the formalization: (a) what has to be trusted for the claim ``the Lean kernel accepted proofs of these Lean propositions''; and (b) whether these Lean propositions say what this paper, and Amir, Shapira and Tyomkyn, mean. The first is a matter of logic and software; the second is a mathematical judgement that no machine can certify.
 
@@ -573,12 +737,12 @@ The proofs are checked by the Lean~4 kernel, and were re-checked by an independe
 \begin{itemize}[leftmargin=*]
 \item the three axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
 \item the Mathlib definitions that occur in the statements (real numbers, \texttt{Real.logb}, binary entropy, finite sets and so on);
-\item our own definitions and specifications: the files \texttt{Defs.lean} and \texttt{Statements.lean}, and the statements (not the proofs) in \texttt{AST.lean}.
+\item our own definitions and specifications: the files \texttt{Defs.lean} and \texttt{Statements.lean}, and the statements (not the proofs) in \texttt{AST.lean}; for the results marked $^\dagger$ in Table~\ref{tab:lean}, also \texttt{StatementsV2.lean}, the Mathlib-only definitions in \texttt{IndependentV2/Statement.lean}, and the statements in \texttt{BridgeV2.lean}.
 \end{itemize}
 Everything else, including all intermediate lemmas and all proofs, is checked by the kernel and is not part of the trusted base.
 
 \subsection*{(b) Statement-fidelity audit}
-That the trusted definitions and specifications faithfully express the mathematics of this paper and the question of~\cite{AST} cannot be machine-certified. This correspondence is documented in human-readable form in the repository: \texttt{STATEMENTS.md} explains each Lean definition and statement and its relation to the text, including every modelling choice, and \texttt{AST\_AUDIT.md} records the audit of the formal statements of the question of Amir, Shapira and Tyomkyn. As a safeguard, two independent formalizations of that question were written from the paper~\cite{AST} alone, without access to the formal statements of this project. Both are included verbatim, apart from a renamed namespace, and both are proved from the formalization (\texttt{ASTA\_question}, \texttt{ASTB\_question}); their definitions are proved equivalent, in both directions, to ours: witnesses, induced copies, containment of $\Kk{r}(t,\dots,t)$ and the Ramsey function. The top-level theorem \texttt{amir\_shapira\_tyomkyn\_question} is stated using only core Lean and Mathlib notions, with no definitions from this project, and the companion theorem \texttt{amir\_shapira\_tyomkyn\_quantitative} gives the bound of Theorem~D with $c$ written explicitly and proves $c>0$. \emph{This audit is where external scrutiny is requested.} The main modelling choices are:
+That the trusted definitions and specifications faithfully express the mathematics of this paper and the question of~\cite{AST} cannot be machine-certified. This correspondence is documented in human-readable form in the repository: \texttt{STATEMENTS.md} explains each Lean definition and statement and its relation to the text, including every modelling choice, and \texttt{AST\_AUDIT.md} records the audit of the formal statements of the question of Amir, Shapira and Tyomkyn. As a safeguard, two independent formalizations of that question were written from the paper~\cite{AST} alone, without access to the formal statements of this project. Both are included verbatim, apart from a renamed namespace, and both are proved from the formalization (\texttt{ASTA\_question}, \texttt{ASTB\_question}); their definitions are proved equivalent, in both directions, to ours: witnesses, induced copies, containment of $\Kk{r}(t,\dots,t)$ and the Ramsey function. The top-level theorem \texttt{amir\_shapira\_tyomkyn\_question} is stated using only core Lean and Mathlib notions, with no definitions from this project, and the companion theorem \texttt{amir\_shapira\_tyomkyn\_quantitative} gives the bound of Theorem~D with $c$ written explicitly and proves $c>0$. For part~\ref{thm:Dv2}, a second statement was written in Mathlib-only terms (namespace \texttt{ASTv2Indep}, with deliberately different but equivalent definitions) and proved equivalent to the project's specification (\texttt{P1.BridgeV2.indep\_iff\_spec}, \texttt{P1.BridgeV2.indepR\_iff\_specR}). \emph{This audit is where external scrutiny is requested.} The main modelling choices are:
 \begin{itemize}[leftmargin=*]
 \item logarithms are \texttt{Real.logb 2}, and $\binent$ is Mathlib's binary entropy divided by $\ln2$ (a sanity lemma checks $\binent(1/2)=1$);
 \item simplices and $G$ are sets of tuples indexed by \texttt{Fin k}, while hypergraphs are sets of finite sets;
@@ -591,19 +755,19 @@ Corollary~2 is formalized without the hypothesis $G\ne\emptyset$ (which follows 
 \begin{sloppypar}
 The following checks are recorded in the repository (\texttt{verification/\allowbreak VERIFICATION.md}).
 \begin{itemize}
-\item \emph{Dependency closure.} For each of the 15 declarations in Table~\ref{tab:lean} that are marked as proved, the full constant closure was computed. Each uses exactly the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. None contains \texttt{sorryAx}, native-code reduction (\texttt{Lean.\allowbreak ofReduceBool}, \texttt{Lean.\allowbreak ofReduceNat}, \texttt{Lean.\allowbreak trustCompiler}), any unproved statement, or any unsafe or partial definition. The closures use no code outside Lean core, Mathlib and its dependencies, and this formalization.
-\item \emph{Independent kernel.} The closures were exported with \texttt{lean4export}~3.1.0 and re-checked with the independent type checker \texttt{nanoda}~0.4.31, with only the three axioms above permitted and any other axiom treated as a hard error. It reported 31{,}357 declarations checked with no errors. As negative controls, the same pipeline rejects a test module that uses an unpermitted axiom and one that uses \texttt{sorry}.
+\item \emph{Dependency closure.} For each of the 29 root declarations, namely the 25 declarations in Table~\ref{tab:lean} that are marked as proved and four auxiliary theorems (\texttt{saveC\_\allowbreak lt\_\allowbreak v2\_\allowbreak range}, \texttt{P1.\allowbreak admissible\_\allowbreak mono}, and the two instances \texttt{P1.\allowbreak BridgeV2.\allowbreak indep\_\allowbreak theoremDv2} and \texttt{P1.\allowbreak BridgeV2.\allowbreak indep\_\allowbreak theoremDv2R} of the independent statement), the full constant closure was computed. Each uses exactly the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. None contains \texttt{sorryAx}, native-code reduction (\texttt{Lean.\allowbreak ofReduceBool}, \texttt{Lean.\allowbreak ofReduceNat}, \texttt{Lean.\allowbreak trustCompiler}), any unproved statement, or any unsafe or partial definition. The closures use no code outside Lean core, Mathlib and its dependencies, and this formalization.
+\item \emph{Independent kernel.} The closures were exported with \texttt{lean4export}~3.1.0 and re-checked with the independent type checker \texttt{nanoda}~0.4.31, with only the three axioms above permitted and any other axiom treated as a hard error. For the combined closure of the 29 root declarations it reported 31{,}662 declarations checked with no errors. As negative controls, the same pipeline rejects a test module that uses an unpermitted axiom and one that uses \texttt{sorry}.
 \item \emph{Clean build.} The formalization was rebuilt from scratch in an isolated environment: a fresh toolchain, a fresh clone and the pinned dependencies. This takes about five minutes with the Mathlib build cache. The exact commands, revisions and checksums are in \texttt{verification/\allowbreak REPRODUCE.md}.
 \end{itemize}
 \end{sloppypar}
 
 \subsection*{Supplementary computations}
-Every numerical table and computational claim in this paper is regenerated by a Python~3 script (standard library only) in the directory \COMP{} of the repository; \texttt{computations/\allowbreak README.md} maps each script to the table or claim it reproduces. Table~\ref{tab:kst} is produced by \texttt{kst\_table.py}, Table~\ref{tab:thresh} by \texttt{thresholds.py}, and the isolated numerical claims (in Proposition~\ref{prop:cfs}, Remark~\ref{rem:embed} and the next paragraph) by \texttt{small\_claims.py}. In addition, \texttt{entropy\_checks.py} tests the inequalities of Lemma~\ref{lem:mubayi}, Proposition~\ref{prop:entropy} and Lemma~\ref{lem:split} by exhaustive enumeration on small instances. The implication of Lemma~\ref{lem:embed} itself cannot be tested at small sizes: if $\varepsilon n^k<1$, a polyad with a single simplex is admissible, and then $H$ and $\Hb$ would both have to contain the same $k$-set. (For instance, at $\rho=1/2$ the least $n$ with $\varepsilon n^k\ge1$ is $60$ for $(k,f)=(4,5)$.) The script \texttt{embedding\_checks.py} therefore tests, on random small instances, the fibre claim ($\alpha$), the counting recursion, and the contrapositive certificate extraction on induced-$F$-free hosts. These computations are evidence of internal consistency only; the formal proofs supersede them for the results listed in Table~\ref{tab:lean}.
+Every numerical table and computational claim in this paper is regenerated by a Python~3 script (standard library only) in the directory \COMP{} of the repository; \texttt{computations/\allowbreak README.md} maps each script to the table or claim it reproduces. Table~\ref{tab:kst} is produced by \texttt{kst\_table.py}, Table~\ref{tab:thresh} by \texttt{table2\_v2.py} (which calls \texttt{thresholds.py} and \texttt{compare.py}), the numerical claims of Remark~\ref{rem:barrier}(1) and the list of thresholds $t_1$ in Section~\ref{sec:thresholds} by \texttt{barrier\_constants.py}, the comparison with the exponent of~\cite{CFS} for $r=3$ in Section~\ref{sec:results} by \texttt{r3\_exponent\_comparison.py}, and the isolated numerical claims (in Proposition~\ref{prop:cfs}, Remark~\ref{rem:embed} and the next paragraph) by \texttt{small\_claims.py}. In addition, \texttt{entropy\_checks.py} tests the inequalities of Lemma~\ref{lem:mubayi}, Proposition~\ref{prop:entropy} and Lemma~\ref{lem:split} by exhaustive enumeration on small instances. The implication of Lemma~\ref{lem:embed} itself cannot be tested at small sizes: if $\varepsilon n^k<1$, a polyad with a single simplex is admissible, and then $H$ and $\Hb$ would both have to contain the same $k$-set. (For instance, at $\rho=1/2$ the least $n$ with $\varepsilon n^k\ge1$ is $60$ for $(k,f)=(4,5)$.) The script \texttt{embedding\_checks.py} therefore tests, on random small instances, the fibre claim ($\alpha$), the counting recursion, and the contrapositive certificate extraction on induced-$F$-free hosts. These computations are evidence of internal consistency only; the formal proofs supersede them for the results listed in Table~\ref{tab:lean}.
 
 % ===========================================================================
 \section{Use of AI tools}\label{sec:ai}
 
-The mathematical arguments in this paper, the drafts of the manuscript, the literature search, and the Lean formalization were produced with substantial assistance from AI systems, namely Anthropic's Claude models run as multiple cooperating agents. In particular, the proofs were generated by AI and then checked by independent AI referees (several blind referee passes, which re-derived the arguments line by line), by computer calculations written and run by AI agents, and by the Lean proof assistant, whose kernel checks the formal proofs of the results listed in Table~\ref{tab:lean} independently of how those proofs were produced. Quotations from and claims about the literature were checked by AI agents against the primary sources.
+The mathematical arguments in this paper, the drafts of the manuscript, the literature search, and the Lean formalization were produced with substantial assistance from AI systems, namely Anthropic's Claude models run as multiple cooperating agents. In particular, the proofs were generated by AI and then checked by independent AI referees (several blind referee passes, which re-derived the arguments line by line), by computer calculations written and run by AI agents, and by the Lean proof assistant, whose kernel checks the formal proofs of the results listed in Table~\ref{tab:lean} independently of how those proofs were produced. Quotations from and claims about the literature were checked by AI agents against the primary sources. Part~\ref{thm:Dv2} of Theorem~\nref{thm:D}{D}, Corollary~\nref{cor:Dc}{D$'$}, Remark~\ref{rem:K} and Proposition~\ref{prop:barrier}, which were obtained after the other results, were checked in the same way: by a further blind AI referee pass and an independent AI referee reading of the text, by AI-written scripts for the numerical comparison of the two parts of Theorem~\nref{thm:D}{D}, and, for part~\ref{thm:Dv2} and Corollary~\nref{cor:Dc}{D$'$}, by the Lean formalization. Proposition~\ref{prop:barrier} and the variant constant in Remark~\ref{rem:K} are not formalized; they rest on the AI referee checks and the proofs given here only.
 
 At the time of writing, no human expert has reviewed the mathematics. The formal verification guarantees the correctness of the formalized statements relative to the logical trusted computing base described in Section~\ref{sec:lean}, while their faithfulness to the mathematics rests on the statement-fidelity audit described there; it does not certify the parts that are not formalized (notably the supplementary note~\cite{Supp}, the sanity checks and the numerical tables), nor the novelty assessments and bibliographic claims, which rest on a literature search that may be incomplete.
 
@@ -618,6 +782,7 @@ At the time of writing, no human expert has reviewed the mathematics. The formal
 \end{itemize}
 The author takes responsibility for the transparency, attribution and reproducibility of this work and for its presentation for scrutiny.
 
+% ===========================================================================
 % ===========================================================================
 \bibliographystyle{amsplain}
 \bibliography{refs}
