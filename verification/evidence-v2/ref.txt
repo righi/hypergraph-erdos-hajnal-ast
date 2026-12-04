@@ -1,0 +1,10 @@
+ref preprint-v2
+tag preprint-v2  object 6726a97a9a494299e360dee54a918b755b4f0ac2  type tag
+object 642e108b5c4fc044656cd40c0cc96f04aa746b89
+type commit
+tag preprint-v2
+tagger Michael Amor Righi <michael@righi.me> 1796413228 -0500
+commit 642e108b5c4fc044656cd40c0cc96f04aa746b89
+lean tree ef791a7b6dd89c6f85141b017da4a8205bfd2315  (EXPECTED_LEAN_TREE ef791a7b6dd89c6f85141b017da4a8205bfd2315)
+root tree 83b37b645d3e806f0c4b95cf28f15f57677c70ba
+git describe preprint-v2

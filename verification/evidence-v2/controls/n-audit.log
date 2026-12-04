@@ -1,0 +1,71 @@
+closure of NegControl.uses_bogus: 16 constants in 2 modules
+  OTHER (NegControl): 2 constants, 1 modules
+  core (Init/Std/Lean): 14 constants, 1 modules
+  P1Lean modules: []
+  modules outside core/Mathlib(+deps)/P1Lean: [NegControl]
+axioms in closure: [NegControl.bogus]
+axioms exactly [Classical.choice, Quot.sound, propext]: false
+unpermitted axioms in closure: [NegControl.bogus]
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (0): []
+@[extern] constants in closure (0): []
+@[implemented_by] constants in closure (0): []
+closure of NegControl.uses_sorry: 309 constants in 2 modules
+  OTHER (NegControl): 1 constants, 1 modules
+  core (Init/Std/Lean): 308 constants, 1 modules
+  P1Lean modules: []
+  modules outside core/Mathlib(+deps)/P1Lean: [NegControl]
+axioms in closure: [sorryAx]
+axioms exactly [Classical.choice, Quot.sound, propext]: false
+unpermitted axioms in closure: [sorryAx]
+forbidden constants present: [sorryAx]
+sorryAx in closure: true
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (0): []
+@[extern] constants in closure (21): [Array.mk,
+ ByteArray.mk,
+ Nat.add,
+ Nat.beq,
+ Nat.ble,
+ Nat.decLe,
+ Nat.decLt,
+ Nat.div,
+ Nat.mod,
+ Nat.modCore,
+ Nat.mul,
+ Nat.pow,
+ Nat.pred,
+ Nat.sub,
+ String.ofByteArray,
+ UInt32.ofBitVec,
+ UInt32.toBitVec,
+ UInt32.toNat,
+ UInt8.ofBitVec,
+ UInt8.ofNat,
+ sorryAx]
+@[implemented_by] constants in closure (4): [Bool.ctorIdx, Lean.Name.anonymous, Lean.Name.num, Lean.Name.str]
+control: unpermitted axioms in closure of NegControl.uses_bogus (expect [NegControl.bogus]): [NegControl.bogus]
+control: axiom set of NegControl.uses_bogus accepted (expect false): false
+control: sorryAx in closure of NegControl.uses_sorry (expect true): true
+control: axiom set of NegControl.uses_sorry accepted (expect false): false
+control: scratch module NegControl: 1 modules, 3 declarations: [NegControl]
+control: scratch module NegControl: axiom declarations: [NegControl.bogus]
+control: scratch module NegControl: declarations whose type or value uses sorryAx: [NegControl.uses_sorry]
+control: scratch module NegControl: closure of all declarations: 311 constants
+control: scratch module NegControl: axioms in closure: [NegControl.bogus, sorryAx]
+control: scratch module NegControl: axioms in closure within [Classical.choice, Quot.sound, propext]: false
+control: scratch module NegControl: sorryAx in closure: true
+'NegControl.uses_bogus' depends on axioms: [NegControl.bogus]
+'NegControl.uses_sorry' depends on axioms: [sorryAx]

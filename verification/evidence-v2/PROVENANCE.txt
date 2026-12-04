@@ -1,0 +1,47 @@
+Release clean-room evidence for preprint-v2, run at the release tag (sanitized)
+
+Run date  : 2026-12-04, 19:44:00Z to 19:49:06Z (UTC); total wall 5:05.87, exit status 0.
+Tag       : preprint-v2 (annotated), tag object 6726a97a9a494299e360dee54a918b755b4f0ac2,
+            peeling to commit 642e108b5c4fc044656cd40c0cc96f04aa746b89
+            (root tree 83b37b645d3e806f0c4b95cf28f15f57677c70ba).
+Lean tree : lean/ git tree ef791a7b6dd89c6f85141b017da4a8205bfd2315, checked by the script's
+            default EXPECTED_LEAN_TREE (the same tree as the pre-release run in
+            evidence-v2-prerelease/).
+Script    : verification/reproduce-clean.sh and verification/Audit.lean taken from the tag
+            commit itself (git show 642e108b:verification/...), sha256
+            6a4d0e42541cbd53a7cb2c24cce4f5ecde118611598c68acce9cb5b234c2a4c3 (reproduce-clean.sh),
+            52432a60442f591a30e79b1258204b9b100ea307138838a0191432b2f7e84ace (Audit.lean).
+Source    : REPO_URL = file:// URL of a local mirror (git clone --mirror) of
+            https://github.com/righi/hypergraph-erdos-hajnal-ast.git, made immediately before the
+            run (the repository was private, so the script's credential-less clone step cannot
+            reach GitHub directly). In the mirror, refs/tags/preprint-v2 was checked to be tag
+            object 6726a97a... peeling to 642e108b... before the run.
+            REPO_REF = preprint-v2 (the tag name, the script default),
+            EXPECTED_COMMIT = 642e108b5c4fc044656cd40c0cc96f04aa746b89,
+            EXPECTED_LEAN_TREE = default (ef791a7b...).
+Isolation : fresh WORKDIR; fresh elan v4.4.0, toolchain leanprover/lean4:v4.37.0-rc1 and Mathlib
+            cache downloaded inside it; the script itself started under env -i (HOME inside the
+            work area, PATH=/usr/local/bin:/usr/bin:/bin, plus XDG_RUNTIME_DIR and
+            DBUS_SESSION_BUS_ADDRESS so that CAPPER=systemd can reach the user systemd); every
+            heavy command under the script's own env -i; systemd memory cap 32G (CAP_MEM default).
+Machine   : x86-64 Linux (kernel 7.0.0), 48 cores, 123 GB RAM; memory cap 32 GB per step.
+Result    : exit 0; build "Build completed successfully (18335 jobs)", 0 sorry warnings;
+            source scan 0 hits; 29/29 roots axioms exactly [propext, Classical.choice, Quot.sound];
+            Audit 29/29, specification check 17/17, whole library no axiom declarations and no
+            sorryAx; export sha256 7c49a247c7e26693bdea178bfee78cbb967a2d3171f217d8cb47050eb74cc427;
+            nanoda "Checked 31662 declarations with no errors"; all negative controls rejected.
+Sanitized : this directory is the script's own $WORKDIR/evidence-sanitized: the absolute work
+            directory is written $WORKDIR, the script directory $SCRIPT_DIR, the mirror URL
+            file://$MIRROR. Hashes listed in hashes.txt are of the original (unsanitized)
+            generated files. The tagger line (name and e-mail of the tag object) is reproduced as
+            recorded in the tag. One further change: closures.tar.gz was repacked with
+            `tar --owner=0 --group=0 --numeric-owner --mtime=@0 --sort=name` and `gzip -n -9` to
+            remove the local owner/group names and timestamps from the tar headers; its extracted
+            content (60 entries) is byte-identical to the run's original archive (original
+            sha256 9b3dd0ce1beaf004e1faf5a0b35405c3584fb8dd813b96399030e545f55e8756, repacked
+            8ddd92880471dc6f43f3c5f64e9453b415e5ab410be2a03fe64bdb3f156a813e) and also
+            byte-identical to the content of evidence-v2-prerelease/closures.tar.gz.
+Agreement : axioms.out, audit.out, nanoda-pp.txt, nanoda.log, nanoda.json, source-scan.txt,
+            controls.txt, AxiomCheck.lean and the control sources are byte-identical to those in
+            evidence-v2-prerelease/; all 9 Lake package checkouts are at their manifest revisions
+            and clean, with the same trees as in the pre-release run.

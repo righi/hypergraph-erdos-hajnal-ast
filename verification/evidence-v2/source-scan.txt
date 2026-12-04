@@ -1,0 +1,20 @@
+# files scanned: 22 (.lean files under lean/, excluding .lake/)
+# hard check (comment/string-aware; any hit fails): sorry admit axiom native_decide
+#   ofReduceBool ofReduceNat trustCompiler skipKernelTC implemented_by extern unsafe addDecl
+# 0 hit(s) in code, 22 file(s) scanned
+# informational: raw grep -nE (comments and docstrings included)
+# pattern: native_decide|decide[[:space:]]*:=[[:space:]]*true|ofReduceBool|ofReduceNat|trustCompiler|\baxiom\b|\bsorry\b|\badmit\b|skipKernelTC|debug\.|implemented_by|@\[extern|\bunsafe\b|\bopaque\b|\bpartial\b|run_cmd|run_tac|#eval|addDecl|elab_rules|^[[:space:]]*elab[[:space:]]|^[[:space:]]*macro[[:space:]]
+P1Lean/AST.lean:24:the type of `theoremD_ramsey_final`). The library contains no `sorry`.
+P1Lean/Lemma61.lean:6:Proved without `sorry`. The main theorems `P1.lemma61'` and `P1.lemma61_count'` state exactly
+P1Lean/Supplementary/TheoremBStatement.lean:13:and there is no `sorry`. Nothing else in the library imports this file; in particular Theorems C
+# all set_option lines
+P1Lean/Entropy.lean:26:set_option linter.unusedSectionVars false
+P1Lean/Entropy/Binary.lean:15:set_option linter.unusedSectionVars false
+P1Lean/Entropy/Core.lean:23:set_option linter.unusedSectionVars false
+P1Lean/Entropy/Vector.lean:16:set_option linter.unusedSectionVars false
+P1Lean/Pattern/Lemma22.lean:17:set_option linter.unusedSectionVars false
+P1Lean/Statements.lean:42:set_option linter.unusedVariables false
+P1Lean/StatementsV2.lean:32:set_option linter.unusedVariables false
+P1Lean/Supplementary/TheoremBStatement.lean:29:set_option linter.unusedVariables false
+P1Lean/Theorem1.lean:13:set_option linter.unusedSectionVars false
+P1Lean/Theorem1.lean:14:set_option linter.unusedVariables false

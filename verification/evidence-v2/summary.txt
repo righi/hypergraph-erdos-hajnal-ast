@@ -1,0 +1,807 @@
+== commit
+642e108b5c4fc044656cd40c0cc96f04aa746b89
+== ref
+ref preprint-v2
+tag preprint-v2  object 6726a97a9a494299e360dee54a918b755b4f0ac2  type tag
+object 642e108b5c4fc044656cd40c0cc96f04aa746b89
+type commit
+tag preprint-v2
+tagger Michael Amor Righi <michael@righi.me> 1796413228 -0500
+commit 642e108b5c4fc044656cd40c0cc96f04aa746b89
+lean tree ef791a7b6dd89c6f85141b017da4a8205bfd2315  (EXPECTED_LEAN_TREE ef791a7b6dd89c6f85141b017da4a8205bfd2315)
+root tree 83b37b645d3e806f0c4b95cf28f15f57677c70ba
+git describe preprint-v2
+== build
+Build completed successfully (18335 jobs).
+modules compiled from source in b-build (lake 'Built' lines), by package:
+     22 Built P1Lean
+'declaration uses sorry' warnings (required: 0): 0
+error lines: 0
+== source scan
+# 0 hit(s) in code, 22 file(s) scanned
+== axioms (standalone)
+'amir_shapira_tyomkyn_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'amir_shapira_tyomkyn_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ASTA_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ASTB_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theorem1_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.corollary2_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.corollary3_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.lemma61_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.lemma61_count_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremD_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremD_ramsey_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremD_ramseyR_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremC_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremC_littleO_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.hb_le_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremDv2_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremDv2_ramsey_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremDv2_ramseyR_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremDv2_power_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremDv2_power_nat_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.theoremDv2_power_ramseyR_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.BridgeV2.indep_iff_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.BridgeV2.indepR_iff_specR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.BridgeV2.indep_theoremDv2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.BridgeV2.indep_theoremDv2R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'amir_shapira_tyomkyn_explicit_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'amir_shapira_tyomkyn_quantitative_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'saveC_lt_v2_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1.admissible_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+== audit key lines
+closure of amir_shapira_tyomkyn_question: 30648 constants in 1131 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23232 constants, 975 modules
+  P1Lean: 367 constants, 13 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of amir_shapira_tyomkyn_quantitative: 30640 constants in 1131 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23231 constants, 975 modules
+  P1Lean: 360 constants, 13 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremD_ramsey, P1.expB._proof_1, P1.saveC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of ASTA_question: 30682 constants in 1132 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23233 constants, 975 modules
+  P1Lean: 400 constants, 14 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of ASTB_question: 30676 constants in 1132 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23232 constants, 975 modules
+  P1Lean: 395 constants, 14 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.theorem1_final: 19170 constants in 728 modules
+  Batteries: 112 constants, 8 modules
+  Mathlib: 12581 constants, 592 modules
+  P1Lean: 252 constants, 10 modules
+  core (Init/Std/Lean): 6225 constants, 118 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theorem1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (55): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (16): [Array.foldlM,
+closure of P1.corollary2_final: 29895 constants in 1111 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 22609 constants, 959 modules
+  P1Lean: 260 constants, 10 modules
+  core (Init/Std/Lean): 6893 constants, 133 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.corollary2, P1.Spec.corollary2._proof_1, P1.Spec.hb_le._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.corollary3_final: 29901 constants in 1111 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 22612 constants, 959 modules
+  P1Lean: 263 constants, 10 modules
+  core (Init/Std/Lean): 6893 constants, 133 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.corollary3, P1.Spec.hb_le._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.lemma61_final: 12472 constants in 468 modules
+  Batteries: 101 constants, 7 modules
+  Mathlib: 6423 constants, 336 modules
+  P1Lean: 53 constants, 4 modules
+  core (Init/Std/Lean): 5895 constants, 121 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.lemma61, P1.expB._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (55): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (16): [Array.foldlM,
+closure of P1.lemma61_count_final: 12461 constants in 468 modules
+  Batteries: 101 constants, 7 modules
+  Mathlib: 6415 constants, 336 modules
+  P1Lean: 50 constants, 4 modules
+  core (Init/Std/Lean): 5895 constants, 121 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.lemma61_count, P1.expB._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (55): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (16): [Array.foldlM,
+closure of P1.theoremD_final: 30626 constants in 1130 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23228 constants, 975 modules
+  P1Lean: 349 constants, 12 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremD, P1.expB, P1.expB._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.theoremD_ramsey_final: 30637 constants in 1130 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23231 constants, 975 modules
+  P1Lean: 357 constants, 12 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremD_ramsey, P1.expB._proof_1, P1.saveC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.theoremD_ramseyR_final: 30654 constants in 1131 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23244 constants, 976 modules
+  P1Lean: 361 constants, 12 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremD_ramseyR, P1.expB._proof_1, P1.saveC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.theoremC_final: 30643 constants in 1130 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23232 constants, 975 modules
+  P1Lean: 362 constants, 12 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.theoremC_littleO_final: 30660 constants in 1131 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23245 constants, 976 modules
+  P1Lean: 366 constants, 12 modules
+  core (Init/Std/Lean): 6916 constants, 134 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le._proof_1, P1.Spec.theoremC_littleO]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.hb_le_final: 16690 constants in 644 modules
+  Batteries: 98 constants, 6 modules
+  Mathlib: 10847 constants, 525 modules
+  P1Lean: 6 constants, 4 modules
+  core (Init/Std/Lean): 5739 constants, 109 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.Spec.hb_le, P1.Spec.hb_le._proof_1]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (54): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (15): [Bool.ctorIdx,
+closure of P1.theoremDv2_final: 30825 constants in 1141 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23376 constants, 982 modules
+  P1Lean: 358 constants, 14 modules
+  core (Init/Std/Lean): 6958 constants, 136 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.theoremDv2_ramsey_final: 30827 constants in 1141 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23376 constants, 982 modules
+  P1Lean: 360 constants, 14 modules
+  core (Init/Std/Lean): 6958 constants, 136 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.theoremDv2_ramseyR_final: 30842 constants in 1142 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23385 constants, 983 modules
+  P1Lean: 366 constants, 14 modules
+  core (Init/Std/Lean): 6958 constants, 136 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.theoremDv2_power_final: 30841 constants in 1141 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23386 constants, 982 modules
+  P1Lean: 364 constants, 14 modules
+  core (Init/Std/Lean): 6958 constants, 136 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.theoremDv2_power_nat_final: 30846 constants in 1141 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23388 constants, 982 modules
+  P1Lean: 367 constants, 14 modules
+  core (Init/Std/Lean): 6958 constants, 136 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.theoremDv2_power_ramseyR_final: 30860 constants in 1142 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23397 constants, 983 modules
+  P1Lean: 372 constants, 14 modules
+  core (Init/Std/Lean): 6958 constants, 136 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.BridgeV2.indep_iff_spec: 17857 constants in 687 modules
+  Batteries: 111 constants, 7 modules
+  Mathlib: 11493 constants, 554 modules
+  P1Lean: 32 constants, 5 modules
+  core (Init/Std/Lean): 6221 constants, 121 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (55): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (16): [Array.foldlM,
+closure of P1.BridgeV2.indepR_iff_specR: 17862 constants in 687 modules
+  Batteries: 111 constants, 7 modules
+  Mathlib: 11494 constants, 554 modules
+  P1Lean: 36 constants, 5 modules
+  core (Init/Std/Lean): 6221 constants, 121 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (55): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (16): [Array.foldlM,
+closure of P1.BridgeV2.indep_theoremDv2: 30852 constants in 1144 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23377 constants, 982 modules
+  P1Lean: 384 constants, 17 modules
+  core (Init/Std/Lean): 6958 constants, 136 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of P1.BridgeV2.indep_theoremDv2R: 30870 constants in 1145 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23386 constants, 983 modules
+  P1Lean: 393 constants, 17 modules
+  core (Init/Std/Lean): 6958 constants, 136 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of amir_shapira_tyomkyn_explicit_v2: 30830 constants in 1143 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23376 constants, 982 modules
+  P1Lean: 363 constants, 16 modules
+  core (Init/Std/Lean): 6958 constants, 136 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of amir_shapira_tyomkyn_quantitative_v2: 30849 constants in 1143 modules
+  Batteries: 132 constants, 8 modules
+  Mathlib: 23388 constants, 982 modules
+  P1Lean: 370 constants, 16 modules
+  core (Init/Std/Lean): 6958 constants, 136 modules
+  other Mathlib deps: 1 constants, 1 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (56): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (17): [Array.foldlM,
+closure of saveC_lt_v2_range: 11550 constants in 437 modules
+  Batteries: 32 constants, 5 modules
+  Mathlib: 6604 constants, 335 modules
+  P1Lean: 3 constants, 2 modules
+  core (Init/Std/Lean): 4911 constants, 95 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: [P1.expB._proof_1, P1.saveC]
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (54): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (15): [Bool.ctorIdx,
+closure of P1.admissible_mono: 17322 constants in 655 modules
+  Batteries: 98 constants, 6 modules
+  Mathlib: 11339 constants, 539 modules
+  P1Lean: 2 constants, 1 modules
+  core (Init/Std/Lean): 5883 constants, 109 modules
+  modules outside core/Mathlib(+deps)/P1Lean: []
+axioms in closure: [Classical.choice, Quot.sound, propext]
+unpermitted axioms in closure: []
+forbidden constants present: []
+sorryAx in closure: false
+Lean.ofReduceBool/ofReduceNat (native_decide) in closure: false
+Lean.trustCompiler in closure: false
+P1Lean.Statements constants in closure: []
+P1Lean.Supplementary constants in closure: []
+partial defs in closure (0): []
+unsafe constants in closure (0): []
+opaque constants in closure (2): [Lean.opaqueId, String.Internal.append]
+@[extern] constants in closure (54): [Array.emptyWithCapacity,
+@[implemented_by] constants in closure (15): [Bool.ctorIdx,
+union closure of all 29 main declarations: 31055 constants
+P1Lean constants in union closure: 542
+whole library: 22 modules, 841 declarations: [P1Lean,
+whole library: axiom declarations: []
+whole library: declarations whose type or value uses sorryAx: []
+whole library: closure of all declarations: 40908 constants
+whole library: axioms in closure: [Classical.choice, Quot.sound, propext]
+whole library: axioms in closure within [Classical.choice, Quot.sound, propext]: true
+whole library: sorryAx in closure: false
+declared type of P1.theorem1_final is the constant P1.Spec.theorem1: true
+P1.Spec.theorem1 is a def : Prop: true
+declared type of P1.corollary2_final is the constant P1.Spec.corollary2: true
+P1.Spec.corollary2 is a def : Prop: true
+declared type of P1.corollary3_final is the constant P1.Spec.corollary3: true
+P1.Spec.corollary3 is a def : Prop: true
+declared type of P1.lemma61_final is the constant P1.Spec.lemma61: true
+P1.Spec.lemma61 is a def : Prop: true
+declared type of P1.lemma61_count_final is the constant P1.Spec.lemma61_count: true
+P1.Spec.lemma61_count is a def : Prop: true
+declared type of P1.theoremD_final is the constant P1.Spec.theoremD: true
+P1.Spec.theoremD is a def : Prop: true
+declared type of P1.theoremD_ramsey_final is the constant P1.Spec.theoremD_ramsey: true
+P1.Spec.theoremD_ramsey is a def : Prop: true
+declared type of P1.theoremD_ramseyR_final is the constant P1.Spec.theoremD_ramseyR: true
+P1.Spec.theoremD_ramseyR is a def : Prop: true
+declared type of P1.theoremC_final is the constant P1.Spec.theoremC: true
+P1.Spec.theoremC is a def : Prop: true
+declared type of P1.theoremC_littleO_final is the constant P1.Spec.theoremC_littleO: true
+P1.Spec.theoremC_littleO is a def : Prop: true
+declared type of P1.hb_le_final is the constant P1.Spec.hb_le: true
+P1.Spec.hb_le is a def : Prop: true
+declared type of P1.theoremDv2_final is the constant P1.Spec.theoremDv2: true
+P1.Spec.theoremDv2 is a def : Prop: true
+declared type of P1.theoremDv2_ramsey_final is the constant P1.Spec.theoremDv2_ramsey: true
+P1.Spec.theoremDv2_ramsey is a def : Prop: true
+declared type of P1.theoremDv2_ramseyR_final is the constant P1.Spec.theoremDv2_ramseyR: true
+P1.Spec.theoremDv2_ramseyR is a def : Prop: true
+declared type of P1.theoremDv2_power_final is the constant P1.Spec.theoremDv2_power: true
+P1.Spec.theoremDv2_power is a def : Prop: true
+declared type of P1.theoremDv2_power_nat_final is the constant P1.Spec.theoremDv2_power_nat: true
+P1.Spec.theoremDv2_power_nat is a def : Prop: true
+declared type of P1.theoremDv2_power_ramseyR_final is the constant P1.Spec.theoremDv2_power_ramseyR: true
+P1.Spec.theoremDv2_power_ramseyR is a def : Prop: true
+statement of amir_shapira_tyomkyn_question: P1Lean constants used directly: []
+statement of amir_shapira_tyomkyn_question: P1Lean non-theorem constants reachable through the statement's definitions (0): []
+statement of amir_shapira_tyomkyn_question: modules outside core/Mathlib(+deps) reachable from the statement: []
+statement of amir_shapira_tyomkyn_quantitative: P1Lean constants used directly: []
+statement of amir_shapira_tyomkyn_quantitative: P1Lean non-theorem constants reachable through the statement's definitions (0): []
+statement of amir_shapira_tyomkyn_quantitative: modules outside core/Mathlib(+deps) reachable from the statement: []
+statement of ASTA_question: P1Lean constants used directly: [ASTA.ASTQuestion]
+statement of ASTA_question: P1Lean non-theorem constants reachable through the statement's definitions (11): [ASTA.ASTQuestion,
+statement of ASTA_question: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Independent.A]
+statement of ASTB_question: P1Lean constants used directly: [ASTB.ASTQuestion]
+statement of ASTB_question: P1Lean non-theorem constants reachable through the statement's definitions (11): [ASTB.ASTQuestion,
+statement of ASTB_question: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Independent.B]
+statement of P1.theorem1_final: P1Lean constants used directly: [P1.Spec.theorem1]
+statement of P1.theorem1_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.IsPartiteGraph,
+statement of P1.theorem1_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.corollary2_final: P1Lean constants used directly: [P1.Spec.corollary2]
+statement of P1.corollary2_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.IsPartiteGraph,
+statement of P1.corollary2_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.corollary3_final: P1Lean constants used directly: [P1.Spec.corollary3]
+statement of P1.corollary3_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.IsPartiteGraph,
+statement of P1.corollary3_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.lemma61_final: P1Lean constants used directly: [P1.Spec.lemma61]
+statement of P1.lemma61_final: P1Lean non-theorem constants reachable through the statement's definitions (10): [P1.HasInducedCopy,
+statement of P1.lemma61_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.lemma61_count_final: P1Lean constants used directly: [P1.Spec.lemma61_count]
+statement of P1.lemma61_count_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.IsDense,
+statement of P1.lemma61_count_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.theoremD_final: P1Lean constants used directly: [P1.Spec.theoremD]
+statement of P1.theoremD_final: P1Lean non-theorem constants reachable through the statement's definitions (8): [P1.ContainsK,
+statement of P1.theoremD_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.theoremD_ramsey_final: P1Lean constants used directly: [P1.Spec.theoremD_ramsey]
+statement of P1.theoremD_ramsey_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.ContainsK,
+statement of P1.theoremD_ramsey_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.theoremD_ramseyR_final: P1Lean constants used directly: [P1.Spec.theoremD_ramseyR]
+statement of P1.theoremD_ramseyR_final: P1Lean non-theorem constants reachable through the statement's definitions (10): [P1.ContainsK,
+statement of P1.theoremD_ramseyR_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.theoremC_final: P1Lean constants used directly: [P1.Spec.theoremC]
+statement of P1.theoremC_final: P1Lean non-theorem constants reachable through the statement's definitions (8): [P1.ContainsK,
+statement of P1.theoremC_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.theoremC_littleO_final: P1Lean constants used directly: [P1.Spec.theoremC_littleO]
+statement of P1.theoremC_littleO_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.ContainsK,
+statement of P1.theoremC_littleO_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.hb_le_final: P1Lean constants used directly: [P1.Spec.hb_le]
+statement of P1.hb_le_final: P1Lean non-theorem constants reachable through the statement's definitions (2): [P1.Spec.hb_le,
+statement of P1.hb_le_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Statements,
+statement of P1.theoremDv2_final: P1Lean constants used directly: [P1.Spec.theoremDv2]
+statement of P1.theoremDv2_final: P1Lean non-theorem constants reachable through the statement's definitions (7): [P1.ContainsK,
+statement of P1.theoremDv2_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.theoremDv2_ramsey_final: P1Lean constants used directly: [P1.Spec.theoremDv2_ramsey]
+statement of P1.theoremDv2_ramsey_final: P1Lean non-theorem constants reachable through the statement's definitions (8): [P1.ContainsK,
+statement of P1.theoremDv2_ramsey_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.theoremDv2_ramseyR_final: P1Lean constants used directly: [P1.Spec.theoremDv2_ramseyR]
+statement of P1.theoremDv2_ramseyR_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.ContainsK,
+statement of P1.theoremDv2_ramseyR_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.theoremDv2_power_final: P1Lean constants used directly: [P1.Spec.theoremDv2_power]
+statement of P1.theoremDv2_power_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.ContainsK,
+statement of P1.theoremDv2_power_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.theoremDv2_power_nat_final: P1Lean constants used directly: [P1.Spec.theoremDv2_power_nat]
+statement of P1.theoremDv2_power_nat_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.ContainsK,
+statement of P1.theoremDv2_power_nat_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.theoremDv2_power_ramseyR_final: P1Lean constants used directly: [P1.Spec.theoremDv2_power_ramseyR]
+statement of P1.theoremDv2_power_ramseyR_final: P1Lean non-theorem constants reachable through the statement's definitions (9): [P1.ContainsK,
+statement of P1.theoremDv2_power_ramseyR_final: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Defs,
+statement of P1.BridgeV2.indep_iff_spec: P1Lean constants used directly: [ASTv2Indep.TheoremDv2,
+statement of P1.BridgeV2.indep_iff_spec: P1Lean non-theorem constants reachable through the statement's definitions (14): [ASTv2Indep.ContainsBlowup,
+statement of P1.BridgeV2.indep_iff_spec: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.IndependentV2.Statement,
+statement of P1.BridgeV2.indepR_iff_specR: P1Lean constants used directly: [ASTv2Indep.TheoremDv2R,
+statement of P1.BridgeV2.indepR_iff_specR: P1Lean non-theorem constants reachable through the statement's definitions (16): [ASTv2Indep.ContainsBlowup,
+statement of P1.BridgeV2.indepR_iff_specR: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.IndependentV2.Statement,
+statement of P1.BridgeV2.indep_theoremDv2: P1Lean constants used directly: [ASTv2Indep.TheoremDv2]
+statement of P1.BridgeV2.indep_theoremDv2: P1Lean non-theorem constants reachable through the statement's definitions (6): [ASTv2Indep.ContainsBlowup,
+statement of P1.BridgeV2.indep_theoremDv2: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.IndependentV2.Statement]
+statement of P1.BridgeV2.indep_theoremDv2R: P1Lean constants used directly: [ASTv2Indep.TheoremDv2R]
+statement of P1.BridgeV2.indep_theoremDv2R: P1Lean non-theorem constants reachable through the statement's definitions (7): [ASTv2Indep.ContainsBlowup,
+statement of P1.BridgeV2.indep_theoremDv2R: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.IndependentV2.Statement]
+statement of amir_shapira_tyomkyn_explicit_v2: P1Lean constants used directly: []
+statement of amir_shapira_tyomkyn_explicit_v2: P1Lean non-theorem constants reachable through the statement's definitions (0): []
+statement of amir_shapira_tyomkyn_explicit_v2: modules outside core/Mathlib(+deps) reachable from the statement: []
+statement of amir_shapira_tyomkyn_quantitative_v2: P1Lean constants used directly: []
+statement of amir_shapira_tyomkyn_quantitative_v2: P1Lean non-theorem constants reachable through the statement's definitions (0): []
+statement of amir_shapira_tyomkyn_quantitative_v2: modules outside core/Mathlib(+deps) reachable from the statement: []
+statement of saveC_lt_v2_range: P1Lean constants used directly: [P1.saveC]
+statement of saveC_lt_v2_range: P1Lean non-theorem constants reachable through the statement's definitions (1): [P1.saveC]
+statement of saveC_lt_v2_range: modules outside core/Mathlib(+deps) reachable from the statement: [P1Lean.Statements]
+statement of P1.admissible_mono: P1Lean constants used directly: []
+statement of P1.admissible_mono: P1Lean non-theorem constants reachable through the statement's definitions (0): []
+statement of P1.admissible_mono: modules outside core/Mathlib(+deps) reachable from the statement: []
+== nanoda (unpermitted_axiom_hard_error: true)
+Checked 31662 declarations with no errors
+== export sha256
+7c49a247c7e26693bdea178bfee78cbb967a2d3171f217d8cb47050eb74cc427  $WORKDIR/out/export/p1.ndjson
+== negative controls
+== control 1: build sorry-warning detection (expect 1 warning)
+== control 2: source scan (expect 2 hits: axiom at line 4, sorry at line 6)
+== control 3: closure audit / library scan of the scratch module
+control: unpermitted axioms in closure of NegControl.uses_bogus (expect [NegControl.bogus]): [NegControl.bogus]
+control: axiom set of NegControl.uses_bogus accepted (expect false): false
+control: sorryAx in closure of NegControl.uses_sorry (expect true): true
+control: axiom set of NegControl.uses_sorry accepted (expect false): false
+control: scratch module NegControl: 1 modules, 3 declarations: [NegControl]
+control: scratch module NegControl: axiom declarations: [NegControl.bogus]
+control: scratch module NegControl: declarations whose type or value uses sorryAx: [NegControl.uses_sorry]
+control: scratch module NegControl: closure of all declarations: 311 constants
+control: scratch module NegControl: axioms in closure: [NegControl.bogus, sorryAx]
+control: scratch module NegControl: axioms in closure within [Classical.choice, Quot.sound, propext]: false
+control: scratch module NegControl: sorryAx in closure: true
+== control 4-bogus: nanoda (hard_error) on the export of NegControl.uses_bogus (expect rejection naming NegControl.bogus)
+exit status: 1
+Error: export file declares unpermitted axiom "NegControl.bogus"
+== control 4-sorry: nanoda (hard_error) on the export of NegControl.uses_sorry (expect rejection naming sorryAx)
+exit status: 1
+Error: export file declares unpermitted axiom "sorryAx"
+== all negative controls rejected as required
+== timings
+step                   wall     user_s  sys_s  max_rss_kB  cgroup_peak_bytes  exit_status
+0-clone                0:00.25  0.26    0.11   29824       -                  0
+a-elan-download        0:00.74  0.02    0.01   15880       -                  0
+a-toolchain-install    1:07.01  4.64    5.08   96028       -                  0
+b-build-export-module  0:05.94  7.82    3.82   888192      722604032          0
+b-build                0:39.99  98.85   61.51  5474496     2519814144         0
+b-cache-get            1:30.44  76.05   67.16  935052      9750818816         0
+d-audit                1:13.45  71.52   1.75   5780836     670240768          0
+d-axioms               0:02.85  1.44    2.80   5093132     507187200          0
+e-export               0:13.16  8.96    2.43   7111364     1956556800         0
+e-nanoda               0:02.92  16.03   0.24   310528      325472256          0
+n-audit                0:03.66  2.23    1.58   5377360     480731136          0
+n-compile              0:00.17  0.07    0.07   336720      59899904           0
+n-export-bogus         0:01.08  0.52    0.57   770064      410427392          0
+n-export-sorry         0:01.14  0.55    0.59   769704      410411008          0
+n-nanoda-bogus         0:00.03  0.00    0.01   7696        3596288            1
+n-nanoda-sorry         0:00.03  0.00    0.01   7688        3645440            1
+== steps
+[2026-12-04T19:44:01Z] done  0 (s0_clone) in 1 s
+[2026-12-04T19:45:09Z] done  a (sa_toolchain) in 68 s
+[2026-12-04T19:47:25Z] done  b (sb_build) in 136 s
+[2026-12-04T19:47:25Z] done  c (sc_scan) in 0 s
+[2026-12-04T19:48:42Z] done  d (sd_audit) in 77 s
+[2026-12-04T19:48:58Z] done  e (se_export_nanoda) in 16 s
+[2026-12-04T19:49:04Z] done  n (sn_controls) in 6 s
+[2026-12-04T19:49:05Z] done  h (sh_hashes) in 1 s

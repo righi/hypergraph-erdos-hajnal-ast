@@ -1,0 +1,237 @@
+theorem amir_shapira_tyomkyn_question (r : Nat) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 4) r)
+  (f : Nat) (F : Finset (Finset (Fin f)))
+  (a._@._internal._hyg.0 :
+    (forall (e : Finset (Fin f)), Membership.mem F e → Eq (Finset.card e) r)) (ε : Real)
+  (a._@._internal._hyg.0 : LT.lt (OfNat.ofNat 0) ε) :
+  Exists
+    (fun (t₀ : Nat) =>
+    forall (t : Nat),
+    LE.le t₀ t → (forall (n : Nat) (H : Finset (Finset (Fin n))),
+    (forall (e : Finset (Fin n)), Membership.mem H e → Eq (Finset.card e) r) → Not
+        (Exists
+          (fun (φ : Function.Embedding (Fin f) (Fin n)) =>
+          forall (e : Finset (Fin f)),
+          Eq (Finset.card e) r → Iff (Membership.mem F e)
+            (Membership.mem H (Finset.map φ e)))) →
+    Not
+        (Exists
+          (fun (U : Fin r → Finset (Fin n)) =>
+          And (Pairwise (fun (i j : Fin r) => Disjoint (U i) (U j)))
+            (And (forall (i : Fin r), Eq (Finset.card (U i)) t)
+              (forall (u : Fin r → Fin n),
+              (forall (i : Fin r), Membership.mem (U i) (u i)) → Membership.mem H
+                (Finset.image u Finset.univ))))) →
+    Not
+        (Exists
+          (fun (U : Fin r → Finset (Fin n)) =>
+          And (Pairwise (fun (i j : Fin r) => Disjoint (U i) (U j)))
+            (And (forall (i : Fin r), Eq (Finset.card (U i)) t)
+              (forall (u : Fin r → Fin n),
+              (forall (i : Fin r), Membership.mem (U i) (u i)) → Membership.mem
+                (SDiff.sdiff (Finset.powersetCard r Finset.univ) H)
+                (Finset.image u Finset.univ))))) →
+    LE.le (Nat.cast n)
+      (HPow.hPow (OfNat.ofNat 2)
+        (HMul.hMul ε (HPow.hPow (Nat.cast t) (HSub.hSub r (OfNat.ofNat 1))))))) :=
+  _
+
+theorem amir_shapira_tyomkyn_quantitative (r : Nat)
+  (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 2) r) (f : Nat) (a._@._internal._hyg.0 : LE.le r f)
+  (F : Finset (Finset (Fin f)))
+  (a._@._internal._hyg.0 :
+    (forall (e : Finset (Fin f)), Membership.mem F e → Eq (Finset.card e) r)) :
+  Exists
+    (fun (c : Real) =>
+    And
+      (Eq c
+        (HDiv.hDiv (HSub.hSub (Nat.cast r) (OfNat.ofNat 1))
+          (HAdd.hAdd
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (Nat.cast (Nat.choose f r)))
+              (HSub.hSub (Nat.cast r) (OfNat.ofNat 1))) (OfNat.ofNat 1))))
+      (And (LT.lt (OfNat.ofNat 0) c)
+        (Exists
+          (fun (t₀ : Nat) =>
+          forall (t : Nat),
+          LE.le t₀ t → (forall (n : Nat) (H : Finset (Finset (Fin n))),
+          (forall (e : Finset (Fin n)), Membership.mem H e → Eq (Finset.card e) r) → Not
+              (Exists
+                (fun (φ : Function.Embedding (Fin f) (Fin n)) =>
+                forall (e : Finset (Fin f)),
+                Eq (Finset.card e) r → Iff (Membership.mem F e)
+                  (Membership.mem H (Finset.map φ e)))) →
+          Not
+              (Exists
+                (fun (U : Fin r → Finset (Fin n)) =>
+                And (Pairwise (fun (i j : Fin r) => Disjoint (U i) (U j)))
+                  (And (forall (i : Fin r), Eq (Finset.card (U i)) t)
+                    (forall (u : Fin r → Fin n),
+                    (forall (i : Fin r), Membership.mem (U i) (u i)) → Membership.mem H
+                      (Finset.image u Finset.univ))))) →
+          Not
+              (Exists
+                (fun (U : Fin r → Finset (Fin n)) =>
+                And (Pairwise (fun (i j : Fin r) => Disjoint (U i) (U j)))
+                  (And (forall (i : Fin r), Eq (Finset.card (U i)) t)
+                    (forall (u : Fin r → Fin n),
+                    (forall (i : Fin r), Membership.mem (U i) (u i)) → Membership.mem
+                      (SDiff.sdiff (Finset.powersetCard r Finset.univ) H)
+                      (Finset.image u Finset.univ))))) →
+          LT.lt (Real.logb (OfNat.ofNat 2) (Nat.cast n))
+            (HPow.hPow (HAdd.hAdd (Nat.cast t) (OfNat.ofNat 1))
+              (HSub.hSub (HSub.hSub (Nat.cast r) (OfNat.ofNat 1)) c))))))) :=
+  _
+
+theorem ASTA_question : ASTA.ASTQuestion := _
+
+theorem ASTB_question : ASTB.ASTQuestion := _
+
+theorem P1.theorem1_final.{u} : P1.Spec.theorem1 := _
+
+theorem P1.corollary2_final.{u} : P1.Spec.corollary2 := _
+
+theorem P1.corollary3_final.{u} : P1.Spec.corollary3 := _
+
+theorem P1.lemma61_final.{u} : P1.Spec.lemma61 := _
+
+theorem P1.lemma61_count_final.{u} : P1.Spec.lemma61_count := _
+
+theorem P1.theoremD_final : P1.Spec.theoremD := _
+
+theorem P1.theoremD_ramsey_final : P1.Spec.theoremD_ramsey := _
+
+theorem P1.theoremD_ramseyR_final : P1.Spec.theoremD_ramseyR := _
+
+theorem P1.theoremC_final : P1.Spec.theoremC := _
+
+theorem P1.theoremC_littleO_final : P1.Spec.theoremC_littleO := _
+
+theorem P1.hb_le_final : P1.Spec.hb_le := _
+
+theorem P1.theoremDv2_final : P1.Spec.theoremDv2 := _
+
+theorem P1.theoremDv2_ramsey_final : P1.Spec.theoremDv2_ramsey := _
+
+theorem P1.theoremDv2_ramseyR_final : P1.Spec.theoremDv2_ramseyR := _
+
+theorem P1.theoremDv2_power_final : P1.Spec.theoremDv2_power := _
+
+theorem P1.theoremDv2_power_nat_final : P1.Spec.theoremDv2_power_nat := _
+
+theorem P1.theoremDv2_power_ramseyR_final : P1.Spec.theoremDv2_power_ramseyR := _
+
+theorem P1.BridgeV2.indep_iff_spec : Iff ASTv2Indep.TheoremDv2 P1.Spec.theoremDv2_ramsey := _
+
+theorem P1.BridgeV2.indepR_iff_specR : Iff ASTv2Indep.TheoremDv2R P1.Spec.theoremDv2_ramseyR := _
+
+theorem P1.BridgeV2.indep_theoremDv2 : ASTv2Indep.TheoremDv2 := _
+
+theorem P1.BridgeV2.indep_theoremDv2R : ASTv2Indep.TheoremDv2R := _
+
+theorem amir_shapira_tyomkyn_explicit_v2 (r : Nat) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 2) r)
+  (f : Nat) (a._@._internal._hyg.0 : LE.le r f) (F : Finset (Finset (Fin f)))
+  (a._@._internal._hyg.0 :
+    (forall (e : Finset (Fin f)), Membership.mem F e → Eq (Finset.card e) r)) (t : Nat)
+  (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 2) t)
+  (a._@._internal._hyg.0 :
+    LE.le (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd (Nat.choose f r) (OfNat.ofNat 1)))
+      (HMul.hMul (Nat.cast t) (Real.logb (OfNat.ofNat 2) (Nat.cast t)))) (n : Nat)
+  (H : Finset (Finset (Fin n)))
+  (a._@._internal._hyg.0 :
+    (forall (e : Finset (Fin n)), Membership.mem H e → Eq (Finset.card e) r))
+  (a._@._internal._hyg.0 :
+    Not
+      (Exists
+        (fun (φ : Function.Embedding (Fin f) (Fin n)) =>
+        forall (e : Finset (Fin f)),
+        Eq (Finset.card e) r → Iff (Membership.mem F e) (Membership.mem H (Finset.map φ e)))))
+  (a._@._internal._hyg.0 :
+    Not
+      (Exists
+        (fun (U : Fin r → Finset (Fin n)) =>
+        And (Pairwise (fun (i j : Fin r) => Disjoint (U i) (U j)))
+          (And (forall (i : Fin r), Eq (Finset.card (U i)) t)
+            (forall (u : Fin r → Fin n),
+            (forall (i : Fin r), Membership.mem (U i) (u i)) → Membership.mem H
+              (Finset.image u Finset.univ))))))
+  (a._@._internal._hyg.0 :
+    Not
+      (Exists
+        (fun (U : Fin r → Finset (Fin n)) =>
+        And (Pairwise (fun (i j : Fin r) => Disjoint (U i) (U j)))
+          (And (forall (i : Fin r), Eq (Finset.card (U i)) t)
+            (forall (u : Fin r → Fin n),
+            (forall (i : Fin r), Membership.mem (U i) (u i)) → Membership.mem
+              (SDiff.sdiff (Finset.powersetCard r Finset.univ) H)
+              (Finset.image u Finset.univ)))))) :
+  LT.lt (Real.logb (OfNat.ofNat 2) (Nat.cast n))
+    (HMul.hMul
+      (HMul.hMul (HMul.hMul (Nat.cast r) (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd r (OfNat.ofNat 5))))
+        (HPow.hPow (HMul.hMul (OfNat.ofNat 2) (Nat.cast f)) f))
+      (HMul.hMul
+        (HPow.hPow (Nat.cast t)
+          (HSub.hSub (HSub.hSub (Nat.cast r) (OfNat.ofNat 1))
+            (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast (Nat.choose f r)) (OfNat.ofNat 1)))))
+        (HPow.hPow (Real.logb (OfNat.ofNat 2) (Nat.cast t))
+          (HDiv.hDiv (Nat.cast (Nat.choose f r))
+            (HAdd.hAdd (Nat.cast (Nat.choose f r)) (OfNat.ofNat 1)))))) :=
+  _
+
+theorem amir_shapira_tyomkyn_quantitative_v2 (r : Nat)
+  (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 2) r) (f : Nat) (a._@._internal._hyg.0 : LE.le r f)
+  (F : Finset (Finset (Fin f)))
+  (a._@._internal._hyg.0 :
+    (forall (e : Finset (Fin f)), Membership.mem F e → Eq (Finset.card e) r)) (c : Real)
+  (a._@._internal._hyg.0 :
+    LT.lt c (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast (Nat.choose f r)) (OfNat.ofNat 1)))) :
+  Exists
+    (fun (t₀ : Nat) =>
+    forall (t : Nat),
+    LE.le t₀ t → (forall (n : Nat) (H : Finset (Finset (Fin n))),
+    (forall (e : Finset (Fin n)), Membership.mem H e → Eq (Finset.card e) r) → Not
+        (Exists
+          (fun (φ : Function.Embedding (Fin f) (Fin n)) =>
+          forall (e : Finset (Fin f)),
+          Eq (Finset.card e) r → Iff (Membership.mem F e)
+            (Membership.mem H (Finset.map φ e)))) →
+    Not
+        (Exists
+          (fun (U : Fin r → Finset (Fin n)) =>
+          And (Pairwise (fun (i j : Fin r) => Disjoint (U i) (U j)))
+            (And (forall (i : Fin r), Eq (Finset.card (U i)) t)
+              (forall (u : Fin r → Fin n),
+              (forall (i : Fin r), Membership.mem (U i) (u i)) → Membership.mem H
+                (Finset.image u Finset.univ))))) →
+    Not
+        (Exists
+          (fun (U : Fin r → Finset (Fin n)) =>
+          And (Pairwise (fun (i j : Fin r) => Disjoint (U i) (U j)))
+            (And (forall (i : Fin r), Eq (Finset.card (U i)) t)
+              (forall (u : Fin r → Fin n),
+              (forall (i : Fin r), Membership.mem (U i) (u i)) → Membership.mem
+                (SDiff.sdiff (Finset.powersetCard r Finset.univ) H)
+                (Finset.image u Finset.univ))))) →
+    LT.lt (Real.logb (OfNat.ofNat 2) (Nat.cast n))
+      (HPow.hPow (Nat.cast t) (HSub.hSub (HSub.hSub (Nat.cast r) (OfNat.ofNat 1)) c)))) :=
+  _
+
+theorem saveC_lt_v2_range (r M : Nat) (hr : LE.le (OfNat.ofNat 2) r)
+  (hM : LE.le (OfNat.ofNat 1) M) :
+  LT.lt (P1.saveC r M) (HDiv.hDiv (OfNat.ofNat 1) (HAdd.hAdd (Nat.cast M) (OfNat.ofNat 1))) :=
+  _
+
+theorem P1.admissible_mono (M : Nat) :
+  forall {t t' : Nat},
+  LE.le (OfNat.ofNat 2) t → LE.le t t' → LE.le
+      (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd M (OfNat.ofNat 1)))
+      (HMul.hMul (Nat.cast t) (Real.logb (OfNat.ofNat 2) (Nat.cast t))) →
+  LE.le (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd M (OfNat.ofNat 1)))
+    (HMul.hMul (Nat.cast t') (Real.logb (OfNat.ofNat 2) (Nat.cast t'))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
