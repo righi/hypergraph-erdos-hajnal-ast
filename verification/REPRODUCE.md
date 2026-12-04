@@ -207,3 +207,10 @@ and runs each check on it. **Each control must be rejected; a control that passe
 The recorded runs and their results are listed in `VERIFICATION.md`. Earlier runs on the
 development tags used earlier versions of the script (with the Lake project at the repository
 root); they are archived privately and available on request.
+
+## Notes for runs before the public release
+
+- **No default tag yet.** Until the tag `preprint-v2` exists, the default `REPO_REF` does not resolve. Set `REPO_REF` and `EXPECTED_COMMIT` to the commit you want to check.
+- **Private repository.** While the repository is private, the default `https` `REPO_URL` cannot be cloned inside the script's `env -i` step. Make a `git clone --mirror` first and pass `REPO_URL=file://<mirror>`.
+- **Outer `env -i` with a systemd memory cap.** If you start the script itself under `env -i` and use the systemd memory cap, pass through `XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS`.
+- **Evidence paths.** `$WORKDIR/evidence/` contains absolute paths. Replace them with `$WORKDIR` before committing evidence, as was done for `evidence-final/`.

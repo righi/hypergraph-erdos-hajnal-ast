@@ -6,9 +6,9 @@ not: `REPRODUCE.md` §3.
 
 | run | commit (tag) | declarations | nanoda 0.4.31 | export sha256 | evidence |
 |---|---|---|---|---|---|
-| **preprint-v2, from GitHub** (Part 0) | *to be filled* (`preprint-v2`) | 29 | *to be filled* | *to be filled* | `evidence-v2/` (to be added) |
+| **preprint-v2, from GitHub** (Part 0) | `add07b2` (`main`; tag `preprint-v2` to point here or to a commit with the same `lean/` and `verification/` trees) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | archived privately (to be added as `evidence-v2/` after path sanitization) |
 | preprint-v2, local clean room (Part 0.1) | `521c88d` (same `lean/` and `verification/` trees as the release commit) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | archived privately |
-| **Final** (Part 1) | *to be filled* (`preprint-v1`) | 15 | *to be filled* | *to be filled* | `evidence-final/` (to be added) |
+| **Final** (Part 1) | `1f1cfb8` (`preprint-v1`) | 15 | Checked 31357 declarations with no errors | `dbc73f4e…` | `evidence-final/` |
 | C (Part 2.1) | `7feee30` (`preprint-2026-12-02`, this repository) | 15 | Checked 31344 declarations with no errors | `2e74e36d…` (identical to B) | `evidence-github/` |
 | B (Part 2.2) | `2ee1c9a` (development tag `p1-ast-toplevel-2026-12-02`) | 15 | Checked 31344 declarations with no errors | `2e74e36d…` | `evidence-ast/` |
 | A (Part 2.3) | `62cc979` (development tag `p1-formal-freeze-2026-12-02`) | 11 | Checked 31275 declarations with no errors | `1875bcc2…` | archived privately |
@@ -65,9 +65,48 @@ Mathlib cache; every heavy command under `env -i`). Any failed check stops the r
 
 # Part 0: release `preprint-v2` (Theorem D, part (D-v2), and Corollary D′)
 
-*To be filled by the clean-room run from GitHub after the release tag is pushed. Command:*
-`WORKDIR=/var/tmp/aste-verify EXPECTED_COMMIT=<commit of preprint-v2> bash reproduce-clean.sh 2>&1 | tee /var/tmp/aste-verify.log`,
-*then copy `$WORKDIR/evidence/` to `verification/evidence-v2/`.*
+On 2026-12-04 the current `reproduce-clean.sh` ran end to end on the promoted commit, cloned from
+GitHub. Because the repository was still private, `REPO_URL` pointed to a fresh `git clone --mirror`
+of https://github.com/righi/hypergraph-erdos-hajnal-ast made immediately before the run. Fresh elan,
+toolchain and Mathlib cache in a new `WORKDIR`, the script itself started under `env -i`, every heavy
+command under the script's own `env -i`, systemd memory cap 32 GB.
+
+Command (from a copy of `verification/` of the same commit):
+`env -i HOME=… PATH=/usr/local/bin:/usr/bin:/bin XDG_RUNTIME_DIR=… DBUS_SESSION_BUS_ADDRESS=… WORKDIR=… REPO_URL=file://<mirror> REPO_REF=add07b20847a559d207d0206b2d5bef9e69ab0da EXPECTED_COMMIT=add07b20847a559d207d0206b2d5bef9e69ab0da bash reproduce-clean.sh`
+
+| field | value |
+|---|---|
+| commit | `add07b20847a559d207d0206b2d5bef9e69ab0da` (branch `main`), tree `35e89159b8ff1e9b2623e28911f927a81edd18fd` |
+| `lean/` sha256(`git ls-tree -r HEAD`) | `b62556d97c8c169e5332735d6d13ccde2da2eab71ffbecb0b387011a1201cc13` |
+| `reproduce-clean.sh` / `Audit.lean` sha256 | `028775e17f151c8af65e9ad89a07f4d5fc7d0a233ac66a918a52c718312d07f7` / `52432a60442f591a30e79b1258204b9b100ea307138838a0191432b2f7e84ace` |
+| start / end (UTC), machine | 2026-12-04T17:30:14Z / 17:35:20Z (5 min 7 s); x86-64 Linux, 48 cores, systemd memory cap 32 GB |
+| toolchain | elan `v4.4.0` (tarball sha256 `0e8250aa…`), `leanprover/lean4:v4.37.0-rc1` (commit `0b77e129…`); binaries as in Part 3.2 (`nanoda_bin` `5c34d612…`, 0.4.31) |
+| `lake build` | `Build completed successfully (18335 jobs)`, 0 sorry warnings, 0 error lines, 22 P1Lean modules compiled, no Mathlib module rebuilt; tracked tree unchanged |
+| source scan | `0 hit(s) in code, 22 file(s) scanned` |
+| axioms (29 roots) | each `[propext, Classical.choice, Quot.sound]` (29/29) |
+| closure audit | all per-root checks 29/29; specification check 17/17; union closure 31,055 constants (542 from P1Lean); whole library: 22 modules, 841 declarations, `axiom declarations: []`, `declarations whose type or value uses sorryAx: []`, closure of all library declarations 40,908 constants with axioms `[Classical.choice, Quot.sound, propext]` and no `sorryAx` |
+| export | 185,485,950 bytes, sha256 `7c49a247c7e26693bdea178bfee78cbb967a2d3171f217d8cb47050eb74cc427` (identical to Part 0.1) |
+| nanoda (hard error on) | `Checked 31662 declarations with no errors`, exit status 0, all 29 printed back as theorems |
+| negative controls | all 4 rejected as required; nanoda: `unpermitted axiom "NegControl.bogus"` and `"sorryAx"`, exit 1 |
+| package checkouts | all 8 at their manifest revisions and clean (Part 3.1) |
+| timings | toolchain 1:08, Mathlib cache 1:27, build 0:40, audit 1:17 (5.9 GB), export 0:13 (7.1 GB), nanoda 0:03 |
+
+**Independent re-check.** A separate nanoda run with its own configuration (only `propext`,
+`Classical.choice`, `Quot.sound` permitted, unpermitted axioms a hard error) on a separately produced
+export of the same 29 roots (same sha256 `7c49a247…`) also reported `Checked 31662 declarations with no
+errors`, and rejected both control exports.
+
+**Unchanged first 15 declarations.** Against tag `preprint-v1.1` (`f005bcf5…`, same `lean/` tree as
+`preprint-v1`): the only change to an existing Lean file is five added imports in `P1Lean.lean`. Built
+at both commits, `#print`/`#check` of `P1.Spec.theoremD`, `P1.theoremD_final` and
+`amir_shapira_tyomkyn_question`, also with `pp.all`, are byte-identical; the nanoda statements of all
+15 roots equal those in `evidence-final/nanoda-pp.txt`, and their closure listings equal those in
+`evidence-final/closures.tar.gz`.
+
+**Paper and computations at the same commit.** `make -C paper` from a fresh clone: 0 errors, 0
+undefined references or citations, 0 overfull or underfull boxes; the rebuilt PDFs have the same text
+as the committed ones. `make -C paper computations`: every script reports ALL MATCH / ALL OK / ALL
+CHECKS PASSED, and Table 2 is reproduced.
 
 ## 0.1 Local clean-room run of the same Lean tree (not the final evidence)
 
@@ -97,9 +136,7 @@ with `pp.all`) are unchanged.
 
 # Part 1: final clean-room run (release tag `preprint-v1`)
 
-*To be filled by the final clean-room run. Command:*
-`WORKDIR=/var/tmp/aste-verify EXPECTED_COMMIT=1f1cfb81d971f5dccb86d6e9fe9dc5bf77306754 bash reproduce-clean.sh 2>&1 | tee /var/tmp/aste-verify.log`,
-*then copy `$WORKDIR/evidence/` to `verification/evidence-final/`.*
+*Recorded from the final clean-room run of tag `preprint-v1`; evidence in `verification/evidence-final/`.*
 
 | field | value |
 |---|---|
