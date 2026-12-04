@@ -209,16 +209,40 @@ theorem amir_shapira_tyomkyn_quantitative :
 The complement condition is written as membership in `powersetCard r \ H`, which is literally `P1.compl r H`.
 Transversals of disjoint parts are automatically r-sets, so this is the same as `∉ H`.
 
-## 7. Build
+## 7. Part (D-v2) of Theorem D: self-contained forms and a second statement
 
-`lake build` (full) completes successfully (18325 jobs). `P1Lean/AST.lean` and the two `Independent` copies compile
+Part (D-v2) of Theorem D and Corollary D′ were formalized after this audit, in `StatementsV2.lean`,
+`TheoremDv2.lean`, `FinalV2.lean`, `IndependentV2/Statement.lean` and `BridgeV2.lean`. No file audited above was
+changed. The same safeguards were applied:
+
+- **Self-contained statements.** `amir_shapira_tyomkyn_explicit_v2` (every witness order n satisfies
+  log₂ n < r·2^{r+5}(2f)^f · t^{r−1−1/(M+1)} (log₂ t)^{M/(M+1)} for every integer t ≥ 2 with
+  t·log₂ t ≥ 2^{M+1}) and `amir_shapira_tyomkyn_quantitative_v2` (every c < 1/(M+1): ∃ t₀ ∀ t ≥ t₀,
+  log₂ n < t^{r−1−c}) are stated with exactly the hypotheses of `amir_shapira_tyomkyn_quantitative` in §6
+  (r-uniform H on `Fin n`, no induced copy via `Fin f ↪ Fin n`, no K^{(r)}(t,…,t) in H or in
+  `powersetCard r \ H`), using only Lean core and Mathlib. The audit (`verification/Audit.lean`) confirms that their
+  statements reach no `P1Lean` constant.
+- **Second statement, proved equivalent.** `ASTv2Indep.TheoremDv2` / `TheoremDv2R` (`IndependentV2/Statement.lean`,
+  Mathlib only) model r-graphs as `Set (Finset V)` on any finite type, induced copies as injective functions,
+  and K^{(r)}(t,…,t) as a subgraph embedding of `Fin r × Fin t`. `P1.BridgeV2.witness_iff` proves that the
+  resulting witness notion equals `P1.RamseyWitness`, and `P1.BridgeV2.indep_iff_spec` /
+  `P1.BridgeV2.indepR_iff_specR` prove the two statements equivalent to `P1.Spec.theoremDv2_ramsey` /
+  `P1.Spec.theoremDv2_ramseyR`. Unlike A and B, this second statement was written in the same project, not in
+  isolation; it is a cross-check of the modelling choices, not an independent formalization in the sense of §1.
+
+`lake env lean P1Lean/BridgeV2.lean` prints 8 `#print axioms` lines, each reading
+`[propext, Classical.choice, Quot.sound]`.
+
+## 8. Build
+
+`lake build` (full) completes successfully (18335 jobs, with the modules of part (D-v2)). `P1Lean/AST.lean` and the two `Independent` copies compile
 with no warnings beyond the Mathlib "consider adding `module`" notices. There are no `declaration uses 'sorry'`
 warnings: `Statements.lean` contains only `Prop`-valued specifications, and the unproved Theorem B is recorded as
 definitions only, in `Supplementary/TheoremBStatement.lean`. The only other warnings are pre-existing linter and
-deprecation warnings in the frozen `Lemma61.lean`: unused section variables, unused `hF`/`hH`, and deprecated
+deprecation warnings in `Lemma61.lean`: unused section variables, unused `hF`/`hH`, and deprecated
 `dif_pos`, `if_true`/`if_false` and `push_neg`.
 
 `lake env lean P1Lean/AST.lean` prints the 23 `#print axioms` lines at the end of the file, each reading
 `[propext, Classical.choice, Quot.sound]`.
 
-Of the existing files, only `P1Lean.lean` was modified, to add the three imports.
+When the bridge was added, the only existing file modified was `P1Lean.lean`, to add the three imports; the files of part (D-v2) were later added in the same way (five imports).

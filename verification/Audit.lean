@@ -2,7 +2,8 @@
 Closure audit for the P1Lean formalization. It is NOT part of the library.
 Run it from the Lake project directory (lean/):   lake env lean ../verification/Audit.lean
 Optional environment variables:
-  AUDIT_DECLS  space-separated roots (default: the 15 main declarations listed in `defaultRoots`)
+  AUDIT_DECLS  space-separated roots (default: the 29 main declarations listed in `defaultRoots`:
+               the 15 of version 1.1 and the 14 of Theorem D, part (D-v2), and Corollary D′)
   AUDIT_OUT    directory for the closure listings (default: current directory)
 
 It imports the whole library (`import P1Lean`, which imports every module) and reports:
@@ -86,7 +87,15 @@ def defaultRoots : Array Name := #[
   ``P1.theorem1_final, ``P1.corollary2_final, ``P1.corollary3_final, ``P1.lemma61_final,
   ``P1.lemma61_count_final, ``P1.theoremD_final, ``P1.theoremD_ramsey_final,
   ``P1.theoremD_ramseyR_final, ``P1.theoremC_final, ``P1.theoremC_littleO_final,
-  ``P1.hb_le_final]
+  ``P1.hb_le_final,
+  -- Theorem D, part (D-v2), and Corollary D′ (StatementsV2/FinalV2/BridgeV2.lean)
+  ``P1.theoremDv2_final, ``P1.theoremDv2_ramsey_final, ``P1.theoremDv2_ramseyR_final,
+  ``P1.theoremDv2_power_final, ``P1.theoremDv2_power_nat_final,
+  ``P1.theoremDv2_power_ramseyR_final,
+  ``P1.BridgeV2.indep_iff_spec, ``P1.BridgeV2.indepR_iff_specR,
+  ``P1.BridgeV2.indep_theoremDv2, ``P1.BridgeV2.indep_theoremDv2R,
+  `amir_shapira_tyomkyn_explicit_v2, `amir_shapira_tyomkyn_quantitative_v2,
+  `saveC_lt_v2_range, ``P1.admissible_mono]
 
 /-- Roots: env var AUDIT_DECLS (space-separated full names) if set and non-empty, else the defaults. -/
 def getRoots : IO (Array Name) := do

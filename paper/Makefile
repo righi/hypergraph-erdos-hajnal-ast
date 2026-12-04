@@ -29,5 +29,6 @@ distclean:
 # Regenerate and check all numerical tables and claims (see ../computations/README.md).
 .PHONY: computations
 computations:
-	cd .. && for s in kst_table thresholds small_claims entropy_checks embedding_checks; do \
+	cd .. && for s in kst_table thresholds small_claims entropy_checks embedding_checks \
+	    table2_v2 barrier_constants r3_exponent_comparison; do \
 	  python3 computations/$$s.py || exit 1; done

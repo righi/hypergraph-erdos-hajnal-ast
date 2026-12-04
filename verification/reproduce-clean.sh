@@ -29,14 +29,17 @@
 #   WORKDIR         work directory (default /var/tmp/aste-verify); must be absent, empty, or a
 #                   previous run of this script (resume)
 #   REPO_URL        git URL (default https://github.com/righi/hypergraph-erdos-hajnal-ast.git)
-#   REPO_REF        tag/commit to check out (default: the release tag preprint-v1)
+#   REPO_REF        tag/commit to check out (default: the release tag preprint-v2)
 #   EXPECTED_COMMIT full commit hash that REPO_REF must resolve to. The default is the commit of
 #                   the release tag, filled in at release; empty means "not checked".
 #   LEAN_SUBDIR     Lake project directory inside the clone (default lean)
-#   EXPORT_MODULE   module that imports all EXPORT_DECLS (default P1Lean.AST)
+#   EXPORT_MODULE   module that imports all EXPORT_DECLS (default P1Lean, the library root)
 #   EXPORT_DECLS    space-separated top-level declarations to audit, export and check
-#                   (default: the 4 theorems of P1Lean/AST.lean + the 11 P1.*_final theorems of
-#                   P1Lean/Final.lean)
+#                   (default: 29 roots: the 4 theorems of P1Lean/AST.lean + the 11 P1.*_final
+#                   theorems of P1Lean/Final.lean, as in version 1.1, and the 14 roots of
+#                   Theorem D, part (D-v2), and Corollary D' (6 P1.theoremDv2*_final theorems of
+#                   P1Lean/FinalV2.lean, 4 P1.BridgeV2.* and 3 top-level theorems of
+#                   P1Lean/BridgeV2.lean, and P1.admissible_mono of P1Lean/TheoremDv2.lean))
 #   INDEP_A_ORIG, INDEP_B_ORIG  optional: original files of the two independent formalizations;
 #                   if set, step c diffs them against P1Lean/Independent/{A,B}.lean
 #   AUDIT_LEAN      the closure-audit script (default: Audit.lean next to this script)
@@ -61,12 +64,12 @@ SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 SCRIPT_PATH=$SCRIPT_DIR/$(basename "${BASH_SOURCE[0]}")
 WORKDIR=${WORKDIR:-/var/tmp/aste-verify}
 REPO_URL=${REPO_URL:-https://github.com/righi/hypergraph-erdos-hajnal-ast.git}
-REPO_REF=${REPO_REF:-preprint-v1}
-RELEASE_COMMIT=""                      # commit of tag preprint-v1: TO BE FILLED AT RELEASE
+REPO_REF=${REPO_REF:-preprint-v2}
+RELEASE_COMMIT=""                      # commit of tag preprint-v2: TO BE FILLED AT RELEASE
 EXPECTED_COMMIT=${EXPECTED_COMMIT-$RELEASE_COMMIT}
 LEAN_SUBDIR=${LEAN_SUBDIR:-lean}
-EXPORT_MODULE=${EXPORT_MODULE:-P1Lean.AST}
-EXPORT_DECLS=${EXPORT_DECLS:-"amir_shapira_tyomkyn_question amir_shapira_tyomkyn_quantitative ASTA_question ASTB_question P1.theorem1_final P1.corollary2_final P1.corollary3_final P1.lemma61_final P1.lemma61_count_final P1.theoremD_final P1.theoremD_ramsey_final P1.theoremD_ramseyR_final P1.theoremC_final P1.theoremC_littleO_final P1.hb_le_final"}
+EXPORT_MODULE=${EXPORT_MODULE:-P1Lean}
+EXPORT_DECLS=${EXPORT_DECLS:-"amir_shapira_tyomkyn_question amir_shapira_tyomkyn_quantitative ASTA_question ASTB_question P1.theorem1_final P1.corollary2_final P1.corollary3_final P1.lemma61_final P1.lemma61_count_final P1.theoremD_final P1.theoremD_ramsey_final P1.theoremD_ramseyR_final P1.theoremC_final P1.theoremC_littleO_final P1.hb_le_final P1.theoremDv2_final P1.theoremDv2_ramsey_final P1.theoremDv2_ramseyR_final P1.theoremDv2_power_final P1.theoremDv2_power_nat_final P1.theoremDv2_power_ramseyR_final P1.BridgeV2.indep_iff_spec P1.BridgeV2.indepR_iff_specR P1.BridgeV2.indep_theoremDv2 P1.BridgeV2.indep_theoremDv2R amir_shapira_tyomkyn_explicit_v2 amir_shapira_tyomkyn_quantitative_v2 saveC_lt_v2_range P1.admissible_mono"}
 AUDIT_LEAN=${AUDIT_LEAN:-$SCRIPT_DIR/Audit.lean}
 CAP_MEM=${CAP_MEM:-32G}
 CAPPER=${CAPPER:-systemd}

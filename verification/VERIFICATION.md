@@ -6,6 +6,8 @@ not: `REPRODUCE.md` §3.
 
 | run | commit (tag) | declarations | nanoda 0.4.31 | export sha256 | evidence |
 |---|---|---|---|---|---|
+| **preprint-v2, from GitHub** (Part 0) | *to be filled* (`preprint-v2`) | 29 | *to be filled* | *to be filled* | `evidence-v2/` (to be added) |
+| preprint-v2, local clean room (Part 0.1) | `521c88d` (same `lean/` and `verification/` trees as the release commit) | 29 | Checked 31662 declarations with no errors | `7c49a247…` | archived privately |
 | **Final** (Part 1) | *to be filled* (`preprint-v1`) | 15 | *to be filled* | *to be filled* | `evidence-final/` (to be added) |
 | C (Part 2.1) | `7feee30` (`preprint-2026-12-02`, this repository) | 15 | Checked 31344 declarations with no errors | `2e74e36d…` (identical to B) | `evidence-github/` |
 | B (Part 2.2) | `2ee1c9a` (development tag `p1-ast-toplevel-2026-12-02`) | 15 | Checked 31344 declarations with no errors | `2e74e36d…` | `evidence-ast/` |
@@ -19,37 +21,77 @@ Common to all runs: toolchain `leanprover/lean4:v4.37.0-rc1`, Mathlib
 `lean-toolchain`, identical package checkouts (Part 3.1) and identical toolchain binaries
 (Part 3.2).
 
+The 15 declarations of the earlier runs are the four theorems of `P1Lean/AST.lean` and the 11
+`P1.*_final` theorems of `Final.lean`. From `preprint-v2` on, the script checks 29: these 15 and
+the 14 of Theorem D, part (D-v2), and Corollary D′ (6 `P1.theoremDv2*_final` theorems of
+`FinalV2.lean`, `P1.BridgeV2.indep_iff_spec`, `indepR_iff_specR`, `indep_theoremDv2`,
+`indep_theoremDv2R`, `amir_shapira_tyomkyn_explicit_v2`, `amir_shapira_tyomkyn_quantitative_v2`,
+`saveC_lt_v2_range` and `P1.admissible_mono`). Parts 1–2 below describe the runs of the first 15
+declarations and the script as it was then.
+
 ## Checks performed by the current script
 
 `reproduce-clean.sh` with `Audit.lean`, in a fresh `WORKDIR` (fresh elan, toolchain, clone and
 Mathlib cache; every heavy command under `env -i`). Any failed check stops the run.
 
 1. **Pins.** The clone is at `EXPECTED_COMMIT`, has no `.lake`, and pins the toolchain and Mathlib above.
-2. **Build.** `lake build` (every module) and `lake build P1Lean.AST` succeed; **no**
+2. **Build.** `lake build` (every module) and `lake build $EXPORT_MODULE` (default `P1Lean`) succeed; **no**
    `declaration uses 'sorry'` warning anywhere; the tracked tree is unchanged.
 3. **Source scan.** Every `.lean` file under `lean/` (comments, docstrings and strings blanked
    out): no `sorry`, `admit`, `axiom`, `native_decide`, `ofReduceBool`, `ofReduceNat`,
    `trustCompiler`, `skipKernelTC`, `implemented_by`, `extern`, `unsafe` or `addDecl` token. No
    file is exempt.
-4. **`#print axioms`** of the 15 declarations: each exactly `[propext, Classical.choice, Quot.sound]`.
-5. **Closure audit** (`Audit.lean`, importing the whole library). For each of the 15 roots:
+4. **`#print axioms`** of the 29 declarations: each exactly `[propext, Classical.choice, Quot.sound]`.
+5. **Closure audit** (`Audit.lean`, importing the whole library). For each of the 29 roots:
    axioms exactly the three; no `sorryAx`, `ofReduce*`, `reduce*`, `trustCompiler`,
    `P1.Unproved.theoremB` or `P1.Unproved.betaB_spec`; no constant of `P1Lean.Supplementary`;
    0 partial and 0 unsafe constants; no module outside core, Mathlib (with its dependencies) and
-   P1Lean. **Specification check:** each of the 11 `P1.X_final` is a theorem whose declared type is
+   P1Lean. **Specification check:** each of the 17 `P1.X_final` is a theorem whose declared type is
    the constant `P1.Spec.X`, with the same universe parameters, and `P1.Spec.X` is a `def` of
-   type `Prop`. **Whole library** (all 17 `P1Lean*` modules, matched against the source tree): no
+   type `Prop`. **Whole library** (all 22 `P1Lean*` modules, matched against the source tree): no
    `axiom` declaration, no declaration whose type or value uses `sorryAx`, and the closure of all
    library declarations has no `sorryAx` and no other axiom than the three.
-6. **Export and nanoda.** `leanexport P1Lean.AST -- <the 15>`; nanoda with permitted axioms
+6. **Export and nanoda.** `leanexport P1Lean -- <the 29>`; nanoda with permitted axioms
    `propext`, `Classical.choice`, `Quot.sound` and **`unpermitted_axiom_hard_error: true`**: exit
-   status 0, `Checked N declarations with no errors`, all 15 printed back as theorems.
+   status 0, `Checked N declarations with no errors`, all 29 printed back as theorems.
 7. **Negative controls** on a scratch module outside the library (`axiom bogus : False`,
    `theorem uses_bogus : 1 = 2 := absurd bogus id`, `theorem uses_sorry : False := sorry`):
    the build check, the source scan, the closure audit/library scan and nanoda must each reject
    it. A control that passes fails the run.
 8. **Hashes** of the export, toolchain binaries, audit and control inputs, every tracked source
    file, oleans (informational) and package checkouts.
+
+---
+
+# Part 0: release `preprint-v2` (Theorem D, part (D-v2), and Corollary D′)
+
+*To be filled by the clean-room run from GitHub after the release tag is pushed. Command:*
+`WORKDIR=/var/tmp/aste-verify EXPECTED_COMMIT=<commit of preprint-v2> bash reproduce-clean.sh 2>&1 | tee /var/tmp/aste-verify.log`,
+*then copy `$WORKDIR/evidence/` to `verification/evidence-v2/`.*
+
+## 0.1 Local clean-room run of the same Lean tree (not the final evidence)
+
+On 2026-12-04 the current `reproduce-clean.sh` ran end to end with `REPO_URL` pointing to a local
+clone and `REPO_REF=EXPECTED_COMMIT=521c88d7bb9331174d8da533da96807cf68af40f`, whose `lean/` and
+`verification/` trees are identical to those of the release commit (later commits change only
+the paper, the computations, CITATION.cff and documentation). Fresh elan, toolchain and Mathlib
+cache, every heavy command under `env -i`, systemd memory cap 32 GB.
+
+| check | result |
+|---|---|
+| start / end (UTC) | 2026-12-04T17:21:48Z / 17:26:45Z (4 min 57 s) |
+| `lake build` | `Build completed successfully (18335 jobs)`, 0 sorry warnings, 0 error lines, 22 P1Lean modules compiled, no Mathlib module rebuilt |
+| source scan | `0 hit(s) in code, 22 file(s) scanned` |
+| axioms (29 roots) | each `[propext, Classical.choice, Quot.sound]` (29/29) |
+| closure audit | all per-root checks 29/29; specification check 17/17; union closure 31,055 constants (542 from P1Lean); whole library: 22 modules, 841 declarations, `axiom declarations: []`, `declarations whose type or value uses sorryAx: []`, closure of all library declarations 40,908 constants with axioms `[Classical.choice, Quot.sound, propext]` and no `sorryAx` |
+| export | sha256 `7c49a247c7e26693bdea178bfee78cbb967a2d3171f217d8cb47050eb74cc427` |
+| nanoda (hard error on) | `Checked 31662 declarations with no errors`, exit status 0, all 29 printed back as theorems |
+| negative controls | all rejected as required; nanoda: `unpermitted axiom "NegControl.bogus"` and `"sorryAx"`, exit 1 |
+
+**Unchanged first 15 declarations.** Adding part (D-v2) changed no existing Lean file except the
+import list `P1Lean.lean`. The per-root closure listings of the 15 declarations of Part 1 are
+byte-identical to those in `evidence-final/closures.tar.gz`, and their statements (`#check`, also
+with `pp.all`) are unchanged.
 
 ---
 
@@ -434,7 +476,8 @@ every work tree is clean.
 | `VERIFICATION.md` | this record |
 | `reproduce-clean.sh` | clean-room script (current version) |
 | `Audit.lean` | closure audit, specification check, whole-library scan, control command (current version) |
-| `evidence-final/` | final run (Part 1); *to be added* |
+| `evidence-v2/` | run of release `preprint-v2` from GitHub (Part 0); *to be added* |
+| `evidence-final/` | final run of `preprint-v1` (Part 1) |
 | `evidence-github/` | run C: `summary.txt` (key lines and timings table), `hashes.txt` |
 | `evidence-ast/` | run B, listed below |
 
