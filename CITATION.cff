@@ -9,4 +9,19 @@ authors:
 date-released: 2026-12-04
 version: "preprint-v2"
 doi: "10.5281/zenodo.24770062"
-license: "CC-BY-4.0 AND Apache-2.0"
+repository-code: "https://github.com/righi/hypergraph-erdos-hajnal-ast"
+# Paper, supplementary note and documentation: CC-BY-4.0. Lean code and scripts: Apache-2.0 (see LICENSE.md).
+license:
+  - "CC-BY-4.0"
+  - "Apache-2.0"
+keywords:
+  - "hypergraphs"
+  - "Erdős–Hajnal"
+  - "induced Ramsey"
+  - "blow-up lemma"
+  - "entropy"
+  - "complete partite hypergraphs"
+  - "Amir–Shapira–Tyomkyn"
+  - "Lean 4"
+  - "formal verification"
+  - "AI-assisted mathematics"
