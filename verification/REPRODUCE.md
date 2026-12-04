@@ -221,9 +221,9 @@ The recorded runs and their results are listed in `VERIFICATION.md`. Earlier run
 development tags used earlier versions of the script (with the Lake project at the repository
 root); they are archived privately and available on request.
 
-## Notes for runs before the public release
+## Notes
 
-- **Before the tag existed.** The pre-release runs set `REPO_REF` to a commit, because the default tag `preprint-v2` did not yet exist. The tag now exists, so the default works.
-- **Private repository.** While the repository is private, the default `https` `REPO_URL` cannot be cloned inside the script's `env -i` step. Make a `git clone --mirror` first and pass `REPO_URL=file://<mirror>`.
+- **Default settings.** The repository is public, so the defaults work as they are: `REPO_URL` is the GitHub https URL and `REPO_REF` is the tag `preprint-v2`. Add `EXPECTED_COMMIT=642e108b5c4fc044656cd40c0cc96f04aa746b89` (the commit of the tag) if you want the commit pinned as well.
+- **Runs recorded before the public release.** These set `REPO_REF` to a commit, because the tag did not yet exist. The repository was still private, so they cloned from a local `git clone --mirror` passed as `REPO_URL=file://<mirror>`. An offline run can do the same.
 - **Outer `env -i` with a systemd memory cap.** If you start the script itself under `env -i` and use the systemd memory cap, pass through `XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS`.
 - **Evidence paths.** `$WORKDIR/evidence/` contains absolute paths; commit `$WORKDIR/evidence-sanitized/` instead (written by step s; earlier versions of the script lacked it, and `evidence-final/` and `evidence-v2-prerelease/` were sanitized by hand in the same way).
