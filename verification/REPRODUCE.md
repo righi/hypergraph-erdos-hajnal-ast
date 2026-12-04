@@ -23,7 +23,7 @@ is selected by `lean/lean-toolchain`.
 git clone https://github.com/righi/hypergraph-erdos-hajnal-ast.git
 cd hypergraph-erdos-hajnal-ast/lean
 lake exe cache get              # Mathlib build cache (about 9,100 files)
-lake build                      # ~18k jobs; only the 17 P1Lean modules are compiled
+lake build                      # ~18k jobs; only the 22 P1Lean modules are compiled
 lake env lean P1Lean/AST.lean   # prints the #print axioms lines
 ```
 
@@ -35,9 +35,11 @@ Expected:
   the top-level theorems `amir_shapira_tyomkyn_question` and `amir_shapira_tyomkyn_quantitative`,
   the `ASTA_*`/`ASTB_*` theorems and the bridge lemmas. Every line ends with
   `depends on axioms: [propext, Classical.choice, Quot.sound]`.
-- `lake env lean P1Lean/Final.lean` prints 11 such lines, one per `P1.*_final` theorem.
-- From `lean/`, `lake env lean ../verification/Audit.lean` runs the closure audit (§3), about one
-  minute and 7.5 GB of memory.
+- `lake env lean P1Lean/Final.lean` prints 11 such lines, one per `P1.*_final` theorem;
+  `lake env lean P1Lean/FinalV2.lean` prints 6 (Theorem D, part (D-v2), and Corollary D′), and
+  `lake env lean P1Lean/BridgeV2.lean` prints 8.
+- From `lean/`, `lake env lean ../verification/Audit.lean` runs the closure audit (§3) of the 29
+  main declarations, about one minute and 7.5 GB of memory.
 
 ## 2. Clean-room check
 
@@ -64,17 +66,27 @@ WORKDIR=/var/tmp/aste-verify bash reproduce-clean.sh 2>&1 | tee /var/tmp/aste-ve
 
 Defaults:
 - `REPO_URL=https://github.com/righi/hypergraph-erdos-hajnal-ast.git`
-- `REPO_REF=preprint-v1` (the release tag)
-- `EXPECTED_COMMIT`: the commit of `preprint-v1`, filled into the script at release
-  (`RELEASE_COMMIT`). For `preprint-v1` this is `1f1cfb81d971f5dccb86d6e9fe9dc5bf77306754`; pass it as `EXPECTED_COMMIT=1f1cfb81d971f5dccb86d6e9fe9dc5bf77306754`. The script then stops if the tag resolves to another commit. Until it is
+- `REPO_REF=preprint-v2` (the release tag)
+- `EXPECTED_COMMIT`: the commit of `preprint-v2`, filled into the script at release
+  (`RELEASE_COMMIT`). The script then stops if the tag resolves to another commit. Until it is
   filled in, the commit is recorded but not checked; to pin it yourself, pass the full hash, e.g.
-  `EXPECTED_COMMIT=$(git rev-parse preprint-v1) WORKDIR=/var/tmp/aste-verify bash reproduce-clean.sh`.
-- `LEAN_SUBDIR=lean`, `EXPORT_MODULE=P1Lean.AST`, and `EXPORT_DECLS` = the 15 main declarations:
+  `EXPECTED_COMMIT=$(git rev-parse preprint-v2) WORKDIR=/var/tmp/aste-verify bash reproduce-clean.sh`.
+  (The earlier tag `preprint-v1` = `1f1cfb81d971f5dccb86d6e9fe9dc5bf77306754` has only the first 15 declarations; to
+  check it, use the version of this script in that tag.)
+- `LEAN_SUBDIR=lean`, `EXPORT_MODULE=P1Lean` (the library root), and `EXPORT_DECLS` = the 29 main
+  declarations:
   - `amir_shapira_tyomkyn_question`, `amir_shapira_tyomkyn_quantitative` (self-contained statements)
   - `ASTA_question`, `ASTB_question` (the two independent formalizations of the question, proved)
   - `P1.theorem1_final`, `P1.corollary2_final`, `P1.corollary3_final`, `P1.lemma61_final`,
     `P1.lemma61_count_final`, `P1.theoremD_final`, `P1.theoremD_ramsey_final`,
     `P1.theoremD_ramseyR_final`, `P1.theoremC_final`, `P1.theoremC_littleO_final`, `P1.hb_le_final`
+  - Theorem D, part (D-v2), and Corollary D′: `P1.theoremDv2_final`, `P1.theoremDv2_ramsey_final`,
+    `P1.theoremDv2_ramseyR_final`, `P1.theoremDv2_power_final`, `P1.theoremDv2_power_nat_final`,
+    `P1.theoremDv2_power_ramseyR_final`
+  - the second statement of (D-v2) and its equivalence: `P1.BridgeV2.indep_iff_spec`,
+    `P1.BridgeV2.indepR_iff_specR`, `P1.BridgeV2.indep_theoremDv2`, `P1.BridgeV2.indep_theoremDv2R`
+  - `amir_shapira_tyomkyn_explicit_v2`, `amir_shapira_tyomkyn_quantitative_v2` (self-contained
+    statements of (D-v2) and Corollary D′), `saveC_lt_v2_range`, `P1.admissible_mono`
 
 Other settings:
 - To check another branch or commit: `REPO_REF=main` (or a commit hash), with `EXPECTED_COMMIT`
@@ -86,8 +98,8 @@ Other settings:
 - `SLOTS` (concurrent `lean` compilations, default 12), `NANODA_THREADS` (default 16).
 - `INDEP_A_ORIG`, `INDEP_B_ORIG`: if you have the original `AST/Question.lean` files of the two
   independent formalizations, step c diffs them against `P1Lean/Independent/{A,B}.lean`.
-- To check an additional theorem, add it to `EXPORT_DECLS` and set `EXPORT_MODULE` to a module
-  that imports all declarations (e.g. `P1Lean`). The axiom check, closure audit, export, nanoda's
+- To check an additional theorem, add it to `EXPORT_DECLS` (`EXPORT_MODULE` must be a module that
+  imports all declarations; the default `P1Lean` imports every module). The axiom check, closure audit, export, nanoda's
   `pp_declars` and the summary all use this list.
 
 `WORKDIR` must be absent, empty, or a previous run of the script. The script resumes: each step
@@ -167,7 +179,8 @@ and runs each check on it. **Each control must be rejected; a control that passe
   counts per package and module, and the P1Lean constants its *statement* depends on. Further:
   - **Specification check.** Each `P1.X_final` is a theorem whose declared type is literally the
     constant `P1.Spec.X` (same universe parameters), and `P1.Spec.X` is a `def` of type `Prop`.
-    So the kernel-checked type is the specification in `Statements.lean`, not a restatement.
+    So the kernel-checked type is the specification in `Statements.lean` or `StatementsV2.lean`,
+    not a restatement.
   - **Whole-library scan.** Every declaration of every `P1Lean*` module, including the
     statement-only `Supplementary/TheoremBStatement.lean`: no `axiom` declaration, no
     declaration whose type or value mentions `sorryAx`, and the closure of all of them contains
@@ -178,11 +191,15 @@ and runs each check on it. **Each control must be rejected; a control that passe
   unpermitted axiom is a hard error; see control 4), and prints the statements back from the
   export. *Trusts* the exporter (`leanexport`).
 - **What none of this establishes.** That the definitions say what the paper means:
-  - `Defs.lean` and `Statements.lean`: the human-reviewed mapping is in `lean/P1Lean/STATEMENTS.md`.
+  - `Defs.lean`, `Statements.lean` and `StatementsV2.lean`: the mapping is documented in
+    `lean/P1Lean/STATEMENTS.md`.
   - The `ASTA`/`ASTB` formalizations: reading notes in `docs/independent/` and the comparison
     in `lean/P1Lean/AST_AUDIT.md`.
 
-  The two `amir_shapira_tyomkyn_*` statements use only Mathlib notions; read them in
+  - The second statement of (D-v2), `ASTv2Indep.TheoremDv2` (`IndependentV2/Statement.lean`), is
+    proved equivalent to the specification; the comparison is in `STATEMENTS.md` and `AST_AUDIT.md` §7.
+
+  The four `amir_shapira_tyomkyn_*` statements use only Mathlib notions; read them in
   `nanoda-pp.txt` of the evidence.
 
 ## 4. Earlier runs

@@ -40,7 +40,10 @@ overfull or underfull boxes.
 ## Computations
 
 Every numerical table and computational claim in the main paper is regenerated
-by a script in `../computations/`; see `../computations/README.md`.
+by a script in `../computations/`; see `../computations/README.md`. `make computations`
+runs all eight scripts, including `table2_v2.py` (Table 2, both parts of Theorem D),
+`barrier_constants.py` (Section 7) and `r3_exponent_comparison.py` (the r = 3 comparison
+with Conlon–Fox–Sudakov in Section 1.2).
 
 ## Citation check (2 December 2026)
 

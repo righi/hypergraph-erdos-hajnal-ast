@@ -1,10 +1,15 @@
-# P1Lean: formal statements vs. proof-v3.md
+# P1Lean: formal statements vs. the paper
 
-Source: `attempts/P1/proof-v3.md` (draft v3, 2026-12-02).
+Source: the formalization was written from a development draft of the paper (draft v3, 2 December 2026). Section
+numbers (§) in the tables below refer to that draft; result names (Theorem 1, Corollaries 2–3, Lemma 6.1, Theorems
+B, C and D, Corollary D′) and the formulas agree with the paper `paper/entropy-defect-blowup-AST.tex`. Theorem D,
+part (D-v2), and Corollary D′ are documented in the section "Theorem D, part (D-v2), and Corollary D′" below,
+with the paper's numbering.
 Files: `P1Lean/Defs.lean` (definitions plus sanity `example`s), `P1Lean/Statements.lean` (11 statements, as
 `Prop`-valued specifications `P1.Spec.*`, all proved in `Final.lean`) and
 `P1Lean/Supplementary/TheoremBStatement.lean` (the 2 statements of the supplementary Theorem B, as `Prop`-valued
-definitions `P1.Unproved.*`, **not proved**). There is no `sorry` anywhere in the library.
+definitions `P1.Unproved.*`, **not proved**), and `P1Lean/StatementsV2.lean` (6 statements of Theorem D, part
+(D-v2), and Corollary D′, all proved in `FinalV2.lean`). There is no `sorry` anywhere in the library.
 Everything lives in namespace `P1`.
 
 **Mechanism.** A specification is a definition `def Spec.X : Prop := ∀ (binders), conclusion` whose binders,
@@ -77,6 +82,49 @@ Every row except the two `Unproved.*` rows is proved by the `*_final` theorem of
 
 Not formalised: Theorem B′ (non-partite reformulation; not used downstream), and the intermediate results of §2 and Lemma 3.1 (proof internals, not main statements).
 
+## Theorem D, part (D-v2), and Corollary D′ (`StatementsV2.lean`, `FinalV2.lean`)
+
+Notation as in the paper: M = C(f,r) (`f.choose r`), K = r·2^{r+5}·(2f)^f, T(t) = t^{r−1−1/(M+1)}·(log₂ t)^{M/(M+1)};
+an integer t is *admissible* if t ≥ 2 and t·log₂ t ≥ 2^{M+1}. Logarithms are `Real.logb 2`; t^{r−1−1/(M+1)},
+(log₂ t)^{M/(M+1)} and t^{r−1−c} are `Real.rpow`; 2^{M+1} and (2f)^f are monoid powers. The definitions
+`RamseyWitness`, `ramseyR`, `ContainsK`, `HasInducedCopy`, `compl` and `IsUniform` are the ones of `Defs.lean`
+above, unchanged. Each `Spec.X` is proved by `X_final` in `FinalV2.lean`.
+
+| Lean | Paper | Hypotheses, exactly as formalised | Deviations, and why they are harmless |
+|---|---|---|---|
+| `thrXv2 r f c` | x₀(F,c) of Corollary D′ | x₀ = (2/δ)·[log₂ K + (M/(M+1))·max(0, log₂(2M/(e·δ·(M+1)·ln 2)))], δ = 1/(M+1) − c | literal |
+| `Spec.theoremDv2` | **Theorem D, part (D-v2)**, main part | r ≥ 2, f ≥ r, F r-uniform on Fin f, t admissible, `K·T(t) ≤ log₂ n`, H r-uniform on Fin n, induced-F-free ⟹ `ContainsK r t H ∨ ContainsK r t (compl r H)` | Vertex set `Fin n` (WLOG), as for (D-v1). |
+| `Spec.theoremDv2_ramsey` | (D-v2), consequence: every witness size n has log n < K·T(t) | same r, f, F, t; `RamseyWitness r F t n → log₂ n < K·T(t)` | Upper bound on every witness size, as for (D-v1); equivalent to log R < K·T(t) and implies finiteness. |
+| `Spec.theoremDv2_ramseyR` | (D-v2): R_{r,F}(t) finite and log R_{r,F}(t) < K·T(t) | same; `BddAbove {n \| witness} ∧ log₂ (ramseyR r F t) < K·T(t)` | `BddAbove` included, so `ramseyR` is the true maximum. |
+| `Spec.theoremDv2_power` | **Corollary D′** with t₀(F,c) = max(2^{x₀}, t₁) | c < 1/(M+1), t admissible, `2^{x₀} ≤ t`; `RamseyWitness r F t n → log₂ n < t^{r−1−c}` | "t admissible and t ≥ 2^{x₀}" is exactly t ≥ t₀(F,c), because admissibility is upward closed (`P1.admissible_mono`, proved). |
+| `Spec.theoremDv2_power_nat` | Corollary D′, single integer threshold | c < 1/(M+1), `max ⌈2^{x₀}⌉ (2^{M+1}) ≤ t` | **Weaker** than the paper: 2^{M+1} (which is admissible) replaces the least admissible t₁. Only this form states an integer threshold. |
+| `Spec.theoremDv2_power_ramseyR` | Corollary D′, `∃ t₀` form (shape of (D-v1)'s `theoremD_ramsey`) | c < 1/(M+1); ∃ t₀ ∀ t ≥ t₀: `BddAbove` ∧ `log₂ (ramseyR r F t) < t^{r−1−c}` | States only existence of t₀; the proof uses the integer threshold above as the witness. |
+
+Corollary D′ uses t^{r−1−c}, as in the paper; part (D-v1) uses (t+1)^{r−1−c}. `saveC_lt_v2_range` (in
+`BridgeV2.lean`) proves that the saving c = (r−1)/(4M(r−1)+1) of (D-v1) is less than 1/(M+1).
+
+**Self-contained forms** (`BridgeV2.lean`). `amir_shapira_tyomkyn_explicit_v2` (the bound of (D-v2)) and
+`amir_shapira_tyomkyn_quantitative_v2` (Corollary D′, `∃ t₀` form) are stated, like `amir_shapira_tyomkyn_question`,
+using only Lean core and Mathlib notions: an injective embedding `Fin f ↪ Fin n` for induced copies, pairwise
+disjoint parts of size t with every transversal r-set an edge for K^{(r)}(t,…,t), and the complement taken in
+`powersetCard r univ`.
+
+**Second statement and equivalence** (`IndependentV2/Statement.lean`, `BridgeV2.lean`). `ASTv2Indep.TheoremDv2`
+and `ASTv2Indep.TheoremDv2R` restate (D-v2) in Mathlib-only terms with deliberately different modelling choices:
+r-graphs are `Set (Finset V)` on **any** finite type V with |V| = n; induced copies are injective functions
+`Fin f → V` with images by `Finset.image`; "contains K^{(r)}(t,…,t)" is a subgraph embedding
+`φ : Fin r × Fin t → V` with every transversal an edge; R is the `sSup` of witness orders. `witness_iff` proves
+that this witness notion coincides with `P1.RamseyWitness`, and `indep_iff_spec` / `indepR_iff_specR` prove
+`ASTv2Indep.TheoremDv2 ↔ P1.Spec.theoremDv2_ramsey` and `ASTv2Indep.TheoremDv2R ↔ P1.Spec.theoremDv2_ramseyR`.
+Sanity examples in that file show the definitions are not vacuous.
+
+**Why the (D-v2) statements are not vacuous.** t = 2^{M+1} is admissible, so admissible t exist for every (r,f);
+the witness set is nonempty (sanity check 7); and the conclusion `ContainsK r t _` with t ≥ 2 is non-trivial
+(sanity check 4). In `Spec.theoremDv2` the hypothesis `K·T(t) ≤ log₂ n` is satisfiable by taking n large.
+
+**Not formalised:** Proposition 7.3 of the paper (the limit of the parameter optimisation, for this proof route
+only) and the variant constant in Remark 7.2. Both are proved on paper only.
+
 ## Deviations summary
 
 - **Tuples vs. sets.** Simplices and G are sets of tuples `Fin k → α`, as in §1 ("transversal k-tuples are identified with k-sets"). The hypergraph side (H, F, `ContainsK`) uses genuine sets. The bridge in `IsDense` is `univ.image v ∈ H`, exactly the paper's "{v_1,…,v_k} ∈ H". With disjoint classes, the tuple ↦ set map is injective on V_1×⋯×V_k, which sanity check 6 exercises.
@@ -97,7 +145,8 @@ Not formalised: Theorem B′ (non-partite reformulation; not used downstream), a
 
 ## Build status
 
-`lake build`: **Build completed successfully (18325 jobs).** There are 0 `declaration uses 'sorry'` warnings, and no
+`lake build`: **Build completed successfully (18335 jobs).** There are 0 `declaration uses 'sorry'` warnings, and no
 file uses `sorry`. The remaining diagnostics are Mathlib's "consider adding `module`" import notices,
-pre-existing linter and deprecation warnings in `Lemma61.lean`, and the `#print axioms` output of `Final.lean` and
-`AST.lean`. Each of the 11 `*_final` theorems depends only on `[propext, Classical.choice, Quot.sound]`.
+pre-existing linter and deprecation warnings in `Lemma61.lean`, and the `#print axioms` output of `Final.lean`,
+`AST.lean`, `FinalV2.lean` and `BridgeV2.lean`. Each of the 17 `*_final` theorems (11 in `Final.lean`, 6 in
+`FinalV2.lean`) depends only on `[propext, Classical.choice, Quot.sound]`.
