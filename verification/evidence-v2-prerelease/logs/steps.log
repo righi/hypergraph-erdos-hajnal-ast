@@ -1,0 +1,19 @@
+[2026-12-04T17:30:14Z] WORKDIR=$WORKDIR REPO_URL=file://$MIRROR (local mirror of https://github.com/righi/hypergraph-erdos-hajnal-ast.git, cloned immediately before the run) REPO_REF=add07b20847a559d207d0206b2d5bef9e69ab0da EXPECTED_COMMIT=add07b20847a559d207d0206b2d5bef9e69ab0da LEAN_SUBDIR=lean EXPORT_MODULE=P1Lean CAP_MEM=32G CAPPER=systemd SLOTS=12
+[2026-12-04T17:30:14Z] EXPORT_DECLS=amir_shapira_tyomkyn_question amir_shapira_tyomkyn_quantitative ASTA_question ASTB_question P1.theorem1_final P1.corollary2_final P1.corollary3_final P1.lemma61_final P1.lemma61_count_final P1.theoremD_final P1.theoremD_ramsey_final P1.theoremD_ramseyR_final P1.theoremC_final P1.theoremC_littleO_final P1.hb_le_final P1.theoremDv2_final P1.theoremDv2_ramsey_final P1.theoremDv2_ramseyR_final P1.theoremDv2_power_final P1.theoremDv2_power_nat_final P1.theoremDv2_power_ramseyR_final P1.BridgeV2.indep_iff_spec P1.BridgeV2.indepR_iff_specR P1.BridgeV2.indep_theoremDv2 P1.BridgeV2.indep_theoremDv2R amir_shapira_tyomkyn_explicit_v2 amir_shapira_tyomkyn_quantitative_v2 saveC_lt_v2_range P1.admissible_mono
+[2026-12-04T17:30:14Z] start 0 (s0_clone)
+[2026-12-04T17:30:14Z] done  0 (s0_clone) in 0 s
+[2026-12-04T17:30:14Z] start a (sa_toolchain)
+[2026-12-04T17:31:24Z] done  a (sa_toolchain) in 70 s
+[2026-12-04T17:31:24Z] start b (sb_build)
+[2026-12-04T17:33:36Z] done  b (sb_build) in 132 s
+[2026-12-04T17:33:36Z] start c (sc_scan)
+[2026-12-04T17:33:36Z] done  c (sc_scan) in 0 s
+[2026-12-04T17:33:36Z] start d (sd_audit)
+[2026-12-04T17:34:56Z] done  d (sd_audit) in 80 s
+[2026-12-04T17:34:56Z] start e (se_export_nanoda)
+[2026-12-04T17:35:11Z] done  e (se_export_nanoda) in 15 s
+[2026-12-04T17:35:11Z] start n (sn_controls)
+[2026-12-04T17:35:18Z] done  n (sn_controls) in 7 s
+[2026-12-04T17:35:18Z] start h (sh_hashes)
+[2026-12-04T17:35:19Z] done  h (sh_hashes) in 1 s
+[2026-12-04T17:35:19Z] start s (ss_summary)

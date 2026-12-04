@@ -1,0 +1,19 @@
+Pre-release clean-room evidence for preprint-v2 (sanitized)
+
+Run       : reproduce-clean.sh of commit add07b20847a559d207d0206b2d5bef9e69ab0da
+            (script sha256 028775e17f151c8af65e9ad89a07f4d5fc7d0a233ac66a918a52c718312d07f7,
+            the version before the lean/-tree pinning), 2026-12-04 17:30-17:35 UTC.
+Source    : REPO_URL = a local mirror (git clone --mirror) of
+            https://github.com/righi/hypergraph-erdos-hajnal-ast.git made immediately before the
+            run (the repository was private), REPO_REF = EXPECTED_COMMIT = add07b2...
+Content   : lean/ git tree ef791a7b6dd89c6f85141b017da4a8205bfd2315, the same tree as the
+            release tag preprint-v2 (checked by the script's EXPECTED_LEAN_TREE default).
+Result    : exit 0; 29/29 roots axioms exactly [propext, Classical.choice, Quot.sound];
+            export sha256 7c49a247c7e26693bdea178bfee78cbb967a2d3171f217d8cb47050eb74cc427;
+            nanoda "Checked 31662 declarations with no errors"; all negative controls rejected.
+Sanitized : the absolute work directory is written $WORKDIR, the mirror URL file://$MIRROR, the
+            script path <copy-of-this-repo-at-add07b2>/verification/reproduce-clean.sh. Hashes
+            listed in hashes.txt are of the original (unsanitized) generated files. Nothing else
+            was changed; closures.tar.gz is byte-identical to the run's output.
+Status    : superseded by verification/evidence-v2/, the run of the tag preprint-v2 from GitHub
+            after release (added in a later commit; the tag stays on the source commit).

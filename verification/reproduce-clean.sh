@@ -10,7 +10,9 @@
 #
 # Steps (each leaves a stamp in $WORKDIR/stamps; re-running resumes after the last completed
 # step; delete a stamp, and those after it, to redo a step):
-#   0  clone REPO_URL, check out REPO_REF, verify it is EXPECTED_COMMIT (if set), check pins
+#   0  clone REPO_URL, check out REPO_REF (default: the annotated release tag preprint-v2),
+#      record the tag object and commit, verify that the git tree of LEAN_SUBDIR/ is
+#      EXPECTED_LEAN_TREE and (if set) that the commit is EXPECTED_COMMIT, check pins
 #   a  fresh ELAN_HOME, install the pinned toolchain (throttled view: lean = flock semaphore)
 #   b  `lake exe cache get`, `lake build`, `lake build $EXPORT_MODULE`; fails on ANY
 #      `declaration uses 'sorry'` warning and on any change to the tracked tree
@@ -23,15 +25,23 @@
 #      using it, a theorem proved by `sorry`): the build, source-scan, audit and nanoda checks
 #      must each REJECT it; a control that passes is a failure
 #   h  sha256 of export, binaries, source tree, audit inputs; pinned package revisions
-#   s  summary, timings table, and the evidence directory $WORKDIR/evidence
+#   s  summary, timings table, the evidence directory $WORKDIR/evidence, and a sanitized copy
+#      $WORKDIR/evidence-sanitized (WORKDIR and script paths replaced by placeholders) to archive
 #
 # Parameters (environment variables):
 #   WORKDIR         work directory (default /var/tmp/aste-verify); must be absent, empty, or a
 #                   previous run of this script (resume)
 #   REPO_URL        git URL (default https://github.com/righi/hypergraph-erdos-hajnal-ast.git)
-#   REPO_REF        tag/commit to check out (default: the release tag preprint-v2)
-#   EXPECTED_COMMIT full commit hash that REPO_REF must resolve to. The default is the commit of
-#                   the release tag, filled in at release; empty means "not checked".
+#   REPO_REF        tag/commit to check out (default: the annotated release tag preprint-v2)
+#   EXPECTED_LEAN_TREE  git tree hash of LEAN_SUBDIR/ at REPO_REF (`git rev-parse <ref>:lean`).
+#                   It pins the verified content independently of any commit hash, so it can be
+#                   recorded in the repository itself. Default: the frozen lean/ tree of
+#                   preprint-v2, ef791a7b6dd89c6f85141b017da4a8205bfd2315. The run stops if the
+#                   tree differs. Set it to the empty string to record the tree without checking.
+#   EXPECTED_COMMIT optional full commit hash that REPO_REF must resolve to; empty (default)
+#                   means "recorded but not checked". No commit hash of the release is stored in
+#                   the repository (it would change the commit); it is published by the tag and
+#                   recorded in the archive MANIFEST and the post-release verification record.
 #   LEAN_SUBDIR     Lake project directory inside the clone (default lean)
 #   EXPORT_MODULE   module that imports all EXPORT_DECLS (default P1Lean, the library root)
 #   EXPORT_DECLS    space-separated top-level declarations to audit, export and check
@@ -65,8 +75,9 @@ SCRIPT_PATH=$SCRIPT_DIR/$(basename "${BASH_SOURCE[0]}")
 WORKDIR=${WORKDIR:-/var/tmp/aste-verify}
 REPO_URL=${REPO_URL:-https://github.com/righi/hypergraph-erdos-hajnal-ast.git}
 REPO_REF=${REPO_REF:-preprint-v2}
-RELEASE_COMMIT=""                      # commit of tag preprint-v2: TO BE FILLED AT RELEASE
-EXPECTED_COMMIT=${EXPECTED_COMMIT-$RELEASE_COMMIT}
+LEAN_TREE_V2=ef791a7b6dd89c6f85141b017da4a8205bfd2315   # git tree of lean/ in preprint-v2 (frozen)
+EXPECTED_LEAN_TREE=${EXPECTED_LEAN_TREE-$LEAN_TREE_V2}
+EXPECTED_COMMIT=${EXPECTED_COMMIT-}
 LEAN_SUBDIR=${LEAN_SUBDIR:-lean}
 EXPORT_MODULE=${EXPORT_MODULE:-P1Lean}
 EXPORT_DECLS=${EXPORT_DECLS:-"amir_shapira_tyomkyn_question amir_shapira_tyomkyn_quantitative ASTA_question ASTB_question P1.theorem1_final P1.corollary2_final P1.corollary3_final P1.lemma61_final P1.lemma61_count_final P1.theoremD_final P1.theoremD_ramsey_final P1.theoremD_ramseyR_final P1.theoremC_final P1.theoremC_littleO_final P1.hb_le_final P1.theoremDv2_final P1.theoremDv2_ramsey_final P1.theoremDv2_ramseyR_final P1.theoremDv2_power_final P1.theoremDv2_power_nat_final P1.theoremDv2_power_ramseyR_final P1.BridgeV2.indep_iff_spec P1.BridgeV2.indepR_iff_specR P1.BridgeV2.indep_theoremDv2 P1.BridgeV2.indep_theoremDv2R amir_shapira_tyomkyn_explicit_v2 amir_shapira_tyomkyn_quantitative_v2 saveC_lt_v2_range P1.admissible_mono"}
@@ -213,6 +224,30 @@ s0_clone() {
   git -C "$CLONE" checkout -q --detach "$REPO_REF"
   local head; head=$(git -C "$CLONE" rev-parse HEAD)
   echo "$head" | tee "$OUT/commit.txt"
+  local lt; lt=$(git -C "$CLONE" rev-parse "HEAD:$LEAN_SUBDIR")
+  {
+    echo "ref $REPO_REF"
+    if git -C "$CLONE" rev-parse -q --verify "refs/tags/$REPO_REF" >/dev/null; then
+      local tobj ttype; tobj=$(git -C "$CLONE" rev-parse "refs/tags/$REPO_REF")
+      ttype=$(git -C "$CLONE" cat-file -t "$tobj")
+      echo "tag $REPO_REF  object $tobj  type $ttype"
+      if [ "$ttype" = tag ]; then
+        git -C "$CLONE" cat-file tag "$tobj" | sed '/^$/q' | grep -E '^(object|type|tag|tagger) ' || true
+      fi
+    else
+      echo "ref is not a tag"
+    fi
+    echo "commit $head"
+    echo "lean tree $lt  (EXPECTED_LEAN_TREE ${EXPECTED_LEAN_TREE:-<not set>})"
+    echo "root tree $(git -C "$CLONE" rev-parse 'HEAD^{tree}')"
+    echo "git describe $(git -C "$CLONE" describe --tags --always HEAD)"
+  } | tee "$OUT/ref.txt"
+  if [ -n "$EXPECTED_LEAN_TREE" ]; then
+    [ "$lt" = "$EXPECTED_LEAN_TREE" ] || fail "tree of $LEAN_SUBDIR/ $lt != EXPECTED_LEAN_TREE $EXPECTED_LEAN_TREE"
+    echo "tree of $LEAN_SUBDIR/ = EXPECTED_LEAN_TREE: ok"
+  else
+    echo "EXPECTED_LEAN_TREE not set: the tree of $LEAN_SUBDIR/ is recorded but not checked"
+  fi
   if [ -n "$EXPECTED_COMMIT" ]; then
     [ "$head" = "$EXPECTED_COMMIT" ] || fail "HEAD $head != EXPECTED_COMMIT $EXPECTED_COMMIT"
   else
@@ -455,6 +490,7 @@ sh_hashes() {
   {
     echo "# run"
     echo "repo $REPO_URL  ref $REPO_REF  commit $(cat "$OUT/commit.txt")  EXPECTED_COMMIT ${EXPECTED_COMMIT:-<not set>}"
+    cat "$OUT/ref.txt"
     echo "# export"
     sha256sum "$OUT/export/p1.ndjson"
     echo "export bytes: $(stat -c %s "$OUT/export/p1.ndjson")"
@@ -510,6 +546,7 @@ ss_summary() {
   } > "$OUT/timings.tsv"
   {
     echo "== commit"; cat "$OUT/commit.txt"
+    echo "== ref"; cat "$OUT/ref.txt"
     echo "== build"; tail -1 "$LOGS/b-build.log"; cat "$OUT/build-report.txt"
     echo "== source scan"; cat "$OUT/forbidden-tokens.count"
     echo "== axioms (standalone)"; grep "depends on axioms" "$OUT/axioms.out"
@@ -523,16 +560,32 @@ ss_summary() {
   } | tee "$OUT/summary.txt"
   # evidence directory: the files to archive for this run (no 180 MB export)
   local E=$WORKDIR/evidence; rm -rf "$E"; mkdir -p "$E/controls" "$E/logs"
-  cp "$OUT"/{summary.txt,timings.tsv,hashes.txt,commit.txt,build-report.txt,source-scan.txt,independent-copies.txt,axioms.out,audit.out,controls.txt,AxiomCheck.lean} "$E/"
+  cp "$OUT"/{summary.txt,timings.tsv,hashes.txt,commit.txt,ref.txt,build-report.txt,source-scan.txt,independent-copies.txt,axioms.out,audit.out,controls.txt,AxiomCheck.lean} "$E/"
   cp "$OUT/nanoda/nanoda.json" "$E/nanoda.json"; cp "$OUT/nanoda/pp.txt" "$E/nanoda-pp.txt"; cp "$LOGS/e-nanoda.log" "$E/nanoda.log"
   cp "$CTRL"/{NegControl.lean,AuditControl.lean,nanoda-bogus.json,nanoda-sorry.json} "$E/controls/"
   cp "$LOGS"/n-*.log "$E/controls/"
   cp "$LOGS/steps.log" "$LOGS/b-build.log" "$LOGS/d-audit.log" "$E/logs/"
   tar -C "$OUT" -czf "$E/closures.tar.gz" audit
-  echo "evidence: $E"
+  # sanitized copy for archiving: a file:// REPO_URL (local mirror) is replaced by a note, the
+  # absolute WORKDIR and script directory by the placeholders $WORKDIR and $SCRIPT_DIR
+  local P=$WORKDIR/evidence-sanitized; rm -rf "$P"; cp -a "$E" "$P"
+  python3 -I -c '
+import os, sys
+root, wd, sd, url = sys.argv[1:5]
+note = "file://$MIRROR (local mirror of the repository)" if url.startswith("file://") else url
+for d, _, fs in os.walk(root):
+    for n in fs:
+        if n.endswith(".tar.gz"):
+            continue
+        f = os.path.join(d, n); b = open(f, "rb").read()
+        for old, new in ((url, note), (wd, "$WORKDIR"), (sd, "$SCRIPT_DIR")):
+            b = b.replace(old.encode(), new.encode())
+        open(f, "wb").write(b)
+' "$P" "$WORKDIR" "$SCRIPT_DIR" "$REPO_URL"
+  echo "evidence: $E   sanitized copy: $P"
 }
 
-log "WORKDIR=$WORKDIR REPO_URL=$REPO_URL REPO_REF=$REPO_REF EXPECTED_COMMIT=${EXPECTED_COMMIT:-<not set>} LEAN_SUBDIR=$LEAN_SUBDIR EXPORT_MODULE=$EXPORT_MODULE CAP_MEM=$CAP_MEM CAPPER=$CAPPER SLOTS=$SLOTS"
+log "WORKDIR=$WORKDIR REPO_URL=$REPO_URL REPO_REF=$REPO_REF EXPECTED_LEAN_TREE=${EXPECTED_LEAN_TREE:-<not set>} EXPECTED_COMMIT=${EXPECTED_COMMIT:-<not set>} LEAN_SUBDIR=$LEAN_SUBDIR EXPORT_MODULE=$EXPORT_MODULE CAP_MEM=$CAP_MEM CAPPER=$CAPPER SLOTS=$SLOTS"
 log "EXPORT_DECLS=$EXPORT_DECLS"
 step 0 s0_clone
 step a sa_toolchain
